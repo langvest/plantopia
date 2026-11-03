@@ -6,6 +6,7 @@ import by.langvest.plantopia.block.special.PlantopiaPineconeBlock;
 import by.langvest.plantopia.kit.PlantopiaKits;
 import by.langvest.plantopia.worldgen.feature.foliageplacer.PlantopiaCypressFoliagePlacer;
 import by.langvest.plantopia.worldgen.feature.foliageplacer.PlantopiaLushFoliagePlacer;
+import by.langvest.plantopia.worldgen.feature.foliageplacer.PlantopiaMapleFoliagePlacer;
 import by.langvest.plantopia.worldgen.feature.foliageplacer.PlantopiaStragglyFoliagePlacer;
 import by.langvest.plantopia.worldgen.feature.treedecorator.PlantopiaAlterBaseLogDecorator;
 import by.langvest.plantopia.worldgen.feature.treedecorator.PlantopiaBranchDecorator;
@@ -104,6 +105,29 @@ public final class PlantopiaTreeFeatureUtils {
             BlockStateProvider.simple(leavesBlock),
             new CherryFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), ConstantInt.of(5), 0.25F, 0.5F, 0.16666667F, 0.33333334F),
             new TwoLayersFeatureSize(1, 0, 2)
+        );
+    }
+
+    public static TreeConfiguration.@NotNull TreeConfigurationBuilder createSimpleMapleTree(Block logBlock, Block leavesBlock) {
+        return new TreeConfiguration.TreeConfigurationBuilder(
+            simpleProvider(logBlock), // logBlock
+            new PlantopiaStraightTrunkPlacer(
+                weightedListInt(values -> values
+                    .add(ConstantInt.of(3), 4)
+                    .add(ConstantInt.of(1), 5)
+                ), // baseHeight
+                UniformInt.of(0, 2) // bonusHeight
+            ),
+            simpleProvider(leavesBlock), // leavesBlock
+            new PlantopiaMapleFoliagePlacer(
+                ConstantInt.of(3), // foliageRadius
+                ConstantInt.of(0) // foliageOffset
+            ),
+            new TwoLayersFeatureSize(
+                4, // startHeight
+                0, // lowerRadius
+                2 // upperRadius
+            )
         );
     }
 

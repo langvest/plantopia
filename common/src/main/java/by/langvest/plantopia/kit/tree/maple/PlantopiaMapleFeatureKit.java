@@ -67,7 +67,7 @@ public class PlantopiaMapleFeatureKit extends PlantopiaAbstractTreeFeatureKit {
             baseName,
             PlantopiaFeatureDeclaration.builder()
                 .feature(deciduousTree(context ->
-                    createSimpleTree(log.get(), leaves.get())
+                    createSimpleMapleTree(log.get(), leaves.get())
                         .ignoreVines()
                         .build()
                 ))
@@ -77,7 +77,7 @@ public class PlantopiaMapleFeatureKit extends PlantopiaAbstractTreeFeatureKit {
             compileNameFrom(baseName, BEES, CHANCE_005),
             PlantopiaFeatureDeclaration.builder()
                 .feature(deciduousTree(context ->
-                    createSimpleTree(log.get(), leaves.get())
+                    createSimpleMapleTree(log.get(), leaves.get())
                         .ignoreVines()
                         .decorators(List.of(BEEHIVE_DECORATOR_005))
                         .build()
@@ -88,7 +88,7 @@ public class PlantopiaMapleFeatureKit extends PlantopiaAbstractTreeFeatureKit {
             compileNameFrom(baseName, BEES, CHANCE_0002),
             PlantopiaFeatureDeclaration.builder()
                 .feature(deciduousTree(context ->
-                    createSimpleTree(log.get(), leaves.get())
+                    createSimpleMapleTree(log.get(), leaves.get())
                         .ignoreVines()
                         .decorators(List.of(BEEHIVE_DECORATOR_0002))
                         .build()

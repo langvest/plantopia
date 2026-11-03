@@ -9,10 +9,9 @@
             }
         },
         "foliage_placer": {
-            "type": "minecraft:blob_foliage_placer",
-            "height": 3,
+            "type": "plantopia:maple_foliage_placer",
             "offset": 0,
-            "radius": 2
+            "radius": 3
         },
         "foliage_provider": {
             "type": "minecraft:simple_state_provider",
@@ -29,15 +28,33 @@
         "ignore_vines": true,
         "minimum_size": {
             "type": "minecraft:two_layers_feature_size",
-            "limit": 1,
+            "limit": 4,
             "lower_size": 0,
-            "upper_size": 1
+            "upper_size": 2
         },
         "trunk_placer": {
-            "type": "minecraft:straight_trunk_placer",
-            "base_height": 4,
-            "height_rand_a": 2,
-            "height_rand_b": 0
+            "type": "plantopia:straight_trunk_placer",
+            "base_height": {
+                "type": "minecraft:weighted_list",
+                "distribution": [
+                    {
+                        "data": 3,
+                        "weight": 4
+                    },
+                    {
+                        "data": 1,
+                        "weight": 5
+                    }
+                ]
+            },
+            "bonus_height": {
+                "type": "minecraft:uniform",
+                "value": {
+                    "max_inclusive": 2,
+                    "min_inclusive": 0
+                }
+            },
+            "convert_dirt": true
         },
         "trunk_provider": {
             "type": "minecraft:simple_state_provider",
