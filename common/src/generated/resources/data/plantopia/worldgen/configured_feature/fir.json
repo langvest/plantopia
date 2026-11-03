@@ -5,7 +5,7 @@
             {
                 "type": "plantopia:fruit",
                 "direction": "up",
-                "fruit_probability": 0.015,
+                "fruit_probability": 0.01,
                 "provider": {
                     "type": "minecraft:simple_state_provider",
                     "state": {

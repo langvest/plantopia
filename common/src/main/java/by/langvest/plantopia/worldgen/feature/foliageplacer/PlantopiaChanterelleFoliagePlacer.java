@@ -2,6 +2,7 @@ package by.langvest.plantopia.worldgen.feature.foliageplacer;
 
 import by.langvest.plantopia.worldgen.feature.PlantopiaFoliagePlacerTypes;
 import by.langvest.plantopia.worldgen.util.PlantopiaLayer;
+import by.langvest.plantopia.worldgen.util.PlantopiaLayerCreator;
 import by.langvest.plantopia.worldgen.util.intproportion.PlantopiaIntProportion;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -34,13 +35,14 @@ public class PlantopiaChanterelleFoliagePlacer extends PlantopiaLayeredFoliagePl
     }
 
     @Override
-    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, LayerHelper helper) {
+    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, PlantopiaLayerCreator creator) {
         int radius = context.radius();
+        boolean doubleAxis = context.hasDoubleTrunk();
 
         return row -> {
-            if (row == 0) return helper.layer(radius, octagonalOutline());
-            if (row == 1) return helper.layer(radius / 2, outline());
-            return helper.layer(1, cross());
+            if (row == 0) return creator.layer(radius, doubleAxis, octagonalOutline());
+            if (row == 1) return creator.layer(radius / 2, doubleAxis, outline());
+            return creator.layer(1, doubleAxis, cross());
         };
     }
 

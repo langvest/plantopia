@@ -5,7 +5,7 @@
             {
                 "type": "plantopia:fruit",
                 "direction": "up",
-                "fruit_probability": 0.015,
+                "fruit_probability": 0.01,
                 "provider": {
                     "type": "minecraft:simple_state_provider",
                     "state": {
@@ -16,6 +16,71 @@
                     }
                 },
                 "tree_probability": 1.0
+            },
+            {
+                "type": "plantopia:branch",
+                "entries": [
+                    {
+                        "provider": {
+                            "type": "minecraft:weighted_state_provider",
+                            "entries": [
+                                {
+                                    "data": {
+                                        "Name": "plantopia:fir_balk",
+                                        "Properties": {
+                                            "down": "false",
+                                            "east": "false",
+                                            "facing": "up",
+                                            "north": "false",
+                                            "persistent": "false",
+                                            "south": "false",
+                                            "up": "false",
+                                            "waterlogged": "false",
+                                            "west": "false"
+                                        }
+                                    },
+                                    "weight": 3
+                                },
+                                {
+                                    "data": {
+                                        "Name": "plantopia:fir_stub",
+                                        "Properties": {
+                                            "facing": "up",
+                                            "persistent": "false",
+                                            "waterlogged": "false"
+                                        }
+                                    },
+                                    "weight": 1
+                                }
+                            ]
+                        },
+                        "start_height": {
+                            "type": "plantopia:relative_proportion",
+                            "min": 6,
+                            "ratio": 0.15
+                        }
+                    },
+                    {
+                        "provider": {
+                            "type": "minecraft:simple_state_provider",
+                            "state": {
+                                "Name": "plantopia:fir_stub",
+                                "Properties": {
+                                    "facing": "up",
+                                    "persistent": "false",
+                                    "waterlogged": "false"
+                                }
+                            }
+                        },
+                        "start_height": {
+                            "type": "plantopia:relative_proportion",
+                            "min": 4,
+                            "ratio": 0.1
+                        }
+                    }
+                ],
+                "max_branches_per_block": 2,
+                "probability": 0.04
             }
         ],
         "foliage_height": {
@@ -23,7 +88,7 @@
             "ratio": {
                 "type": "minecraft:uniform",
                 "value": {
-                    "max_exclusive": 0.82,
+                    "max_exclusive": 0.84,
                     "min_inclusive": 0.76
                 }
             }

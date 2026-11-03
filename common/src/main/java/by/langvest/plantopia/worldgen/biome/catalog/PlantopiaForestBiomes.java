@@ -361,6 +361,31 @@ public interface PlantopiaForestBiomes {
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
     );
 
+    ResourceKey<Biome> FIR_TAIGA = declareBiome(
+        "fir_taiga",
+        PlantopiaBiomeDeclaration.builder()
+            .applySpawn(BiomeDefaultFeatures::farmAnimals)
+            .addSpawn(MobCategory.CREATURE, EntityType.WOLF, 8, 4, 4)
+            .addSpawn(MobCategory.CREATURE, EntityType.RABBIT, 4, 2, 3)
+            .applySpawn(BiomeDefaultFeatures::commonSpawns)
+            .applyGeneration(PlantopiaOverworldBiomes::globalOverworldGeneration)
+            .applyGeneration(BiomeDefaultFeatures::addFerns)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultOres)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultSoftDisks)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultFlowers)
+            .applyGeneration(BiomeDefaultFeatures::addTaigaGrass)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultMushrooms)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
+            .applyGeneration(BiomeDefaultFeatures::addCommonBerryBushes)
+            .hasPrecipitation(true)
+            .temperature(0.45F)
+            .downfall(0.5F)
+            .grassColorOverride("#7fb380")
+//            .foliageColorOverride("#67b181")
+            .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
+    );
+
     /* HELPER METHODS *******************************************************/
 
     static void aspenGroveColors(PlantopiaBiomeDeclaration.Builder builder) {

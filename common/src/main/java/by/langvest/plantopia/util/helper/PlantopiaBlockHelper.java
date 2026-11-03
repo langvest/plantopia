@@ -6,6 +6,7 @@ import by.langvest.plantopia.block.PlantopiaTripleBlockHalf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -42,5 +43,9 @@ public final class PlantopiaBlockHelper {
         }
 
         return pos;
+    }
+
+    public static boolean isAirOrFluid(BlockState state) {
+        return state.isAir() || state.getBlock() instanceof LiquidBlock;
     }
 }

@@ -23,12 +23,16 @@ public class PlantopiaFirWorldgenKit extends PlantopiaKit {
         String baseName,
         Supplier<Block> log,
         Supplier<Block> leaves,
-        Supplier<Block> sapling
+        Supplier<Block> sapling,
+        Supplier<Block> balk,
+        Supplier<Block> stub
     ) {
         this.feature = new PlantopiaFirFeatureKit(
             baseName,
             log,
-            leaves
+            leaves,
+            balk,
+            stub
         );
 
         this.placement = new PlantopiaFirPlacementKit(

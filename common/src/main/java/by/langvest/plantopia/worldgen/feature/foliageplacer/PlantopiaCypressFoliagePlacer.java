@@ -2,6 +2,7 @@ package by.langvest.plantopia.worldgen.feature.foliageplacer;
 
 import by.langvest.plantopia.worldgen.feature.PlantopiaFoliagePlacerTypes;
 import by.langvest.plantopia.worldgen.util.PlantopiaLayer;
+import by.langvest.plantopia.worldgen.util.PlantopiaLayerCreator;
 import by.langvest.plantopia.worldgen.util.intproportion.PlantopiaRelativeIntProportion;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -38,21 +39,22 @@ public class PlantopiaCypressFoliagePlacer extends PlantopiaLayeredFoliagePlacer
     }
 
     @Override
-    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, LayerHelper helper) {
+    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, PlantopiaLayerCreator creator) {
         int radius = context.radius();
         int height = context.height();
+        boolean doubleAxis = context.hasDoubleTrunk();
         var random = context.random();
         boolean isThin = radius == 1;
         int tipStep = this.tipStep.sample(random);
         int tipHeight = tipStep * 2;
 
         return row -> {
-            if (row < tipStep) return helper.layer(0, square());
-            if (row < tipHeight) return helper.layer(1, row == tipHeight - 1 ? anyOf(noCorner(), withChance(isThin ? 0.25333334F : 0.4F)) : cross());
-            if (row == height - 1) return helper.layer(1, cross());
-            if (row == tipHeight || isThin) return helper.layer(1, square());
-            if (row == tipHeight + 1 || row == height - 2) return helper.layer(radius, anyOf(cross(), square(0.5F)));
-            return helper.layer(radius, allOf(noCorner(), anyOf(noOutline(), withChance(0.75F))));
+            if (row < tipStep) return creator.layer(0, doubleAxis, square());
+            if (row < tipHeight) return creator.layer(1, doubleAxis, row == tipHeight - 1 ? anyOf(noCorner(), withChance(isThin ? 0.25333334F : 0.4F)) : cross());
+            if (row == height - 1) return creator.layer(1, doubleAxis, cross());
+            if (row == tipHeight || isThin) return creator.layer(1, doubleAxis, square());
+            if (row == tipHeight + 1 || row == height - 2) return creator.layer(radius, doubleAxis, anyOf(cross(), square(0.5F)));
+            return creator.layer(radius, doubleAxis, allOf(noCorner(), anyOf(noOutline(), withChance(0.75F))));
         };
     }
 

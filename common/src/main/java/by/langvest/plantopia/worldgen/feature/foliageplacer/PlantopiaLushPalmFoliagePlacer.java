@@ -2,6 +2,7 @@ package by.langvest.plantopia.worldgen.feature.foliageplacer;
 
 import by.langvest.plantopia.worldgen.feature.PlantopiaFoliagePlacerTypes;
 import by.langvest.plantopia.worldgen.util.PlantopiaLayer;
+import by.langvest.plantopia.worldgen.util.PlantopiaLayerCreator;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.RandomSource;
@@ -28,16 +29,17 @@ public class PlantopiaLushPalmFoliagePlacer extends PlantopiaLayeredFoliagePlace
     }
 
     @Override
-    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, LayerHelper helper) {
+    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, PlantopiaLayerCreator creator) {
         int radius = context.radius();
+        boolean doubleAxis = context.hasDoubleTrunk();
 
         return row -> {
-            if (row == 0) return helper.layer(1, corner());
-            if (row == 1) return helper.layer(radius, anyOf(center(), corner(2)));
-            if (row == 2) return helper.layer(radius, anyOf(center(1), corner()));
-            if (row == 3) return helper.layer(radius, cross());
-            if (row == 4) return helper.layer(radius, allOf(cross(), outline()));
-            return helper.empty();
+            if (row == 0) return creator.layer(1, doubleAxis, corner());
+            if (row == 1) return creator.layer(radius, doubleAxis, anyOf(center(), corner(2)));
+            if (row == 2) return creator.layer(radius, doubleAxis, anyOf(center(1), corner()));
+            if (row == 3) return creator.layer(radius, doubleAxis, cross());
+            if (row == 4) return creator.layer(radius, doubleAxis, allOf(cross(), outline()));
+            return creator.empty();
         };
     }
 

@@ -17,6 +17,7 @@ import static by.langvest.plantopia.worldgen.placement.PlantopiaPlacementUtils.c
 @ParametersAreNonnullByDefault
 public class PlantopiaFirPlacementKit extends PlantopiaAbstractTreePlacementKit {
     public final ResourceKey<PlacedFeature> tree;
+    public final ResourceKey<PlacedFeature> tallTree;
     public final ResourceKey<PlacedFeature> megaTree;
 
     public PlantopiaFirPlacementKit(
@@ -27,6 +28,11 @@ public class PlantopiaFirPlacementKit extends PlantopiaAbstractTreePlacementKit 
         this.tree = PlantopiaPlacements.declarePlacement(
             compileNameFrom(feature.tree, CHECKED),
             checkedTreeDeclaration(feature.tree, sapling)
+        );
+
+        this.tallTree = PlantopiaPlacements.declarePlacement(
+            compileNameFrom(feature.tallTree, CHECKED),
+            checkedTreeDeclaration(feature.tallTree, sapling)
         );
 
         this.megaTree = PlantopiaPlacements.declarePlacement(

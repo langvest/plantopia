@@ -18,14 +18,18 @@ import java.util.List;
 import static by.langvest.plantopia.worldgen.util.PlantopiaProviderUtils.weightedListInt;
 
 @ParametersAreNonnullByDefault
-public class PlantopiaLayerUtils {
-    protected static final IntProvider DEFAULT_HANGING_LEAVES_DEPTH = weightedListInt(values -> values
+public final class PlantopiaLayerUtils {
+    private static final IntProvider DEFAULT_HANGING_LEAVES_DEPTH = weightedListInt(values -> values
         .add(ConstantInt.of(2), 2)
         .add(ConstantInt.of(1), 1)
     );
 
     public static boolean never(BlockPos pos, RandomSource random, int realDx, int realDz, int tempDx, int tempDz, int range) {
         return false;
+    }
+
+    public static boolean always(BlockPos pos, RandomSource random, int realDx, int realDz, int tempDx, int tempDz, int range) {
+        return true;
     }
 
     @FunctionalInterface

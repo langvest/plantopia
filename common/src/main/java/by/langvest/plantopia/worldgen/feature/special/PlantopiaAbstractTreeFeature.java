@@ -106,7 +106,7 @@ public abstract class PlantopiaAbstractTreeFeature<FC extends FeatureConfigurati
     ) {}
 
     protected interface TreeSafeSetter {
-        void setSafely(BlockPos pos, BlockState state);
+        boolean setSafely(BlockPos pos, BlockState state);
     }
 
     protected record TreeCommonSetter(
@@ -119,9 +119,10 @@ public abstract class PlantopiaAbstractTreeFeature<FC extends FeatureConfigurati
         }
 
         @Override
-        public void setSafely(BlockPos pos, BlockState state) {
-            if (!TreeFeature.validTreePos(level, pos)) return;
+        public boolean setSafely(BlockPos pos, BlockState state) {
+            if (!TreeFeature.validTreePos(level, pos)) return false;
             setFn.accept(pos, copyWaterloggedFrom(level, pos, state));
+            return true;
         }
     }
 
@@ -136,9 +137,10 @@ public abstract class PlantopiaAbstractTreeFeature<FC extends FeatureConfigurati
         }
 
         @Override
-        public void setSafely(BlockPos pos, BlockState state) {
-            if (!TreeFeature.validTreePos(level, pos)) return;
+        public boolean setSafely(BlockPos pos, BlockState state) {
+            if (!TreeFeature.validTreePos(level, pos)) return false;
             setFn.accept(pos, copyWaterloggedFrom(level, pos, state));
+            return true;
         }
 
         @Override

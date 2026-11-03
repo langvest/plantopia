@@ -46,12 +46,16 @@ public class PlantopiaFirKit extends PlantopiaAbstractTreeKit {
         var supposedLog = PlantopiaBlocks.supposeBlock(baseName + "_log");
         var supposedLeaves = PlantopiaBlocks.supposeBlock(baseName + "_leaves");
         var supposedSapling = PlantopiaBlocks.supposeBlock(baseName + "_sapling");
+        var supposedBalk = PlantopiaBlocks.supposeBlock(baseName + "_balk");
+        var supposedStub = PlantopiaBlocks.supposeBlock(baseName + "_stub");
 
         return new PlantopiaFirWorldgenKit(
             baseName,
             supposedLog,
             supposedLeaves,
-            supposedSapling
+            supposedSapling,
+            supposedBalk,
+            supposedStub
         );
     }
 

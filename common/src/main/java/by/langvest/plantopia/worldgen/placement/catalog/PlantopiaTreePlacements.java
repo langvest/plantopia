@@ -14,6 +14,9 @@ import static by.langvest.plantopia.util.helper.PlantopiaResourceHelper.compileN
 import static by.langvest.plantopia.worldgen.placement.PlantopiaPlacementUtils.checkedTreeDeclaration;
 import static by.langvest.plantopia.worldgen.placement.PlantopiaPlacementUtils.createKey;
 
+/**
+ * @see net.minecraft.data.worldgen.placement.TreePlacements
+ */
 public interface PlantopiaTreePlacements {
     Catalog<ResourceKey<PlacedFeature>, PlantopiaPlacementDeclaration> DECLARATION = Catalog.newCatalog();
 

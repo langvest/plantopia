@@ -199,4 +199,12 @@ public interface PlantopiaArborealPlacements {
                 .add(PlantopiaBiomes.PALE_GROVE)
             )
     );
+
+    ResourceKey<PlacedFeature> TREES_FIR_TAIGA = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.TREES_FIR_TAIGA),
+        treesDeclaration(PlantopiaFeatures.TREES_FIR_TAIGA, PlacementUtils.countExtra(6, 0.1F, 2))
+            .biomes(biomes -> biomes
+                .add(PlantopiaBiomes.FIR_TAIGA)
+            )
+    );
 }

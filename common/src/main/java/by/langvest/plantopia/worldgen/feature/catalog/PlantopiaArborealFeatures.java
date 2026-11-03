@@ -342,4 +342,21 @@ public interface PlantopiaArborealFeatures {
                 );
             }))
     );
+
+    ResourceKey<ConfiguredFeature<?, ?>> TREES_FIR_TAIGA = declareFeature(
+        compileNameFrom(TREES, PlantopiaBiomes.FIR_TAIGA),
+        PlantopiaFeatureDeclaration.builder()
+            .feature(randomSelector(context -> {
+                var placements = lookupPlacements(context);
+                var fir = PlantopiaKits.FIR.worldgen.placement;
+
+                return new RandomFeatureConfiguration(
+                    List.of(
+                        new WeightedPlacedFeature(placements.getOrThrow(fir.megaTree), 0.5F),
+                        new WeightedPlacedFeature(placements.getOrThrow(fir.tallTree), 0.45F)
+                    ),
+                    placements.getOrThrow(fir.tree)
+                );
+            }))
+    );
 }

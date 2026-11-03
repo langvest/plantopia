@@ -2,6 +2,7 @@ package by.langvest.plantopia.worldgen.feature.foliageplacer;
 
 import by.langvest.plantopia.worldgen.feature.PlantopiaFoliagePlacerTypes;
 import by.langvest.plantopia.worldgen.util.PlantopiaLayer;
+import by.langvest.plantopia.worldgen.util.PlantopiaLayerCreator;
 import by.langvest.plantopia.worldgen.util.intproportion.PlantopiaRelativeIntProportion;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -34,16 +35,17 @@ public class PlantopiaLushFoliagePlacer extends PlantopiaLayeredFoliagePlacer {
     }
 
     @Override
-    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, LayerHelper helper) {
+    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, PlantopiaLayerCreator creator) {
         int radius = context.radius();
+        boolean doubleAxis = context.hasDoubleTrunk();
 
         return row -> {
-            if (row == 0 || row == 1) return helper.layer(0, square());
-            if (row == 2) return helper.layer(1, square());
-            int patternIndex = row - 3;
-            boolean isCross = patternIndex % 2 == 0;
-            if (isCross) return helper.layer(radius / 2, noCorner());
-            return helper.layer(radius, noCorner());
+            if (row == 0 || row == 1) return creator.layer(0, doubleAxis, square());
+            if (row == 2) return creator.layer(1, doubleAxis, square());
+            int pattern = row - 3;
+            boolean isCross = pattern % 2 == 0;
+            if (isCross) return creator.layer(radius / 2, doubleAxis, noCorner());
+            return creator.layer(radius, doubleAxis, noCorner());
         };
     }
 

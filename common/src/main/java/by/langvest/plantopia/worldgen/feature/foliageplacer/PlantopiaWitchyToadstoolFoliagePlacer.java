@@ -2,6 +2,7 @@ package by.langvest.plantopia.worldgen.feature.foliageplacer;
 
 import by.langvest.plantopia.worldgen.feature.PlantopiaFoliagePlacerTypes;
 import by.langvest.plantopia.worldgen.util.PlantopiaLayer;
+import by.langvest.plantopia.worldgen.util.PlantopiaLayerCreator;
 import by.langvest.plantopia.worldgen.util.intproportion.PlantopiaIntProportion;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -34,13 +35,14 @@ public class PlantopiaWitchyToadstoolFoliagePlacer extends PlantopiaLayeredFolia
     }
 
     @Override
-    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, LayerHelper helper) {
+    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, PlantopiaLayerCreator creator) {
         int radius = context.radius();
+        boolean doubleAxis = context.hasDoubleTrunk();
 
         return row -> {
-            if (row <= 1) return helper.layer(0, square());
-            if (row <= 3) return helper.layer(radius, cross());
-            return helper.layer(radius, square());
+            if (row <= 1) return creator.layer(0, doubleAxis, square());
+            if (row <= 3) return creator.layer(radius, doubleAxis, cross());
+            return creator.layer(radius, doubleAxis, square());
         };
     }
 

@@ -35,6 +35,7 @@ public final class PlantopiaFeatureUtils {
     public static final float CHANCE_001 = 0.01F;
     public static final float CHANCE_025 = 0.25F;
     public static final float CHANCE_055 = 0.55F;
+    public static final float CHANCE_004 = 0.04F;
     public static final float CHANCE_005 = 0.05F;
     public static final float CHANCE_002 = 0.02F;
     public static final float CHANCE_0015 = 0.015F;

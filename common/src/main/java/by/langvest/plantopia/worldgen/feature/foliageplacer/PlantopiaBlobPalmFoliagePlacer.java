@@ -2,6 +2,7 @@ package by.langvest.plantopia.worldgen.feature.foliageplacer;
 
 import by.langvest.plantopia.worldgen.feature.PlantopiaFoliagePlacerTypes;
 import by.langvest.plantopia.worldgen.util.PlantopiaLayer;
+import by.langvest.plantopia.worldgen.util.PlantopiaLayerCreator;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.RandomSource;
@@ -30,15 +31,16 @@ public class PlantopiaBlobPalmFoliagePlacer extends PlantopiaLayeredFoliagePlace
     }
 
     @Override
-    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, LayerHelper helper) {
+    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, PlantopiaLayerCreator creator) {
         int radius = context.radius();
+        boolean doubleAxis = context.hasDoubleTrunk();
 
         return row -> {
-            if (row == 0) return helper.layer(1, anyOf(noCorner(), withChance(0.4F)));
-            if (row == 1) return helper.layer(radius, allOf(noCorner(), anyOf(not(allOf(outline(), corner(2))), withChance(0.4F))));
-            if (row == 2) return helper.layer(radius, noCorner(), filteredByTemplate(outline(), placeHangingLeaves(0.5333334F)));
-            if (row == 3) return helper.layer(1, square());
-            return helper.empty();
+            if (row == 0) return creator.layer(1, doubleAxis, anyOf(noCorner(), withChance(0.4F)));
+            if (row == 1) return creator.layer(radius, doubleAxis, allOf(noCorner(), anyOf(not(allOf(outline(), corner(2))), withChance(0.4F))));
+            if (row == 2) return creator.layer(radius, doubleAxis, noCorner(), filteredByTemplate(outline(), placeHangingLeaves(0.5333334F)));
+            if (row == 3) return creator.layer(1, doubleAxis, square());
+            return creator.empty();
         };
     }
 

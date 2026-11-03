@@ -2,6 +2,7 @@ package by.langvest.plantopia.worldgen.feature.foliageplacer;
 
 import by.langvest.plantopia.worldgen.feature.PlantopiaFoliagePlacerTypes;
 import by.langvest.plantopia.worldgen.util.PlantopiaLayer;
+import by.langvest.plantopia.worldgen.util.PlantopiaLayerCreator;
 import by.langvest.plantopia.worldgen.util.intproportion.PlantopiaIntProportion;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -35,12 +36,13 @@ public class PlantopiaPortobelloFoliagePlacer extends PlantopiaLayeredFoliagePla
     }
 
     @Override
-    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, LayerHelper helper) {
+    protected PlantopiaLayer.LayerProvider getLayerProvider(PlaceContext context, PlantopiaLayerCreator creator) {
         int radius = context.radius();
+        boolean doubleAxis = context.hasDoubleTrunk();
 
         return row -> {
-            if (row == 0) return helper.layer(radius - 1, noCorner());
-            return helper.layer(radius, octagonalOutline(), revealMushroomInsides());
+            if (row == 0) return creator.layer(radius - 1, doubleAxis, noCorner());
+            return creator.layer(radius, doubleAxis, octagonalOutline(), revealMushroomInsides());
         };
     }
 

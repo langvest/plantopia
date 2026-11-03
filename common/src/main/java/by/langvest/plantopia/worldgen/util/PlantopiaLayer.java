@@ -12,7 +12,7 @@ public record PlantopiaLayer(
     LayerFilter filter,
     LayerPlacer placer
 ) {
-    public static boolean printRow(BlockPos center, RandomSource random, PlantopiaLayer layer) {
+    public static boolean printRow(RandomSource random, BlockPos center, PlantopiaLayer layer) {
         int range = layer.range();
         if (range < 0) return false;
 
@@ -47,7 +47,7 @@ public record PlantopiaLayer(
     }
 
     @SuppressWarnings("UnusedReturnValue")
-    public static boolean printBox(BlockPos ceiling, RandomSource random, int rows, LayerProvider layerProvider) {
+    public static boolean printBox(RandomSource random, BlockPos ceiling, int rows, LayerProvider layerProvider) {
         if (rows <= 0) return false;
 
         var mutablePos = new BlockPos.MutableBlockPos();
@@ -57,7 +57,7 @@ public record PlantopiaLayer(
             mutablePos.setWithOffset(ceiling, 0, -dy, 0);
             var layer = layerProvider.provide(dy);
 
-            if (printRow(mutablePos, random, layer)) {
+            if (printRow(random, mutablePos, layer)) {
                 successfullyPlaced = true;
             }
         }
