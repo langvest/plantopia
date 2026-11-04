@@ -63,7 +63,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_ASPEN_CLEARING = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_ASPEN_CLEARING),
-        treesDeclaration(PlantopiaFeatures.TREES_ASPEN_CLEARING, PlacementUtils.countExtra(1, 0.25F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_ASPEN_CLEARING, PlacementUtils.countExtra(2, 0.2F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.ASPEN_CLEARING)
             )
@@ -79,7 +79,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_SNOWY_ASPEN_CLEARING = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_SNOWY_ASPEN_CLEARING),
-        treesDeclaration(PlantopiaFeatures.TREES_SNOWY_ASPEN_CLEARING, PlacementUtils.countExtra(1, 0.25F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_SNOWY_ASPEN_CLEARING, PlacementUtils.countExtra(2, 0.2F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
             )
@@ -202,7 +202,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_FIR_TAIGA = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_FIR_TAIGA),
-        treesDeclaration(PlantopiaFeatures.TREES_FIR_TAIGA, PlacementUtils.countExtra(6, 0.1F, 2))
+        treesDeclaration(PlantopiaFeatures.TREES_FIR_TAIGA, PlacementUtils.countExtra(5, 0.2F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.FIR_TAIGA)
             )

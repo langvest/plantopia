@@ -63,13 +63,13 @@ public class PlantopiaFirTreeFeature extends PlantopiaAbstractTreeFeature<Planto
             }
 
             var foliageAttachment = placeTrunk(level, random, origin, trunkHeight, trunkWidthProvider, setter, config);
-            placeFoliage(random, foliageAttachment, foliageHeight, foliageOffset, totalTreeHeight, trunkWidthProvider, setter, config);
+            placeFoliage(random, foliageAttachment, trunkHeight, foliageHeight, foliageOffset, trunkWidthProvider, setter, config);
             return true;
         };
     }
 
-    protected static int calculateTrunkWidth(int deltaHeight, int totalHeight, int maxTrunkWidth) {
-        int width = (maxTrunkWidth * (totalHeight - deltaHeight) / totalHeight) + 1;
+    protected static int calculateTrunkWidth(int deltaHeightFromBase, int totalHeight, int maxTrunkWidth) {
+        int width = (maxTrunkWidth * (totalHeight - deltaHeightFromBase) / totalHeight) + 1;
         return Mth.clamp(width, 1, maxTrunkWidth);
     }
 
@@ -81,12 +81,12 @@ public class PlantopiaFirTreeFeature extends PlantopiaAbstractTreeFeature<Planto
     }
 
     protected interface TreeTrunkWidthProvider {
-        TreeTrunkWidthInfo provide(int height);
+        TreeTrunkWidthInfo provide(int deltaHeightFromBase);
     }
 
     @Contract(pure = true)
     protected static @NotNull TreeTrunkWidthProvider createTreeTrunkWidthProvider(int totalTreeHeight, int maxTrunkWidth) {
-        return height -> TreeTrunkWidthInfo.of(calculateTrunkWidth(height, totalTreeHeight, maxTrunkWidth));
+        return deltaHeightFromBase -> TreeTrunkWidthInfo.of(calculateTrunkWidth(deltaHeightFromBase, totalTreeHeight, maxTrunkWidth));
     }
 
     protected static boolean checkSpace(LevelAccessor level, BlockPos trunkOrigin, int totalTreeHeight, int baseTrunkHeight, TreeTrunkWidthProvider trunkWidthProvider) {
@@ -151,29 +151,63 @@ public class PlantopiaFirTreeFeature extends PlantopiaAbstractTreeFeature<Planto
     protected static void placeFoliage(
         RandomSource random,
         FoliagePlacer.FoliageAttachment attachment,
+        int trunkHeight,
         int foliageHeight,
         int foliageOffset,
-        int totalTreeHeight,
         TreeTrunkWidthProvider trunkWidthProvider,
         TreeBlockSetter setter,
         PlantopiaFirTreeConfiguration config
     ) {
-        var foliageApexPos = attachment.pos().offset(0, foliageOffset, 0);
-        var mutablePos = new BlockPos.MutableBlockPos();
-        var layerCreator = new PlantopiaLayerCreator(config.foliageProvider()::getState, setter.foliage()::setSafely);
-        int trimmedFoliageHeight = Math.max(foliageHeight - (foliageHeight % 3), 0);
+        // Phase A: compute radii + detect big tree in one pass
+        int[] radii = new int[foliageHeight];
         boolean hasBigBranches = false;
 
         for (int row = 0; row < foliageHeight; row++) {
-            if (hasBigBranches && row >= trimmedFoliageHeight) break;
-            mutablePos.setWithOffset(foliageApexPos, 0, -row, 0);
-            var trunkInfo = trunkWidthProvider.provide(totalTreeHeight - row);
             int grow = Math.min((row + 3) / 3, 6);
-            int shrink = 3 + (foliageHeight - foliageOffset - row);
+            int shrink = 3 + foliageHeight - row;
             int radius = Math.min(grow, Math.min(shrink, 6));
             if (radius >= 4) hasBigBranches = true;
-            if (hasBigBranches && row > trimmedFoliageHeight / 2) radius = Math.max(radius, 4);
-            placeFoliageRow(random, mutablePos, row, radius, foliageHeight, trunkInfo, setter, layerCreator, config);
+            radii[row] = radius;
+        }
+
+        int effectiveHeight = foliageHeight;
+
+        // Phase B: normalize sections of 3, starting from the first section containing a big branch
+        if (hasBigBranches) {
+            // Drop incomplete tail
+            effectiveHeight = foliageHeight - (foliageHeight % 3);
+
+            // Find first section (of 3) containing a radius >= 4
+            int startSection = -1;
+            for (int row = 0; row < effectiveHeight; row += 3) {
+                if (radii[row] >= 4 || radii[row + 1] >= 4 || radii[row + 2] >= 4) {
+                    startSection = row;
+                    break;
+                }
+            }
+
+            if (startSection != -1) {
+                // Normalize sections from startSection to the end
+                for (int row = startSection; row < effectiveHeight; row += 3) {
+                    int sum = radii[row] + radii[row + 1] + radii[row + 2];
+                    int avg = Math.round(sum / 3.0F);
+                    int normalized = Math.max(avg, 4);
+                    radii[row] = normalized;
+                    radii[row + 1] = normalized;
+                    radii[row + 2] = normalized;
+                }
+            }
+        }
+
+        var foliageApexPos = attachment.pos().offset(0, foliageOffset, 0);
+        var mutablePos = new BlockPos.MutableBlockPos();
+        var layerCreator = new PlantopiaLayerCreator(config.foliageProvider()::getState, setter.foliage()::setSafely);
+
+        // Phase C: place
+        for (int row = 0; row < effectiveHeight; row++) {
+            mutablePos.setWithOffset(foliageApexPos, 0, -row, 0);
+            var trunkInfo = trunkWidthProvider.provide(trunkHeight + foliageOffset - row);
+            placeFoliageRow(random, mutablePos, row, radii[row], foliageHeight, trunkInfo, setter, layerCreator, config);
         }
     }
 
@@ -196,6 +230,14 @@ public class PlantopiaFirTreeFeature extends PlantopiaAbstractTreeFeature<Planto
                 placeBranchRow(random, center.offset(trunkInfo.end, 0, trunkInfo.begin), radius, Direction.EAST, setter, config);
                 placeBranchRow(random, center.offset(trunkInfo.end, 0, trunkInfo.end), radius, Direction.SOUTH, setter, config);
                 placeBranchRow(random, center.offset(trunkInfo.begin, 0, trunkInfo.end), radius, Direction.WEST, setter, config);
+            } else { // pattern == 1
+                // Fill the "body" of the crown on this layer (the square of the trunk) so that there is no void.
+                for (int dx = trunkInfo.begin; dx <= trunkInfo.end + 1; dx++) {
+                    for (int dz = trunkInfo.begin; dz <= trunkInfo.end + 1; dz++) {
+                        var pos = center.offset(dx, 0, dz);
+                        setter.foliage().setSafely(pos, config.foliageProvider().getState(random, pos));
+                    }
+                }
             }
             return;
         }

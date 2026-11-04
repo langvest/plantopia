@@ -4,12 +4,12 @@
         "default": "plantopia:fir_checked",
         "features": [
             {
-                "chance": 0.5,
-                "feature": "plantopia:mega_fir_checked"
+                "chance": 0.3333334,
+                "feature": "plantopia:tall_fir_checked"
             },
             {
-                "chance": 0.45,
-                "feature": "plantopia:tall_fir_checked"
+                "chance": 0.4633334,
+                "feature": "plantopia:mega_fir_checked"
             }
         ]
     }

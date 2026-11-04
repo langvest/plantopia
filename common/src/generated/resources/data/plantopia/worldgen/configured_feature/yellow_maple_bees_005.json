@@ -43,12 +43,12 @@
                 "type": "minecraft:weighted_list",
                 "distribution": [
                     {
-                        "data": 3,
-                        "weight": 4
+                        "data": 4,
+                        "weight": 5
                     },
                     {
-                        "data": 1,
-                        "weight": 5
+                        "data": 5,
+                        "weight": 2
                     }
                 ]
             },

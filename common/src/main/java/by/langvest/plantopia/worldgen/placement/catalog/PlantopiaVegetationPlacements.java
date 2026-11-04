@@ -307,7 +307,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(Biomes.DARK_FOREST)
                 .add(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA)
                 .add(PlantopiaBiomes.SEASONAL_FOREST, PlantopiaBiomes.SEASONAL_DARK_FOREST)
-                .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.MAPLE_WOODS, PlantopiaBiomes.AMBER_THICKET)
+                .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.AMBER_THICKET)
                 .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
             )
     );
@@ -734,20 +734,20 @@ public interface PlantopiaVegetationPlacements {
             )
     );
 
-    ResourceKey<PlacedFeature> FLOWER_PALE_GROVE = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.FLOWER_PALE_GROVE),
-        PlantopiaPlacementDeclaration.builder()
-            .feature(PlantopiaFeatures.FLOWER_PALE_GROVE)
-            .modifiers(context -> List.of(
-                PlantopiaRarityFilter.onAverageOnceEvery(8),
-                InSquarePlacement.spread(),
-                PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
-                BiomeFilter.biome()
-            ))
-            .biomes(biomes -> biomes
-                .add(PlantopiaBiomes.PALE_GROVE)
-            )
-    );
+//    ResourceKey<PlacedFeature> FLOWER_PALE_GROVE = declarePlacement(
+//        compileNameFrom(PlantopiaFeatures.FLOWER_PALE_GROVE),
+//        PlantopiaPlacementDeclaration.builder()
+//            .feature(PlantopiaFeatures.FLOWER_PALE_GROVE)
+//            .modifiers(context -> List.of(
+//                PlantopiaRarityFilter.onAverageOnceEvery(8),
+//                InSquarePlacement.spread(),
+//                PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+//                BiomeFilter.biome()
+//            ))
+//            .biomes(biomes -> biomes
+//                .add(PlantopiaBiomes.PALE_GROVE)
+//            )
+//    );
 
     ResourceKey<PlacedFeature> FLOWER_TEMPERATE_GLADE = declarePlacement(
         compileNameFrom(PlantopiaFeatures.FLOWER_TEMPERATE_GLADE),

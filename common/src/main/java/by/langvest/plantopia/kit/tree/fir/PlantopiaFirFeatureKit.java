@@ -23,9 +23,8 @@ import static by.langvest.plantopia.util.PlantopiaDictionary.MEGA;
 import static by.langvest.plantopia.util.PlantopiaDictionary.TALL;
 import static by.langvest.plantopia.util.helper.PlantopiaResourceHelper.compileNameFrom;
 import static by.langvest.plantopia.worldgen.feature.PlantopiaFeatureUtils.*;
-import static by.langvest.plantopia.worldgen.feature.PlantopiaTreeFeatureUtils.UPWARD_PINE_CONE_DECORATOR_001;
-import static by.langvest.plantopia.worldgen.util.PlantopiaProviderUtils.simpleProvider;
-import static by.langvest.plantopia.worldgen.util.PlantopiaProviderUtils.weightedProvider;
+import static by.langvest.plantopia.worldgen.feature.PlantopiaTreeFeatureUtils.UPWARD_PINE_CONE_DECORATOR_00077;
+import static by.langvest.plantopia.worldgen.util.PlantopiaProviderUtils.*;
 
 @ParametersAreNonnullByDefault
 public class PlantopiaFirFeatureKit extends PlantopiaKit {
@@ -56,13 +55,19 @@ public class PlantopiaFirFeatureKit extends PlantopiaKit {
             .add(PlantopiaIntProportion.relative(0.1F, 4), simpleProvider(stub.get()))
             .build();
 
+        var foliageOffset = weightedListInt(values -> values
+            .add(ConstantInt.of(1), 1)
+            .add(ConstantInt.of(2), 2)
+            .add(ConstantInt.of(3), 1)
+        );
+
         this.tree = PlantopiaFeatures.declareFeature(
             baseName,
             PlantopiaFeatureDeclaration.builder()
                 .feature(configuredFeature(PlantopiaFeatureTypes.FIR_TREE, context ->
                     new PlantopiaFirTreeConfiguration(
                         simpleProvider(log.get()),
-                        UniformInt.of(9, 11),
+                        UniformInt.of(7, 8),
                         ConstantInt.of(1),
                         simpleProvider(leaves.get()),
                         PlantopiaIntProportion.relative(
@@ -70,8 +75,8 @@ public class PlantopiaFirFeatureKit extends PlantopiaKit {
                             ConstantInt.of(8),
                             ConstantInt.of(10)
                         ),
-                        ConstantInt.of(1),
-                        List.of(UPWARD_PINE_CONE_DECORATOR_001.get())
+                        foliageOffset,
+                        List.of(UPWARD_PINE_CONE_DECORATOR_00077.get())
                     )
                 ))
         );
@@ -82,15 +87,15 @@ public class PlantopiaFirFeatureKit extends PlantopiaKit {
                 .feature(configuredFeature(PlantopiaFeatureTypes.FIR_TREE, context ->
                     new PlantopiaFirTreeConfiguration(
                         simpleProvider(log.get()),
-                        UniformInt.of(14, 20),
+                        UniformInt.of(10, 16),
                         ConstantInt.of(1),
                         simpleProvider(leaves.get()),
                         PlantopiaIntProportion.relative(
-                            UniformFloat.of(0.82F, 0.92F),
+                            UniformFloat.of(0.84F, 0.94F),
                             ConstantInt.of(8)
                         ),
-                        ConstantInt.of(1),
-                        List.of(UPWARD_PINE_CONE_DECORATOR_001.get(), tallBranchDecorator.get())
+                        foliageOffset,
+                        List.of(UPWARD_PINE_CONE_DECORATOR_00077.get(), tallBranchDecorator.get())
                     )
                 ))
         );
@@ -101,14 +106,14 @@ public class PlantopiaFirFeatureKit extends PlantopiaKit {
                 .feature(configuredFeature(PlantopiaFeatureTypes.FIR_TREE, context ->
                     new PlantopiaFirTreeConfiguration(
                         simpleProvider(log.get()),
-                        UniformInt.of(25, 35),
+                        UniformInt.of(22, 34),
                         ConstantInt.of(2),
                         simpleProvider(leaves.get()),
                         PlantopiaIntProportion.relative(
-                            UniformFloat.of(0.76F, 0.84F)
+                            UniformFloat.of(0.76F, 0.86F)
                         ),
-                        ConstantInt.of(1),
-                        List.of(UPWARD_PINE_CONE_DECORATOR_001.get(), megaBranchDecorator.get())
+                        foliageOffset,
+                        List.of(UPWARD_PINE_CONE_DECORATOR_00077.get(), megaBranchDecorator.get())
                     )
                 ))
         );
