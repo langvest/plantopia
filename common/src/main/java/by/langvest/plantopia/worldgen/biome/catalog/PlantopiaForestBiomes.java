@@ -77,8 +77,8 @@ public interface PlantopiaForestBiomes {
             .hasPrecipitation(true)
             .temperature(0.5F)
             .downfall(0.8F)
-            .grassColorOverride("#75b07f")
-            .foliageColorOverride("#67b181")
+            .grassColorOverride("#79b180")
+            .foliageColorOverride("#67b180")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
     );
@@ -364,6 +364,43 @@ public interface PlantopiaForestBiomes {
     ResourceKey<Biome> FIR_TAIGA = declareBiome(
         "fir_taiga",
         PlantopiaBiomeDeclaration.builder()
+            .apply(PlantopiaForestBiomes::firTaiga)
+    );
+
+    ResourceKey<Biome> OLD_GROWTH_FIR_TAIGA = declareBiome(
+        "old_growth_fir_taiga",
+        PlantopiaBiomeDeclaration.builder()
+            .apply(PlantopiaForestBiomes::firTaiga)
+    );
+
+    ResourceKey<Biome> SNOWY_FIR_TAIGA = declareBiome(
+        "snowy_fir_taiga",
+        PlantopiaBiomeDeclaration.builder()
+            .apply(PlantopiaForestBiomes::snowyFirTaiga)
+    );
+
+    ResourceKey<Biome> SNOWY_OLD_GROWTH_FIR_TAIGA = declareBiome(
+        "snowy_old_growth_fir_taiga",
+        PlantopiaBiomeDeclaration.builder()
+            .apply(PlantopiaForestBiomes::snowyFirTaiga)
+    );
+
+    /* HELPER METHODS *******************************************************/
+
+    static void aspenGroveColors(PlantopiaBiomeDeclaration.Builder builder) {
+        builder.grassColorOverride("#c8b348").foliageColorOverride("#c0a63e");
+    }
+
+    static void snowyAspenGroveColors(PlantopiaBiomeDeclaration.Builder builder) {
+        builder.grassColorOverride("#c06459").foliageColorOverride("#b3795a");
+    }
+
+    static void oakForestColors(PlantopiaBiomeDeclaration.Builder builder) {
+        builder.grassColorOverride("#92bd42").foliageColorOverride("#7cb312");
+    }
+
+    static void firTaiga(PlantopiaBiomeDeclaration.Builder builder) {
+        builder
             .applySpawn(BiomeDefaultFeatures::farmAnimals)
             .addSpawn(MobCategory.CREATURE, EntityType.WOLF, 8, 4, 4)
             .addSpawn(MobCategory.CREATURE, EntityType.RABBIT, 4, 2, 3)
@@ -380,23 +417,34 @@ public interface PlantopiaForestBiomes {
             .hasPrecipitation(true)
             .temperature(0.45F)
             .downfall(0.5F)
-            .grassColorOverride("#7fb380")
-//            .foliageColorOverride("#67b181")
+            .grassColorOverride("#79b187")
+            //            .foliageColorOverride("#67b181")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
-    );
-
-    /* HELPER METHODS *******************************************************/
-
-    static void aspenGroveColors(PlantopiaBiomeDeclaration.Builder builder) {
-        builder.grassColorOverride("#c8b348").foliageColorOverride("#c0a63e");
+            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST));
     }
 
-    static void snowyAspenGroveColors(PlantopiaBiomeDeclaration.Builder builder) {
-        builder.grassColorOverride("#c06459").foliageColorOverride("#b3795a");
-    }
-
-    static void oakForestColors(PlantopiaBiomeDeclaration.Builder builder) {
-        builder.grassColorOverride("#92bd42").foliageColorOverride("#7cb312");
+    static void snowyFirTaiga(PlantopiaBiomeDeclaration.Builder builder) {
+        builder
+            .applySpawn(BiomeDefaultFeatures::farmAnimals)
+            .addSpawn(MobCategory.CREATURE, EntityType.WOLF, 8, 4, 4)
+            .addSpawn(MobCategory.CREATURE, EntityType.RABBIT, 4, 2, 3)
+            .applySpawn(BiomeDefaultFeatures::commonSpawns)
+            .creatureGenerationProbability(0.07F)
+            .applyGeneration(PlantopiaOverworldBiomes::globalOverworldGeneration)
+            .applyGeneration(BiomeDefaultFeatures::addFerns)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultOres)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultSoftDisks)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultFlowers)
+            .applyGeneration(BiomeDefaultFeatures::addTaigaGrass)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultMushrooms)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
+            .applyGeneration(BiomeDefaultFeatures::addCommonBerryBushes)
+            .hasPrecipitation(true)
+            .temperature(-0.5F)
+            .downfall(0.4F)
+            .grassColorOverride("#79b187")
+            //            .foliageColorOverride("#67b181")
+            .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST));
     }
 }

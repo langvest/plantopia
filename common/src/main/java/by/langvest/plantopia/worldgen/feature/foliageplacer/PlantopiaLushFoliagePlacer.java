@@ -51,6 +51,9 @@ public class PlantopiaLushFoliagePlacer extends PlantopiaLayeredFoliagePlacer {
 
     @Override
     public int foliageHeight(RandomSource random, int trunkHeight, TreeConfiguration config) {
-        return height.sample(random, trunkHeight, h -> h % 2 == 0 ? h : h - 1);
+        return height.sample(random, trunkHeight, h -> {
+            int rounded = Math.round(h);
+            return rounded % 2 == 0 ? rounded : rounded - 1;
+        });
     }
 }

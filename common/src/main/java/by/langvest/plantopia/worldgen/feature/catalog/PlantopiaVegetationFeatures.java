@@ -451,7 +451,7 @@ public interface PlantopiaVegetationFeatures {
         patchNameOf(PlantopiaBlocks.VIOLET),
         PlantopiaFeatureDeclaration.builder()
             .feature(randomPatch(context ->
-                new RandomPatchConfiguration(32, 6, 2, PlacementUtils.onlyWhenEmpty(
+                new RandomPatchConfiguration(16, 4, 2, PlacementUtils.onlyWhenEmpty(
                     PlantopiaFeatureTypes.NATURAL_BLOCK.get(),
                     simpleConfig(PlantopiaBlocks.VIOLET.get())
                 ))

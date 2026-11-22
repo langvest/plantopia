@@ -125,6 +125,7 @@ public class PlantopiaFirTreeFeature extends PlantopiaAbstractTreeFeature<Planto
         PlantopiaFirTreeConfiguration config
     ) {
         var mutablePos = new BlockPos.MutableBlockPos();
+        int foliageCoverHeight = Mth.randomBetweenInclusive(random, 0, 2);
 
         for (int dy = 0; dy < trunkHeight; dy++) {
             var trunkInfo = trunkWidthProvider.provide(dy);
@@ -134,13 +135,18 @@ public class PlantopiaFirTreeFeature extends PlantopiaAbstractTreeFeature<Planto
                     if (dy == 0) {
                         mutablePos.setWithOffset(origin, dx, -1, dz);
                         var stateBelow = level.getBlockState(mutablePos);
-                        if (PlantopiaBlockHelper.isAirOrFluid(stateBelow) || stateBelow.is(BlockTags.REPLACEABLE_BY_TREES) || PlantopiaDirtUtils.canConvertToDirt(stateBelow)) {
+                        if (PlantopiaBlockHelper.isAirOrFluid(stateBelow) || stateBelow.is(BlockTags.REPLACEABLE_BY_TREES) || PlantopiaDirtUtils.canConvertToDirt(stateBelow) || !stateBelow.isSolidRender(level, mutablePos)) {
                             setter.root().accept(mutablePos, PlantopiaDirtUtils.getCorrespondingState(stateBelow, Blocks.DIRT.defaultBlockState()));
                         }
                     }
 
                     mutablePos.setWithOffset(origin, dx, dy, dz);
-                    setter.trunk().accept(mutablePos, config.trunkProvider().getState(random, mutablePos));
+
+                    if (dy > trunkHeight - 1 - foliageCoverHeight) {
+                        setter.foliage().setSafely(mutablePos, config.foliageProvider().getState(random, mutablePos));
+                    } else {
+                        setter.trunk().accept(mutablePos, config.trunkProvider().getState(random, mutablePos));
+                    }
                 }
             }
         }
@@ -163,10 +169,11 @@ public class PlantopiaFirTreeFeature extends PlantopiaAbstractTreeFeature<Planto
         boolean hasBigBranches = false;
 
         for (int row = 0; row < foliageHeight; row++) {
+            int pattern = row % 3;
             int grow = Math.min((row + 3) / 3, 6);
             int shrink = 3 + foliageHeight - row;
             int radius = Math.min(grow, Math.min(shrink, 6));
-            if (radius >= 4) hasBigBranches = true;
+            if (pattern != 0 && radius >= 4) hasBigBranches = true;
             radii[row] = radius;
         }
 

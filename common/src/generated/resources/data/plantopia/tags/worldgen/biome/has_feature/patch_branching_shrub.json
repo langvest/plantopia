@@ -16,10 +16,13 @@
         "plantopia:fir_taiga",
         "plantopia:maple_woods",
         "plantopia:oak_forest",
+        "plantopia:old_growth_fir_taiga",
         "plantopia:old_growth_oak_forest",
         "plantopia:seasonal_dark_forest",
         "plantopia:seasonal_forest",
         "plantopia:snowy_aspen_grove",
+        "plantopia:snowy_fir_taiga",
+        "plantopia:snowy_old_growth_fir_taiga",
         {
             "id": "hybrid_beta:autumnal_forest",
             "required": false

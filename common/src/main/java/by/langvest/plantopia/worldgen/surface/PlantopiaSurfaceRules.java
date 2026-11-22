@@ -5,39 +5,41 @@ import by.langvest.plantopia.worldgen.biome.catalog.PlantopiaBiomes;
 import by.langvest.plantopia.worldgen.noise.PlantopiaNoises;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import terrablender.api.SurfaceRuleManager;
 
+import static net.minecraft.world.level.levelgen.SurfaceRules.*;
+
 /**
  * @see net.minecraft.data.worldgen.SurfaceRuleData
  */
 public class PlantopiaSurfaceRules {
-    private static final SurfaceRules.ConditionSource IS_ABOVE_62 = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(62), 0);
-    private static final SurfaceRules.ConditionSource IS_ABOVE_63 = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(63), 0);
+    private static final ConditionSource IS_ABOVE_62 = yBlockCheck(VerticalAnchor.absolute(62), 0);
+    private static final ConditionSource IS_ABOVE_63 = yBlockCheck(VerticalAnchor.absolute(63), 0);
 
     @Contract(value = "_ -> new", pure = true)
-    private static SurfaceRules.@NotNull ConditionSource gravelNoiseAbove(double value) {
-        return SurfaceRules.noiseCondition(PlantopiaNoises.GRAVEL, value / 8.25F, Double.MAX_VALUE);
+    private static @NotNull ConditionSource gravelNoiseAbove(double value) {
+        return noiseCondition(PlantopiaNoises.GRAVEL, value / 8.25F, Double.MAX_VALUE);
     }
 
-    private static SurfaceRules.@NotNull RuleSource placeDeep(SurfaceRules.RuleSource topMaterial, SurfaceRules.RuleSource bottomMaterial) {
-        return SurfaceRules.sequence(
-            SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, topMaterial),
-            SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, topMaterial),
-            SurfaceRules.ifTrue(SurfaceRules.DEEP_UNDER_FLOOR, bottomMaterial)
+    private static @NotNull RuleSource placeDeep(RuleSource topMaterial, RuleSource bottomMaterial) {
+        return sequence(
+            ifTrue(ON_FLOOR, topMaterial),
+            ifTrue(UNDER_FLOOR, topMaterial),
+            ifTrue(DEEP_UNDER_FLOOR, bottomMaterial)
         );
     }
 
-    private static SurfaceRules.@NotNull RuleSource placeDeep(SurfaceRules.RuleSource material) {
+    private static @NotNull RuleSource placeDeep(RuleSource material) {
         return placeDeep(material, material);
     }
 
-    public static SurfaceRules.@NotNull RuleSource overworld() {
+    public static @NotNull RuleSource overworld() {
         var water = makeStateRule(Blocks.WATER);
         var podzol = makeStateRule(Blocks.PODZOL);
+        var coarseDirt = makeStateRule(Blocks.COARSE_DIRT);
         var rottedDirt = makeStateRule(Blocks.ROOTED_DIRT);
         var gravel = makeStateRule(Blocks.GRAVEL);
         var stone = makeStateRule(Blocks.STONE);
@@ -45,63 +47,71 @@ public class PlantopiaSurfaceRules {
         var sandstone = makeStateRule(Blocks.SANDSTONE);
         var mud = makeStateRule(Blocks.MUD);
 
-        SurfaceRules.RuleSource sandAndSandstone = SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.ON_CEILING, sandstone), sand);
-        SurfaceRules.RuleSource gravelAndStone = SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.ON_CEILING, stone), gravel);
+        RuleSource sandAndSandstone = sequence(ifTrue(ON_CEILING, sandstone), sand);
+        RuleSource gravelAndStone = sequence(ifTrue(ON_CEILING, stone), gravel);
 
-        return SurfaceRules.sequence(
-            SurfaceRules.ifTrue(
-                SurfaceRules.isBiome(PlantopiaBiomes.MAPLE_WOODS),
-                SurfaceRules.sequence(
-                    SurfaceRules.ifTrue(
-                        SurfaceRules.noiseCondition(PlantopiaNoises.GRAVEL, 0.34D, 0.46D),
+        return sequence(
+            ifTrue(
+                isBiome(PlantopiaBiomes.MAPLE_WOODS),
+                sequence(
+                    ifTrue(
+                        noiseCondition(PlantopiaNoises.GRAVEL, 0.34D, 0.46D),
                         placeDeep(gravelAndStone, stone)
                     ),
-                    SurfaceRules.ifTrue(
-                        SurfaceRules.noiseCondition(PlantopiaNoises.GRAVEL, 0.26D, 0.34D),
+                    ifTrue(
+                        noiseCondition(PlantopiaNoises.GRAVEL, 0.26D, 0.34D),
                         placeDeep(stone)
                     )
                 )
             ),
-            SurfaceRules.ifTrue(
-                SurfaceRules.isBiome(PlantopiaBiomes.GRAVELLY_RIVER),
-                placeDeep(gravelAndStone, stone)
+            ifTrue(
+                isBiome(PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA),
+                sequence(
+                    ifTrue(
+                        noiseCondition(PlantopiaNoises.COARSE_DIRT, 0.12D, 0.22D),
+                        placeDeep(stone)
+                    ),
+                    ifTrue(
+                        noiseCondition(PlantopiaNoises.COARSE_DIRT, 0.12D, 0.36D),
+                        ifTrue(ON_FLOOR, coarseDirt)
+                    ),
+                    ifTrue(
+                        noiseCondition(PlantopiaNoises.COARSE_DIRT, -0.86D, -0.36D),
+                        ifTrue(ON_FLOOR, coarseDirt)
+                    )
+                )
             ),
-            SurfaceRules.ifTrue(
-                SurfaceRules.isBiome(PlantopiaBiomes.MUDDY_RIVER),
-                placeDeep(mud, stone)
-            ),
-            SurfaceRules.ifTrue(
-                SurfaceRules.isBiome(PlantopiaBiomes.SANDY_RIVER),
-                placeDeep(sandAndSandstone, sandstone)
-            ),
-            SurfaceRules.ifTrue(
-                SurfaceRules.ON_FLOOR,
-                SurfaceRules.sequence(
-                    SurfaceRules.ifTrue(
+            ifTrue(isBiome(PlantopiaBiomes.GRAVELLY_RIVER), placeDeep(gravelAndStone, stone)),
+            ifTrue(isBiome(PlantopiaBiomes.MUDDY_RIVER), placeDeep(mud, stone)),
+            ifTrue(isBiome(PlantopiaBiomes.SANDY_RIVER), placeDeep(sandAndSandstone, sandstone)),
+            ifTrue(
+                ON_FLOOR,
+                sequence(
+                    ifTrue(
                         // Marsh water noise
-                        SurfaceRules.isBiome(PlantopiaBiomes.MARSH, PlantopiaBiomes.DEAD_MARSH),
-                        SurfaceRules.ifTrue(
+                        isBiome(PlantopiaBiomes.MARSH, PlantopiaBiomes.DEAD_MARSH),
+                        ifTrue(
                             IS_ABOVE_62,
-                            SurfaceRules.ifTrue(
-                                SurfaceRules.not(IS_ABOVE_63),
-                                SurfaceRules.ifTrue(
-                                    SurfaceRules.noiseCondition(PlantopiaNoises.MARSH, 0.0D),
+                            ifTrue(
+                                not(IS_ABOVE_63),
+                                ifTrue(
+                                    noiseCondition(PlantopiaNoises.MARSH, 0.0D),
                                     water
                                 )
                             )
                         )
                     ),
-                    SurfaceRules.ifTrue(
-                        SurfaceRules.isBiome(PlantopiaBiomes.BOREAL_FOREST),
-                        SurfaceRules.ifTrue(
-                            SurfaceRules.noiseCondition(PlantopiaNoises.PODZOL, 0.2D),
+                    ifTrue(
+                        isBiome(PlantopiaBiomes.BOREAL_FOREST),
+                        ifTrue(
+                            noiseCondition(PlantopiaNoises.PODZOL, 0.2D),
                             podzol
                         )
                     ),
-                    SurfaceRules.ifTrue(
-                        SurfaceRules.isBiome(PlantopiaBiomes.ASPEN_GROVE),
-                        SurfaceRules.ifTrue(
-                            SurfaceRules.noiseCondition(PlantopiaNoises.ROTTED_DIRT, 0.2D),
+                    ifTrue(
+                        isBiome(PlantopiaBiomes.ASPEN_GROVE),
+                        ifTrue(
+                            noiseCondition(PlantopiaNoises.ROTTED_DIRT, 0.2D),
                             rottedDirt
                         )
                     )
@@ -110,255 +120,255 @@ public class PlantopiaSurfaceRules {
         );
     }
 
-//    public static SurfaceRules.RuleSource overworldLike(boolean aboveGround, boolean bedrockRoof, boolean bedrockFloor) {
+//    public static RuleSource overworldLike(boolean aboveGround, boolean bedrockRoof, boolean bedrockFloor) {
 //        // Condition sources
-//        SurfaceRules.ConditionSource isAboveY97 = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(97), 2);
-//        SurfaceRules.ConditionSource isAboveY256 = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(256), 0);
-//        SurfaceRules.ConditionSource isBelowY63 = SurfaceRules.yStartCheck(VerticalAnchor.absolute(63), -1);
-//        SurfaceRules.ConditionSource isAboveY74 = SurfaceRules.yStartCheck(VerticalAnchor.absolute(74), 1);
-//        SurfaceRules.ConditionSource isAboveY60 = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(60), 0);
-//        SurfaceRules.ConditionSource isAboveY62 = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(62), 0);
-//        SurfaceRules.ConditionSource isAboveY63 = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(63), 0);
-//        SurfaceRules.ConditionSource isWaterAtOrAbove = SurfaceRules.waterBlockCheck(-1, 0);
-//        SurfaceRules.ConditionSource isWater = SurfaceRules.waterBlockCheck(0, 0);
-//        SurfaceRules.ConditionSource isWater6BlocksBelow = SurfaceRules.waterStartCheck(-6, -1);
-//        SurfaceRules.ConditionSource isHole = SurfaceRules.hole();
-//        SurfaceRules.ConditionSource isFrozenOcean = SurfaceRules.isBiome(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN);
-//        SurfaceRules.ConditionSource isSteep = SurfaceRules.steep();
-//        SurfaceRules.ConditionSource isWarmOrBeach = SurfaceRules.isBiome(Biomes.WARM_OCEAN, Biomes.BEACH, Biomes.SNOWY_BEACH);
-//        SurfaceRules.ConditionSource isDesert = SurfaceRules.isBiome(Biomes.DESERT);
+//        ConditionSource isAboveY97 = yBlockCheck(VerticalAnchor.absolute(97), 2);
+//        ConditionSource isAboveY256 = yBlockCheck(VerticalAnchor.absolute(256), 0);
+//        ConditionSource isBelowY63 = yStartCheck(VerticalAnchor.absolute(63), -1);
+//        ConditionSource isAboveY74 = yStartCheck(VerticalAnchor.absolute(74), 1);
+//        ConditionSource isAboveY60 = yBlockCheck(VerticalAnchor.absolute(60), 0);
+//        ConditionSource isAboveY62 = yBlockCheck(VerticalAnchor.absolute(62), 0);
+//        ConditionSource isAboveY63 = yBlockCheck(VerticalAnchor.absolute(63), 0);
+//        ConditionSource isWaterAtOrAbove = waterBlockCheck(-1, 0);
+//        ConditionSource isWater = waterBlockCheck(0, 0);
+//        ConditionSource isWater6BlocksBelow = waterStartCheck(-6, -1);
+//        ConditionSource isHole = hole();
+//        ConditionSource isFrozenOcean = isBiome(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN);
+//        ConditionSource isSteep = steep();
+//        ConditionSource isWarmOrBeach = isBiome(Biomes.WARM_OCEAN, Biomes.BEACH, Biomes.SNOWY_BEACH);
+//        ConditionSource isDesert = isBiome(Biomes.DESERT);
 //
 //        // Surface noise conditions for badlands
-//        SurfaceRules.ConditionSource surfaceNoiseLow = SurfaceRules.noiseCondition(Noises.SURFACE, -0.909, -0.5454);
-//        SurfaceRules.ConditionSource surfaceNoiseMid = SurfaceRules.noiseCondition(Noises.SURFACE, -0.1818, 0.1818);
-//        SurfaceRules.ConditionSource surfaceNoiseHigh = SurfaceRules.noiseCondition(Noises.SURFACE, 0.5454, 0.909);
+//        ConditionSource surfaceNoiseLow = noiseCondition(Noises.SURFACE, -0.909, -0.5454);
+//        ConditionSource surfaceNoiseMid = noiseCondition(Noises.SURFACE, -0.1818, 0.1818);
+//        ConditionSource surfaceNoiseHigh = noiseCondition(Noises.SURFACE, 0.5454, 0.909);
 //
 //        // Rule sources
-//        SurfaceRules.RuleSource grassOrDirt = SurfaceRules.sequence(SurfaceRules.ifTrue(isWater, GRASS_BLOCK), DIRT);
-//        SurfaceRules.RuleSource sandAndSandstone = SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.ON_CEILING, SANDSTONE), SAND);
-//        SurfaceRules.RuleSource gravelAndStone = SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.ON_CEILING, STONE), GRAVEL);
+//        RuleSource grassOrDirt = sequence(ifTrue(isWater, GRASS_BLOCK), DIRT);
+//        RuleSource sandAndSandstone = sequence(ifTrue(ON_CEILING, SANDSTONE), SAND);
+//        RuleSource gravelAndStone = sequence(ifTrue(ON_CEILING, STONE), GRAVEL);
 //
-//        SurfaceRules.RuleSource mountainAndBeachMaterial = SurfaceRules.sequence(
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.STONY_PEAKS),
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.CALCITE, -0.0125, 0.0125), CALCITE),
+//        RuleSource mountainAndBeachMaterial = sequence(
+//            ifTrue(
+//                isBiome(Biomes.STONY_PEAKS),
+//                sequence(
+//                    ifTrue(noiseCondition(Noises.CALCITE, -0.0125, 0.0125), CALCITE),
 //                    STONE
 //                )
 //            ),
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.STONY_SHORE),
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.GRAVEL, -0.05, 0.05), gravelAndStone),
+//            ifTrue(
+//                isBiome(Biomes.STONY_SHORE),
+//                sequence(
+//                    ifTrue(noiseCondition(Noises.GRAVEL, -0.05, 0.05), gravelAndStone),
 //                    STONE
 //                )
 //            ),
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.WINDSWEPT_HILLS),
-//                SurfaceRules.ifTrue(surfaceNoiseAbove(1.0D), STONE)
+//            ifTrue(
+//                isBiome(Biomes.WINDSWEPT_HILLS),
+//                ifTrue(surfaceNoiseAbove(1.0D), STONE)
 //            ),
-//            SurfaceRules.ifTrue(isWarmOrBeach, sandAndSandstone),
-//            SurfaceRules.ifTrue(isDesert, sandAndSandstone),
-//            SurfaceRules.ifTrue(SurfaceRules.isBiome(Biomes.DRIPSTONE_CAVES), STONE)
+//            ifTrue(isWarmOrBeach, sandAndSandstone),
+//            ifTrue(isDesert, sandAndSandstone),
+//            ifTrue(isBiome(Biomes.DRIPSTONE_CAVES), STONE)
 //        );
 //
-//        SurfaceRules.RuleSource powderSnowLayer = SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.POWDER_SNOW, 0.45, 0.58), SurfaceRules.ifTrue(isWater, POWDER_SNOW));
-//        SurfaceRules.RuleSource thickerPowderSnowLayer = SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.POWDER_SNOW, 0.35, 0.6), SurfaceRules.ifTrue(isWater, POWDER_SNOW));
+//        RuleSource powderSnowLayer = ifTrue(noiseCondition(Noises.POWDER_SNOW, 0.45, 0.58), ifTrue(isWater, POWDER_SNOW));
+//        RuleSource thickerPowderSnowLayer = ifTrue(noiseCondition(Noises.POWDER_SNOW, 0.35, 0.6), ifTrue(isWater, POWDER_SNOW));
 //
-//        SurfaceRules.RuleSource erodedSurfaceMaterial = SurfaceRules.sequence(
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.FROZEN_PEAKS),
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(isSteep, PACKED_ICE),
-//                    SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PACKED_ICE, -0.5F, 0.2), PACKED_ICE),
-//                    SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.ICE, -0.0625F, 0.025), ICE),
-//                    SurfaceRules.ifTrue(isWater, SNOW_BLOCK)
+//        RuleSource erodedSurfaceMaterial = sequence(
+//            ifTrue(
+//                isBiome(Biomes.FROZEN_PEAKS),
+//                sequence(
+//                    ifTrue(isSteep, PACKED_ICE),
+//                    ifTrue(noiseCondition(Noises.PACKED_ICE, -0.5F, 0.2), PACKED_ICE),
+//                    ifTrue(noiseCondition(Noises.ICE, -0.0625F, 0.025), ICE),
+//                    ifTrue(isWater, SNOW_BLOCK)
 //                )
 //            ),
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.SNOWY_SLOPES),
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(isSteep, STONE),
+//            ifTrue(
+//                isBiome(Biomes.SNOWY_SLOPES),
+//                sequence(
+//                    ifTrue(isSteep, STONE),
 //                    powderSnowLayer,
-//                    SurfaceRules.ifTrue(isWater, SNOW_BLOCK)
+//                    ifTrue(isWater, SNOW_BLOCK)
 //                )
 //            ),
-//            SurfaceRules.ifTrue(SurfaceRules.isBiome(Biomes.JAGGED_PEAKS), STONE),
-//            SurfaceRules.ifTrue(SurfaceRules.isBiome(Biomes.GROVE), SurfaceRules.sequence(powderSnowLayer, DIRT)),
+//            ifTrue(isBiome(Biomes.JAGGED_PEAKS), STONE),
+//            ifTrue(isBiome(Biomes.GROVE), sequence(powderSnowLayer, DIRT)),
 //            mountainAndBeachMaterial,
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.WINDSWEPT_SAVANNA),
-//                SurfaceRules.ifTrue(surfaceNoiseAbove(1.75D), STONE)
+//            ifTrue(
+//                isBiome(Biomes.WINDSWEPT_SAVANNA),
+//                ifTrue(surfaceNoiseAbove(1.75D), STONE)
 //            ),
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.WINDSWEPT_GRAVELLY_HILLS),
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(surfaceNoiseAbove(2.0D), gravelAndStone),
-//                    SurfaceRules.ifTrue(surfaceNoiseAbove(1.0D), STONE),
-//                    SurfaceRules.ifTrue(surfaceNoiseAbove(-1.0D), DIRT),
+//            ifTrue(
+//                isBiome(Biomes.WINDSWEPT_GRAVELLY_HILLS),
+//                sequence(
+//                    ifTrue(surfaceNoiseAbove(2.0D), gravelAndStone),
+//                    ifTrue(surfaceNoiseAbove(1.0D), STONE),
+//                    ifTrue(surfaceNoiseAbove(-1.0D), DIRT),
 //                    gravelAndStone
 //                )
 //            ),
-//            SurfaceRules.ifTrue(SurfaceRules.isBiome(Biomes.MANGROVE_SWAMP), MUD),
+//            ifTrue(isBiome(Biomes.MANGROVE_SWAMP), MUD),
 //            DIRT
 //        );
 //
-//        SurfaceRules.RuleSource surfaceMaterial = SurfaceRules.sequence(
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.FROZEN_PEAKS),
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(isSteep, PACKED_ICE),
-//                    SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PACKED_ICE, 0.0F, 0.2), PACKED_ICE),
-//                    SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.ICE, 0.0F, 0.025), ICE),
-//                    SurfaceRules.ifTrue(isWater, SNOW_BLOCK)
+//        RuleSource surfaceMaterial = sequence(
+//            ifTrue(
+//                isBiome(Biomes.FROZEN_PEAKS),
+//                sequence(
+//                    ifTrue(isSteep, PACKED_ICE),
+//                    ifTrue(noiseCondition(Noises.PACKED_ICE, 0.0F, 0.2), PACKED_ICE),
+//                    ifTrue(noiseCondition(Noises.ICE, 0.0F, 0.025), ICE),
+//                    ifTrue(isWater, SNOW_BLOCK)
 //                )
 //            ),
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.SNOWY_SLOPES),
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(isSteep, STONE),
+//            ifTrue(
+//                isBiome(Biomes.SNOWY_SLOPES),
+//                sequence(
+//                    ifTrue(isSteep, STONE),
 //                    thickerPowderSnowLayer,
-//                    SurfaceRules.ifTrue(isWater, SNOW_BLOCK)
+//                    ifTrue(isWater, SNOW_BLOCK)
 //                )
 //            ),
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.JAGGED_PEAKS),
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(isSteep, STONE),
-//                    SurfaceRules.ifTrue(isWater, SNOW_BLOCK)
+//            ifTrue(
+//                isBiome(Biomes.JAGGED_PEAKS),
+//                sequence(
+//                    ifTrue(isSteep, STONE),
+//                    ifTrue(isWater, SNOW_BLOCK)
 //                )
 //            ),
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.GROVE),
-//                SurfaceRules.sequence(
+//            ifTrue(
+//                isBiome(Biomes.GROVE),
+//                sequence(
 //                    thickerPowderSnowLayer,
-//                    SurfaceRules.ifTrue(isWater, SNOW_BLOCK)
+//                    ifTrue(isWater, SNOW_BLOCK)
 //                )
 //            ),
 //            mountainAndBeachMaterial,
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.WINDSWEPT_SAVANNA),
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(surfaceNoiseAbove(1.75D), STONE),
-//                    SurfaceRules.ifTrue(surfaceNoiseAbove(-0.5D), COARSE_DIRT)
+//            ifTrue(
+//                isBiome(Biomes.WINDSWEPT_SAVANNA),
+//                sequence(
+//                    ifTrue(surfaceNoiseAbove(1.75D), STONE),
+//                    ifTrue(surfaceNoiseAbove(-0.5D), COARSE_DIRT)
 //                )
 //            ),
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.WINDSWEPT_GRAVELLY_HILLS),
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(surfaceNoiseAbove(2.0D), gravelAndStone),
-//                    SurfaceRules.ifTrue(surfaceNoiseAbove(1.0D), STONE),
-//                    SurfaceRules.ifTrue(surfaceNoiseAbove(-1.0D), grassOrDirt),
+//            ifTrue(
+//                isBiome(Biomes.WINDSWEPT_GRAVELLY_HILLS),
+//                sequence(
+//                    ifTrue(surfaceNoiseAbove(2.0D), gravelAndStone),
+//                    ifTrue(surfaceNoiseAbove(1.0D), STONE),
+//                    ifTrue(surfaceNoiseAbove(-1.0D), grassOrDirt),
 //                    gravelAndStone
 //                )
 //            ),
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA),
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(surfaceNoiseAbove(1.75D), COARSE_DIRT),
-//                    SurfaceRules.ifTrue(surfaceNoiseAbove(-0.95D), PODZOL)
+//            ifTrue(
+//                isBiome(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA),
+//                sequence(
+//                    ifTrue(surfaceNoiseAbove(1.75D), COARSE_DIRT),
+//                    ifTrue(surfaceNoiseAbove(-0.95D), PODZOL)
 //                )
 //            ),
-//            SurfaceRules.ifTrue(SurfaceRules.isBiome(Biomes.ICE_SPIKES), SurfaceRules.ifTrue(isWater, SNOW_BLOCK)),
-//            SurfaceRules.ifTrue(SurfaceRules.isBiome(Biomes.MANGROVE_SWAMP), MUD),
-//            SurfaceRules.ifTrue(SurfaceRules.isBiome(Biomes.MUSHROOM_FIELDS), MYCELIUM),
+//            ifTrue(isBiome(Biomes.ICE_SPIKES), ifTrue(isWater, SNOW_BLOCK)),
+//            ifTrue(isBiome(Biomes.MANGROVE_SWAMP), MUD),
+//            ifTrue(isBiome(Biomes.MUSHROOM_FIELDS), MYCELIUM),
 //            grassOrDirt
 //        );
 //
-//        SurfaceRules.RuleSource overworldSurfaceRules = SurfaceRules.sequence(
+//        RuleSource overworldSurfaceRules = sequence(
 //            // Floor-specific rules
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.ON_FLOOR,
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(
-//                        SurfaceRules.isBiome(Biomes.WOODED_BADLANDS),
-//                        SurfaceRules.ifTrue(
+//            ifTrue(
+//                ON_FLOOR,
+//                sequence(
+//                    ifTrue(
+//                        isBiome(Biomes.WOODED_BADLANDS),
+//                        ifTrue(
 //                            isAboveY97,
-//                            SurfaceRules.sequence(
-//                                SurfaceRules.ifTrue(surfaceNoiseLow, COARSE_DIRT),
-//                                SurfaceRules.ifTrue(surfaceNoiseMid, COARSE_DIRT),
-//                                SurfaceRules.ifTrue(surfaceNoiseHigh, COARSE_DIRT),
+//                            sequence(
+//                                ifTrue(surfaceNoiseLow, COARSE_DIRT),
+//                                ifTrue(surfaceNoiseMid, COARSE_DIRT),
+//                                ifTrue(surfaceNoiseHigh, COARSE_DIRT),
 //                                grassOrDirt
 //                            )
 //                        )
 //                    ),
-//                    SurfaceRules.ifTrue(
-//                        SurfaceRules.isBiome(Biomes.SWAMP),
-//                        SurfaceRules.ifTrue(
+//                    ifTrue(
+//                        isBiome(Biomes.SWAMP),
+//                        ifTrue(
 //                            isAboveY62,
-//                            SurfaceRules.ifTrue(
-//                                SurfaceRules.not(isAboveY63),
-//                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SWAMP, 0.0D), WATER)
+//                            ifTrue(
+//                                not(isAboveY63),
+//                                ifTrue(noiseCondition(Noises.SWAMP, 0.0D), WATER)
 //                            )
 //                        )
 //                    ),
-//                    SurfaceRules.ifTrue(
-//                        SurfaceRules.isBiome(Biomes.MANGROVE_SWAMP),
-//                        SurfaceRules.ifTrue(
+//                    ifTrue(
+//                        isBiome(Biomes.MANGROVE_SWAMP),
+//                        ifTrue(
 //                            isAboveY60,
-//                            SurfaceRules.ifTrue(
-//                                SurfaceRules.not(isAboveY63),
-//                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SWAMP, 0.0D), WATER)
+//                            ifTrue(
+//                                not(isAboveY63),
+//                                ifTrue(noiseCondition(Noises.SWAMP, 0.0D), WATER)
 //                            )
 //                        )
 //                    )
 //                )
 //            ),
 //            // Badlands-specific rules
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.isBiome(Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS),
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(
-//                        SurfaceRules.ON_FLOOR,
-//                        SurfaceRules.sequence(
-//                            SurfaceRules.ifTrue(isAboveY256, ORANGE_TERRACOTTA),
-//                            SurfaceRules.ifTrue(
+//            ifTrue(
+//                isBiome(Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS),
+//                sequence(
+//                    ifTrue(
+//                        ON_FLOOR,
+//                        sequence(
+//                            ifTrue(isAboveY256, ORANGE_TERRACOTTA),
+//                            ifTrue(
 //                                isAboveY74,
-//                                SurfaceRules.sequence(
-//                                    SurfaceRules.ifTrue(surfaceNoiseLow, TERRACOTTA),
-//                                    SurfaceRules.ifTrue(surfaceNoiseMid, TERRACOTTA),
-//                                    SurfaceRules.ifTrue(surfaceNoiseHigh, TERRACOTTA),
-//                                    SurfaceRules.bandlands()
+//                                sequence(
+//                                    ifTrue(surfaceNoiseLow, TERRACOTTA),
+//                                    ifTrue(surfaceNoiseMid, TERRACOTTA),
+//                                    ifTrue(surfaceNoiseHigh, TERRACOTTA),
+//                                    bandlands()
 //                                )
 //                            ),
-//                            SurfaceRules.ifTrue(
+//                            ifTrue(
 //                                isWaterAtOrAbove,
-//                                SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.ON_CEILING, RED_SANDSTONE), RED_SAND)
+//                                sequence(ifTrue(ON_CEILING, RED_SANDSTONE), RED_SAND)
 //                            ),
-//                            SurfaceRules.ifTrue(SurfaceRules.not(isHole), ORANGE_TERRACOTTA),
-//                            SurfaceRules.ifTrue(isWater6BlocksBelow, WHITE_TERRACOTTA),
+//                            ifTrue(not(isHole), ORANGE_TERRACOTTA),
+//                            ifTrue(isWater6BlocksBelow, WHITE_TERRACOTTA),
 //                            gravelAndStone
 //                        )
 //                    ),
-//                    SurfaceRules.ifTrue(
+//                    ifTrue(
 //                        isBelowY63,
-//                        SurfaceRules.sequence(
-//                            SurfaceRules.ifTrue(
+//                        sequence(
+//                            ifTrue(
 //                                isAboveY63,
-//                                SurfaceRules.ifTrue(SurfaceRules.not(isAboveY74), ORANGE_TERRACOTTA)
+//                                ifTrue(not(isAboveY74), ORANGE_TERRACOTTA)
 //                            ),
-//                            SurfaceRules.bandlands()
+//                            bandlands()
 //                        )
 //                    ),
-//                    SurfaceRules.ifTrue(
-//                        SurfaceRules.UNDER_FLOOR,
-//                        SurfaceRules.ifTrue(isWater6BlocksBelow, WHITE_TERRACOTTA)
+//                    ifTrue(
+//                        UNDER_FLOOR,
+//                        ifTrue(isWater6BlocksBelow, WHITE_TERRACOTTA)
 //                    )
 //                )
 //            ),
 //            // Water-related rules
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.ON_FLOOR,
-//                SurfaceRules.ifTrue(
+//            ifTrue(
+//                ON_FLOOR,
+//                ifTrue(
 //                    isWaterAtOrAbove,
-//                    SurfaceRules.sequence(
-//                        SurfaceRules.ifTrue(
+//                    sequence(
+//                        ifTrue(
 //                            isFrozenOcean,
-//                            SurfaceRules.ifTrue(
+//                            ifTrue(
 //                                isHole,
-//                                SurfaceRules.sequence(
-//                                    SurfaceRules.ifTrue(isWater, AIR),
-//                                    SurfaceRules.ifTrue(SurfaceRules.temperature(), ICE),
+//                                sequence(
+//                                    ifTrue(isWater, AIR),
+//                                    ifTrue(temperature(), ICE),
 //                                    WATER
 //                                )
 //                            )
@@ -367,46 +377,46 @@ public class PlantopiaSurfaceRules {
 //                    )
 //                )
 //            ),
-//            SurfaceRules.ifTrue(
+//            ifTrue(
 //                isWater6BlocksBelow,
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(
-//                        SurfaceRules.ON_FLOOR,
-//                        SurfaceRules.ifTrue(
+//                sequence(
+//                    ifTrue(
+//                        ON_FLOOR,
+//                        ifTrue(
 //                            isFrozenOcean,
-//                            SurfaceRules.ifTrue(isHole, WATER)
+//                            ifTrue(isHole, WATER)
 //                        )
 //                    ),
-//                    SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, erodedSurfaceMaterial),
-//                    SurfaceRules.ifTrue(isWarmOrBeach, SurfaceRules.ifTrue(SurfaceRules.DEEP_UNDER_FLOOR, SANDSTONE)),
-//                    SurfaceRules.ifTrue(isDesert, SurfaceRules.ifTrue(SurfaceRules.VERY_DEEP_UNDER_FLOOR, SANDSTONE))
+//                    ifTrue(UNDER_FLOOR, erodedSurfaceMaterial),
+//                    ifTrue(isWarmOrBeach, ifTrue(DEEP_UNDER_FLOOR, SANDSTONE)),
+//                    ifTrue(isDesert, ifTrue(VERY_DEEP_UNDER_FLOOR, SANDSTONE))
 //                )
 //            ),
 //            // Default floor rules
-//            SurfaceRules.ifTrue(
-//                SurfaceRules.ON_FLOOR,
-//                SurfaceRules.sequence(
-//                    SurfaceRules.ifTrue(SurfaceRules.isBiome(Biomes.FROZEN_PEAKS, Biomes.JAGGED_PEAKS), STONE),
-//                    SurfaceRules.ifTrue(SurfaceRules.isBiome(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), sandAndSandstone),
+//            ifTrue(
+//                ON_FLOOR,
+//                sequence(
+//                    ifTrue(isBiome(Biomes.FROZEN_PEAKS, Biomes.JAGGED_PEAKS), STONE),
+//                    ifTrue(isBiome(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN), sandAndSandstone),
 //                    gravelAndStone
 //                )
 //            )
 //        );
 //
-//        ImmutableList.Builder<SurfaceRules.RuleSource> builder = ImmutableList.builder();
+//        ImmutableList.Builder<RuleSource> builder = ImmutableList.builder();
 //        if (bedrockRoof) {
-//            builder.add(SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.verticalGradient("bedrock_roof", VerticalAnchor.belowTop(5), VerticalAnchor.top())), BEDROCK));
+//            builder.add(ifTrue(not(verticalGradient("bedrock_roof", VerticalAnchor.belowTop(5), VerticalAnchor.top())), BEDROCK));
 //        }
 //
 //        if (bedrockFloor) {
-//            builder.add(SurfaceRules.ifTrue(SurfaceRules.verticalGradient("bedrock_floor", VerticalAnchor.bottom(), VerticalAnchor.aboveBottom(5)), BEDROCK));
+//            builder.add(ifTrue(verticalGradient("bedrock_floor", VerticalAnchor.bottom(), VerticalAnchor.aboveBottom(5)), BEDROCK));
 //        }
 //
-//        SurfaceRules.RuleSource finalRules = SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(), overworldSurfaceRules);
+//        RuleSource finalRules = ifTrue(abovePreliminarySurface(), overworldSurfaceRules);
 //        builder.add(aboveGround ? finalRules : overworldSurfaceRules);
-//        builder.add(SurfaceRules.ifTrue(SurfaceRules.verticalGradient("deepslate", VerticalAnchor.absolute(0), VerticalAnchor.absolute(8)), DEEPSLATE));
+//        builder.add(ifTrue(verticalGradient("deepslate", VerticalAnchor.absolute(0), VerticalAnchor.absolute(8)), DEEPSLATE));
 //
-//        return SurfaceRules.sequence(builder.build().toArray(SurfaceRules.RuleSource[]::new));
+//        return sequence(builder.build().toArray(RuleSource[]::new));
 //    }
 
     public static void setup(PlantopiaTerraBlenderEvent.@NotNull SurfaceRules event) {
@@ -414,7 +424,7 @@ public class PlantopiaSurfaceRules {
     }
 
     @Contract("_ -> new")
-    protected static SurfaceRules.@NotNull RuleSource makeStateRule(@NotNull Block block) {
-        return SurfaceRules.state(block.defaultBlockState());
+    protected static @NotNull RuleSource makeStateRule(@NotNull Block block) {
+        return state(block.defaultBlockState());
     }
 }

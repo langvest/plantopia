@@ -21,10 +21,10 @@ public abstract class PlantopiaIntProportion {
 
     public abstract PlantopiaIntProportionType<?> type();
 
-    public abstract int sample(RandomSource random, int baseValue, Function<Integer, Integer> refiner);
+    public abstract int sample(RandomSource random, int baseValue, Function<Float, Integer> refiner);
 
     public int sample(RandomSource random, int baseValue) {
-        return sample(random, baseValue, value -> value);
+        return sample(random, baseValue, Math::round);
     }
 
     @Contract(value = "_ -> new", pure = true)

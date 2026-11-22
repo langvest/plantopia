@@ -41,6 +41,8 @@ public final class PlantopiaFeatureUtils {
     public static final float CHANCE_0015 = 0.015F;
     public static final float CHANCE_0075 = 0.075F;
     public static final float CHANCE_0002 = 0.002F;
+    public static final float CHANCE_00033 = 0.0033F;
+    public static final float CHANCE_00055 = 0.0055F;
     public static final float CHANCE_00077 = 0.0077F;
 
     public static final BlockPredicate WATER_PlANT_PREDICATE = BlockPredicate.matchesBlocks(Blocks.AIR, Blocks.WATER, Blocks.GRASS, Blocks.SEAGRASS);

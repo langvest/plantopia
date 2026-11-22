@@ -53,7 +53,7 @@ public interface PlantopiaVegetationPlacements {
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.SEASONAL_FOREST)
                 .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
-                .add(PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
             )
     );
 
@@ -72,7 +72,8 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.MAPLE_WOODS)
                 .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE)
-                .add(PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
+                .add(PlantopiaBiomes.SNOWY_FIR_TAIGA, PlantopiaBiomes.SNOWY_OLD_GROWTH_FIR_TAIGA)
             )
     );
 
@@ -247,7 +248,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.BLOOMING_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.FEN)
                 .add(PlantopiaBiomes.PALE_GROVE)
-                .add(PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
             )
     );
 
@@ -269,6 +270,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(Biomes.SNOWY_PLAINS)
                 .add(Biomes.GROVE, Biomes.SNOWY_TAIGA, Biomes.SNOWY_BEACH)
                 .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SNOWY_FIR_TAIGA, PlantopiaBiomes.SNOWY_OLD_GROWTH_FIR_TAIGA)
             )
     );
 
@@ -495,7 +497,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.MAPLE_WOODS, PlantopiaBiomes.AMBER_THICKET)
                 .add(PlantopiaBiomes.ASPEN_GROVE)
                 .add(PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
-                .add(PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
             )
     );
 
@@ -562,7 +564,6 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.BLOOMING_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
-                .add(PlantopiaBiomes.FIR_TAIGA)
             )
     );
 
@@ -581,6 +582,7 @@ public interface PlantopiaVegetationPlacements {
             ))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.MAPLE_WOODS)
+                .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
             )
     );
 
@@ -686,6 +688,7 @@ public interface PlantopiaVegetationPlacements {
             ))
             .biomes(biomes -> biomes
                 .add(Biomes.SNOWY_TAIGA)
+                .add(PlantopiaBiomes.SNOWY_FIR_TAIGA, PlantopiaBiomes.SNOWY_OLD_GROWTH_FIR_TAIGA)
             )
     );
 
@@ -812,29 +815,29 @@ public interface PlantopiaVegetationPlacements {
             )
     );
 
-    ResourceKey<PlacedFeature> PATCH_LUPINE_OLD_GROWTH_BIRCH_FOREST = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.PATCH_LUPINE_OLD_GROWTH_BIRCH_FOREST),
-        PlantopiaPlacementDeclaration.builder()
-            .feature(PlantopiaFeatures.PATCH_LUPINE_OLD_GROWTH_BIRCH_FOREST)
-            .modifiers(context -> {
-                var bigNoiseConfig = PlantopiaNoiseConfig.of(1.456D, 743, 251);
-                var smallNoiseConfig = PlantopiaNoiseConfig.of(0.144D, 844, 134);
-                float bigNoiseLevel = -0.52F;
-                float smallNoiseLevel = -0.1F;
-
-                return List.of(
-                    PlantopiaNoiseCountPlacement.below(bigNoiseConfig, bigNoiseLevel, 10),
-                    InSquarePlacement.spread(),
-                    PlantopiaNoiseFilter.below(bigNoiseConfig, bigNoiseLevel, 0.1F),
-                    PlantopiaNoiseFilter.above(smallNoiseConfig, smallNoiseLevel, 0.1F),
-                    PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
-                    BiomeFilter.biome()
-                );
-            })
-            .biomes(biomes -> biomes
-                .add(Biomes.OLD_GROWTH_BIRCH_FOREST)
-            )
-    );
+//    ResourceKey<PlacedFeature> PATCH_LUPINE_OLD_GROWTH_BIRCH_FOREST = declarePlacement(
+//        compileNameFrom(PlantopiaFeatures.PATCH_LUPINE_OLD_GROWTH_BIRCH_FOREST),
+//        PlantopiaPlacementDeclaration.builder()
+//            .feature(PlantopiaFeatures.PATCH_LUPINE_OLD_GROWTH_BIRCH_FOREST)
+//            .modifiers(context -> {
+//                var bigNoiseConfig = PlantopiaNoiseConfig.of(1.456D, 743, 251);
+//                var smallNoiseConfig = PlantopiaNoiseConfig.of(0.144D, 844, 134);
+//                float bigNoiseLevel = -0.52F;
+//                float smallNoiseLevel = -0.1F;
+//
+//                return List.of(
+//                    PlantopiaNoiseCountPlacement.below(bigNoiseConfig, bigNoiseLevel, 10),
+//                    InSquarePlacement.spread(),
+//                    PlantopiaNoiseFilter.below(bigNoiseConfig, bigNoiseLevel, 0.1F),
+//                    PlantopiaNoiseFilter.above(smallNoiseConfig, smallNoiseLevel, 0.1F),
+//                    PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+//                    BiomeFilter.biome()
+//                );
+//            })
+//            .biomes(biomes -> biomes
+//                .add(Biomes.OLD_GROWTH_BIRCH_FOREST)
+//            )
+//    );
 
     ResourceKey<PlacedFeature> PATCH_FLOWERING_LILY_PAD = declarePlacement(
         compileNameFrom(PlantopiaFeatures.PATCH_FLOWERING_LILY_PAD),
@@ -894,14 +897,14 @@ public interface PlantopiaVegetationPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.PATCH_VIOLET)
             .modifiers(context -> List.of(
-                PlantopiaRarityFilter.onAverageOnceEvery(8),
+                PlantopiaRarityFilter.onAverageOnceEvery(10),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.MAPLE_WOODS)
-                .add(PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
             )
     );
 
@@ -961,7 +964,8 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.MAPLE_WOODS, PlantopiaBiomes.AMBER_THICKET)
                 .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_GROVE)
                 .add(PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
-                .add(PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
+                .add(PlantopiaBiomes.SNOWY_FIR_TAIGA, PlantopiaBiomes.SNOWY_OLD_GROWTH_FIR_TAIGA)
             )
     );
 
@@ -1053,7 +1057,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.BLOOMING_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
-                .add(PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
             )
     );
 
@@ -1067,7 +1071,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.MAPLE_WOODS)
                 .add(PlantopiaBiomes.BLOOMING_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
-                .add(PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
             )
     );
 
@@ -1081,7 +1085,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.MAPLE_WOODS)
                 .add(PlantopiaBiomes.BLOOMING_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
-                .add(PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
             )
     );
 

@@ -48,7 +48,7 @@ public class PlantopiaFirWorldgenKit extends PlantopiaKit {
         return new AbstractMegaTreeGrower() {
             @Override
             protected @NotNull ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(@NotNull RandomSource random, boolean hasFlowers) {
-                return feature.tree;
+                return random.nextInt(10) == 0 ? feature.tallTree : feature.tree;
             }
 
             @Override

@@ -43,7 +43,7 @@ public interface PlantopiaMarshPlacements {
             .step(GenerationStep.Decoration.LAKES)
             .feature(PlantopiaFeatures.LAKE_WATER_MARSH)
             .modifiers(context -> List.of(
-                PlantopiaRarityFilter.onAverageOnceEvery(2.42F, 5.24F),
+                PlantopiaRarityFilter.onAverageOnceEvery(2.12F, 4.24F),
                 CountPlacement.of(UniformInt.of(1, 3)),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP_WORLD_SURFACE,

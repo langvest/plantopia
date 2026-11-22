@@ -14,6 +14,7 @@
         "plantopia:marsh",
         "plantopia:muddy_river",
         "plantopia:oak_forest",
+        "plantopia:old_growth_fir_taiga",
         "plantopia:old_growth_oak_forest",
         "plantopia:pale_grove",
         "plantopia:poppy_fields",
@@ -22,6 +23,8 @@
         "plantopia:seasonal_forest",
         "plantopia:snowy_aspen_clearing",
         "plantopia:snowy_aspen_grove",
+        "plantopia:snowy_fir_taiga",
+        "plantopia:snowy_old_growth_fir_taiga",
         "plantopia:temperate_glade"
     ]
 }

@@ -35,7 +35,7 @@ public class PlantopiaFixedIntProportion extends PlantopiaIntProportion {
     }
 
     @Override
-    public int sample(RandomSource random, int baseValue, Function<Integer, Integer> refiner) {
-        return refiner.apply(value.sample(random));
+    public int sample(RandomSource random, int baseValue, Function<Float, Integer> refiner) {
+        return refiner.apply((float) value.sample(random));
     }
 }

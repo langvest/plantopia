@@ -56,7 +56,7 @@ public class PlantopiaBiomeTagProvider extends BiomeTagsProvider implements Plan
             .add(PlantopiaBiomes.ASPEN_CLEARING, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
             .add(PlantopiaBiomes.MAPLE_WOODS)
             .add(PlantopiaBiomes.BLOOMING_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
-            .add(PlantopiaBiomes.FIR_TAIGA);
+            .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA);
         IS_MARSH.add(PlantopiaBiomes.MARSH, PlantopiaBiomes.DEAD_MARSH);
         IS_PALE.add(PlantopiaBiomes.PALE_GROVE);
         IS_QUICKSAND_PRECIPITABLE.add(Biomes.DESERT);

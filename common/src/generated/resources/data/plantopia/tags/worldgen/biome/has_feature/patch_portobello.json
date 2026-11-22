@@ -5,8 +5,11 @@
         "minecraft:windswept_forest",
         "plantopia:fir_taiga",
         "plantopia:maple_woods",
+        "plantopia:old_growth_fir_taiga",
         "plantopia:snowy_aspen_clearing",
         "plantopia:snowy_aspen_grove",
+        "plantopia:snowy_fir_taiga",
+        "plantopia:snowy_old_growth_fir_taiga",
         "plantopia:temperate_glade"
     ]
 }

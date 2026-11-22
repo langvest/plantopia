@@ -51,8 +51,8 @@ public class PlantopiaRelativeIntProportion extends PlantopiaIntProportion {
         return PlantopiaIntProportionTypes.RELATIVE.get();
     }
 
-    public int getRawValue(RandomSource random, int baseValue) {
-        return Math.round(baseValue * ratio.sample(random));
+    public float getRawValue(RandomSource random, int baseValue) {
+        return baseValue * ratio.sample(random);
     }
 
     public int getMinValue(RandomSource random, int baseValue) {
@@ -64,8 +64,8 @@ public class PlantopiaRelativeIntProportion extends PlantopiaIntProportion {
     }
 
     @Override
-    public int sample(RandomSource random, int baseValue, Function<Integer, Integer> refiner) {
-        int raw = getRawValue(random, baseValue);
+    public int sample(RandomSource random, int baseValue, Function<Float, Integer> refiner) {
+        float raw = getRawValue(random, baseValue);
         int min = getMinValue(random, baseValue);
         int max = getMaxValue(random, baseValue);
         return Mth.clamp(refiner.apply(raw), min, max);

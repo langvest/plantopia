@@ -57,8 +57,8 @@ public interface PlantopiaArborealFeatures {
 
                 return new RandomFeatureConfiguration(
                     List.of(
-                        new WeightedPlacedFeature(placements.getOrThrow(yellowMaple.lushTreeBees0002litter055), 0.15F),
                         new WeightedPlacedFeature(placements.getOrThrow(yellowMaple.treeBees0002litter055), 0.13333334F),
+                        new WeightedPlacedFeature(placements.getOrThrow(yellowMaple.lushTreeBees0002litter055), 0.15F),
                         new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.PINE_CHECKED), 0.35F),
                         new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.OAK_BEES_0002), 0.33333334F),
                         new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TALL_OAK_BEES_0002), 0.15F),
@@ -75,12 +75,13 @@ public interface PlantopiaArborealFeatures {
             .feature(randomSelector(context -> {
                 var placements = lookupPlacements(context);
                 var redMaple = PlantopiaKits.MAPLE.redWorldgen.placement;
+                var fir = PlantopiaKits.FIR.worldgen.placement;
 
                 return new RandomFeatureConfiguration(
                     List.of(
-                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.PINE_CHECKED), 0.33333334F),
-                        new WeightedPlacedFeature(placements.getOrThrow(redMaple.lushTreeBees0002litter055), 0.4F),
-                        new WeightedPlacedFeature(placements.getOrThrow(redMaple.treeBees0002litter055), 0.25F)
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.PINE_CHECKED), 0.24333334F),
+                        new WeightedPlacedFeature(placements.getOrThrow(redMaple.treeBees0002litter055), 0.3F),
+                        new WeightedPlacedFeature(placements.getOrThrow(redMaple.lushTreeBees0002litter055), 0.35F)
                     ),
                     placements.getOrThrow(TreePlacements.SPRUCE_CHECKED)
                 );
@@ -352,8 +353,24 @@ public interface PlantopiaArborealFeatures {
 
                 return new RandomFeatureConfiguration(
                     List.of(
-                        new WeightedPlacedFeature(placements.getOrThrow(fir.tallTree), 0.3333334F),
-                        new WeightedPlacedFeature(placements.getOrThrow(fir.megaTree), 0.4633334F)
+                        new WeightedPlacedFeature(placements.getOrThrow(fir.tallTree), 0.2F)
+                    ),
+                    placements.getOrThrow(fir.tree)
+                );
+            }))
+    );
+
+    ResourceKey<ConfiguredFeature<?, ?>> TREES_OLD_GROWTH_FIR_TAIGA = declareFeature(
+        compileNameFrom(TREES, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA),
+        PlantopiaFeatureDeclaration.builder()
+            .feature(randomSelector(context -> {
+                var placements = lookupPlacements(context);
+                var fir = PlantopiaKits.FIR.worldgen.placement;
+
+                return new RandomFeatureConfiguration(
+                    List.of(
+                        new WeightedPlacedFeature(placements.getOrThrow(fir.tallTree), 0.3633334F),
+                        new WeightedPlacedFeature(placements.getOrThrow(fir.megaTree), 0.5F)
                     ),
                     placements.getOrThrow(fir.tree)
                 );

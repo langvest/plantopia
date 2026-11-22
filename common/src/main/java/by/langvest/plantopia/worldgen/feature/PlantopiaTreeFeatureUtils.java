@@ -51,7 +51,7 @@ public final class PlantopiaTreeFeatureUtils {
     public static final Supplier<TreeDecorator> BIRCH_BASE_LOG_DECORATOR = () -> new PlantopiaAlterBaseLogDecorator(simpleProvider(PlantopiaKits.BIRCH.baseLog.get()));
     public static final Supplier<TreeDecorator> BIRCH_BASE_BALK_DECORATOR = () -> new PlantopiaAlterBaseLogDecorator(simpleProvider(PlantopiaKits.BIRCH.baseBalk.get().defaultBlockState().setValue(BlockStateProperties.PERSISTENT, true)));
     public static final Supplier<TreeDecorator> BIRCH_CATKIN_DECORATOR_055 = () -> new PlantopiaFruitDecorator(CHANCE_055, CHANCE_025, simpleProvider(PlantopiaBlocks.BIRCH_CATKIN.get()), Direction.DOWN);
-    public static final Supplier<TreeDecorator> UPWARD_PINE_CONE_DECORATOR_00077 = () -> new PlantopiaFruitDecorator(1.0F, CHANCE_00077, simpleProvider(PlantopiaPineconeBlock.getStateForDirection(Direction.UP)), Direction.UP);
+    public static final Supplier<TreeDecorator> UPWARD_PINE_CONE_DECORATOR_00033 = () -> new PlantopiaFruitDecorator(1.0F, CHANCE_00033, simpleProvider(PlantopiaPineconeBlock.getStateForDirection(Direction.UP)), Direction.UP);
 
     public static final Supplier<TreeDecorator> BIRCH_BRANCH_DECORATOR_01 = () -> PlantopiaBranchDecorator.builder(CHANCE_01, 1)
         .add(PlantopiaIntProportion.fixed(5), weightedProvider(states -> states

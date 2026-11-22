@@ -28,6 +28,7 @@
         "plantopia:blooming_glade",
         "plantopia:boreal_forest",
         "plantopia:dead_marsh",
+        "plantopia:fir_taiga",
         "plantopia:lavender_fields",
         "plantopia:maple_woods",
         "plantopia:marsh",
@@ -39,6 +40,8 @@
         "plantopia:seasonal_forest",
         "plantopia:snowy_aspen_clearing",
         "plantopia:snowy_aspen_grove",
+        "plantopia:snowy_fir_taiga",
+        "plantopia:snowy_old_growth_fir_taiga",
         "plantopia:temperate_glade"
     ]
 }
