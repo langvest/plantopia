@@ -2,7 +2,7 @@ package by.langvest.plantopia.worldgen.placement.catalog;
 
 import by.langvest.plantopia.block.PlantopiaBlocks;
 import by.langvest.plantopia.tag.PlantopiaBiomeTags;
-import by.langvest.plantopia.worldgen.biome.catalog.PlantopiaOverworldBiomes;
+import by.langvest.plantopia.worldgen.biome.catalog.PlantopiaBiomes;
 import by.langvest.plantopia.worldgen.feature.catalog.PlantopiaFeatures;
 import by.langvest.plantopia.worldgen.placement.PlantopiaNoiseConfig;
 import by.langvest.plantopia.worldgen.placement.PlantopiaPlacementDeclaration;
@@ -43,7 +43,7 @@ public interface PlantopiaMarshPlacements {
             .step(GenerationStep.Decoration.LAKES)
             .feature(PlantopiaFeatures.LAKE_WATER_MARSH)
             .modifiers(context -> List.of(
-                PlantopiaRarityFilter.onAverageOnceEvery(2.12F, 4.24F),
+                PlantopiaRarityFilter.onAverageOnceEvery(2.0F, 3.0F),
                 CountPlacement.of(UniformInt.of(1, 3)),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
@@ -83,7 +83,7 @@ public interface PlantopiaMarshPlacements {
                 PlacementUtils.filteredByBlockSurvival(PlantopiaBlocks.WHITE_FLOWERING_LILY_PAD.get())
             ))
             .biomes(biomes -> biomes
-                .add(PlantopiaOverworldBiomes.MARSH)
+                .add(PlantopiaBiomes.MARSH)
             )
     );
 
@@ -100,7 +100,7 @@ public interface PlantopiaMarshPlacements {
                 PlacementUtils.filteredByBlockSurvival(PlantopiaBlocks.RED_FLOWERING_LILY_PAD.get())
             ))
             .biomes(biomes -> biomes
-                .add(PlantopiaOverworldBiomes.DEAD_MARSH)
+                .add(PlantopiaBiomes.DEAD_MARSH)
             )
     );
 
@@ -117,7 +117,7 @@ public interface PlantopiaMarshPlacements {
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
-                .add(PlantopiaOverworldBiomes.DEAD_MARSH)
+                .add(PlantopiaBiomes.DEAD_MARSH)
             )
     );
 
@@ -132,7 +132,7 @@ public interface PlantopiaMarshPlacements {
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
-                .add(PlantopiaOverworldBiomes.MARSH)
+                .add(PlantopiaBiomes.MARSH)
             )
     );
 
@@ -147,7 +147,7 @@ public interface PlantopiaMarshPlacements {
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
-                .add(PlantopiaOverworldBiomes.MARSH)
+                .add(PlantopiaBiomes.MARSH)
             )
     );
 
@@ -177,7 +177,7 @@ public interface PlantopiaMarshPlacements {
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
-                .add(PlantopiaOverworldBiomes.DEAD_MARSH)
+                .add(PlantopiaBiomes.DEAD_MARSH)
             )
     );
 
@@ -219,7 +219,7 @@ public interface PlantopiaMarshPlacements {
                 );
             })
             .biomes(biomes -> biomes
-                .add(PlantopiaOverworldBiomes.MARSH)
+                .add(PlantopiaBiomes.MARSH)
             )
     );
 
@@ -236,7 +236,7 @@ public interface PlantopiaMarshPlacements {
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
-                .add(PlantopiaOverworldBiomes.DEAD_MARSH)
+                .add(PlantopiaBiomes.DEAD_MARSH)
             )
     );
 }

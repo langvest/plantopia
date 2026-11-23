@@ -202,7 +202,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_FIR_TAIGA = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_FIR_TAIGA),
-        treesDeclaration(PlantopiaFeatures.TREES_FIR_TAIGA, PlacementUtils.countExtra(8, 0.2F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_FIR_TAIGA, PlacementUtils.countExtra(3, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.SNOWY_FIR_TAIGA)
             )

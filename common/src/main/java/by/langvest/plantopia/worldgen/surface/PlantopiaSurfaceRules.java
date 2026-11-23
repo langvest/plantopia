@@ -5,6 +5,8 @@ import by.langvest.plantopia.worldgen.biome.catalog.PlantopiaBiomes;
 import by.langvest.plantopia.worldgen.noise.PlantopiaNoises;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Noises;
+import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -18,6 +20,8 @@ import static net.minecraft.world.level.levelgen.SurfaceRules.*;
 public class PlantopiaSurfaceRules {
     private static final ConditionSource IS_ABOVE_62 = yBlockCheck(VerticalAnchor.absolute(62), 0);
     private static final ConditionSource IS_ABOVE_63 = yBlockCheck(VerticalAnchor.absolute(63), 0);
+    private static final ConditionSource IS_AT_OR_ABOVE_WATER_LEVEL = waterBlockCheck(-1, 0);
+    private static final ConditionSource IS_STEEP = steep();
 
     @Contract(value = "_ -> new", pure = true)
     private static @NotNull ConditionSource gravelNoiseAbove(double value) {
@@ -36,6 +40,11 @@ public class PlantopiaSurfaceRules {
         return placeDeep(material, material);
     }
 
+    @Contract(value = "_ -> new", pure = true)
+    private static SurfaceRules.@NotNull ConditionSource surfaceNoiseAbove(double value) {
+        return SurfaceRules.noiseCondition(Noises.SURFACE, value / 8.25D, Double.MAX_VALUE);
+    }
+
     public static @NotNull RuleSource overworld() {
         var water = makeStateRule(Blocks.WATER);
         var podzol = makeStateRule(Blocks.PODZOL);
@@ -51,6 +60,16 @@ public class PlantopiaSurfaceRules {
         RuleSource gravelAndStone = sequence(ifTrue(ON_CEILING, stone), gravel);
 
         return sequence(
+            ifTrue(
+                isBiome(PlantopiaBiomes.MOSSY_CRAG),
+                ifTrue(
+                    abovePreliminarySurface(),
+                    sequence(
+                        ifTrue(ON_FLOOR, ifTrue(not(IS_AT_OR_ABOVE_WATER_LEVEL), gravelAndStone)),
+                        stone
+                    )
+                )
+            ),
             ifTrue(
                 isBiome(PlantopiaBiomes.RUBY_WOODS),
                 sequence(

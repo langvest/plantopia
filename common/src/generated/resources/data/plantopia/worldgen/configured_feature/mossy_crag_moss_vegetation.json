@@ -1,0 +1,31 @@
+{
+    "type": "plantopia:natural_block",
+    "config": {
+        "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+                {
+                    "data": {
+                        "Name": "minecraft:moss_carpet"
+                    },
+                    "weight": 5
+                },
+                {
+                    "data": {
+                        "Name": "minecraft:grass"
+                    },
+                    "weight": 4
+                },
+                {
+                    "data": {
+                        "Name": "minecraft:tall_grass",
+                        "Properties": {
+                            "half": "lower"
+                        }
+                    },
+                    "weight": 1
+                }
+            ]
+        }
+    }
+}

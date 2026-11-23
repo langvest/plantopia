@@ -15,7 +15,6 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.valueproviders.ClampedInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.biome.Biomes;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.placement.*;
@@ -258,51 +257,51 @@ public interface PlantopiaMiscOverworldPlacements {
             )
     );
 
-    ResourceKey<PlacedFeature> SINGLE_ICICLE_STALACTITE = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.SINGLE_ICICLE_STALACTITE),
-        PlantopiaPlacementDeclaration.builder()
-            .feature(PlantopiaFeatures.SINGLE_ICICLE_STALACTITE)
-            .modifiers(context -> List.of(
-                PlantopiaDensityPlacement.of(
-                    2.48F,
-                    PlantopiaVerticalAnchor.worldSurfaceWg(60),
-                    PlantopiaVerticalAnchor.worldSurfaceWg(-6)
-                ),
-                InSquarePlacement.spread(),
-                EnvironmentScanPlacement.scanningFor(
-                    Direction.UP,
-                    BlockPredicate.allOf(
-                        BlockPredicate.ONLY_IN_AIR_PREDICATE,
-                        BlockPredicate.matchesBlocks(BlockPos.ZERO.above(), Blocks.PACKED_ICE)
-                    ),
-                    6
-                ),
-                BiomeFilter.biome()
-            ))
-            .biomes(biomes -> biomes
-                .add(Biomes.ICE_SPIKES, Biomes.FROZEN_PEAKS)
-                .add(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN)
-            )
-    );
+//    ResourceKey<PlacedFeature> SINGLE_ICICLE_STALACTITE = declarePlacement(
+//        compileNameFrom(PlantopiaFeatures.SINGLE_ICICLE_STALACTITE),
+//        PlantopiaPlacementDeclaration.builder()
+//            .feature(PlantopiaFeatures.SINGLE_ICICLE_STALACTITE)
+//            .modifiers(context -> List.of(
+//                PlantopiaDensityPlacement.of(
+//                    2.48F,
+//                    PlantopiaVerticalAnchor.worldSurfaceWg(60),
+//                    PlantopiaVerticalAnchor.worldSurfaceWg(-6)
+//                ),
+//                InSquarePlacement.spread(),
+//                EnvironmentScanPlacement.scanningFor(
+//                    Direction.UP,
+//                    BlockPredicate.allOf(
+//                        BlockPredicate.ONLY_IN_AIR_PREDICATE,
+//                        BlockPredicate.matchesBlocks(BlockPos.ZERO.above(), Blocks.PACKED_ICE)
+//                    ),
+//                    6
+//                ),
+//                BiomeFilter.biome()
+//            ))
+//            .biomes(biomes -> biomes
+//                .add(Biomes.ICE_SPIKES, Biomes.FROZEN_PEAKS)
+//                .add(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN)
+//            )
+//    );
 
-    ResourceKey<PlacedFeature> PATCH_ICICLE_STALAGMITE = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.PATCH_ICICLE_STALAGMITE),
-        PlantopiaPlacementDeclaration.builder()
-            .feature(PlantopiaFeatures.PATCH_ICICLE_STALAGMITE)
-            .modifiers(context -> List.of(
-                CountPlacement.of(6),
-                InSquarePlacement.spread(),
-                PlacementUtils.HEIGHTMAP_TOP_SOLID,
-                PlantopiaRangeFilter.above(PlantopiaVerticalAnchor.motionBlocking()),
-                BlockPredicateFilter.forPredicate(
-                    BlockPredicate.matchesBlocks(BlockPos.ZERO.below(), Blocks.PACKED_ICE)
-                ),
-                BiomeFilter.biome()
-            ))
-            .biomes(biomes -> biomes
-                .add(Biomes.ICE_SPIKES)
-            )
-    );
+//    ResourceKey<PlacedFeature> PATCH_ICICLE_STALAGMITE = declarePlacement(
+//        compileNameFrom(PlantopiaFeatures.PATCH_ICICLE_STALAGMITE),
+//        PlantopiaPlacementDeclaration.builder()
+//            .feature(PlantopiaFeatures.PATCH_ICICLE_STALAGMITE)
+//            .modifiers(context -> List.of(
+//                CountPlacement.of(6),
+//                InSquarePlacement.spread(),
+//                PlacementUtils.HEIGHTMAP_TOP_SOLID,
+//                PlantopiaRangeFilter.above(PlantopiaVerticalAnchor.motionBlocking()),
+//                BlockPredicateFilter.forPredicate(
+//                    BlockPredicate.matchesBlocks(BlockPos.ZERO.below(), Blocks.PACKED_ICE)
+//                ),
+//                BiomeFilter.biome()
+//            ))
+//            .biomes(biomes -> biomes
+//                .add(Biomes.ICE_SPIKES)
+//            )
+//    );
 
     ResourceKey<PlacedFeature> FRAZIL_WATER_LEVEL = declarePlacement(
         compileNameFrom(PlantopiaFeatures.FRAZIL_WATER_LEVEL),

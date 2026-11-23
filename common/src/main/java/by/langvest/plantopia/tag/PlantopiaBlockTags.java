@@ -22,8 +22,6 @@ public class PlantopiaBlockTags {
     public static final TagKey<Block> SEA_MOSS_REPLACEABLE = createBlockTag("sea_moss_replaceable");
     public static final TagKey<Block> GROUND_OVERWORLD = createBlockTag("ground_overworld");
     public static final TagKey<Block> ORES_OVERWORLD = createBlockTag("ores_overworld");
-    public static final TagKey<Block> PACKED_ICE_REPLACEABLE_BLOCKS = createBlockTag("packed_ice_replaceable_blocks");
-    public static final TagKey<Block> SEA_MOSS_REPLACEABLE_BLOCKS = createBlockTag("sea_moss_replaceable_blocks");
     public static final TagKey<Block> BALKS = createBlockTag("balks");
     public static final TagKey<Block> LEAVES_CAN_SURVIVE_ON = createBlockTag("leaves_can_survive_on");
     public static final TagKey<Block> BRANCHING_SHRUB_MAY_PLACE_ON = createBlockTag("branching_shrub_may_place_on");

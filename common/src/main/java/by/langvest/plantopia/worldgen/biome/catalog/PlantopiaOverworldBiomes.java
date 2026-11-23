@@ -13,12 +13,14 @@ public interface PlantopiaOverworldBiomes extends
     PlantopiaFieldBiomes,
     PlantopiaForestBiomes,
     PlantopiaRiverBiomes,
+    PlantopiaMountainBiomes,
     PlantopiaSwampBiomes {
     Catalog<ResourceKey<Biome>, PlantopiaBiomeDeclaration> DECLARATION = Catalog.newCatalog(catalog -> Catalog.merge(
         PlantopiaFieldBiomes.DECLARATION,
         PlantopiaForestBiomes.DECLARATION,
         PlantopiaRiverBiomes.DECLARATION,
-        PlantopiaSwampBiomes.DECLARATION
+        PlantopiaSwampBiomes.DECLARATION,
+        PlantopiaMountainBiomes.DECLARATION
     ));
 
     /* HELPER METHODS *******************************************************/

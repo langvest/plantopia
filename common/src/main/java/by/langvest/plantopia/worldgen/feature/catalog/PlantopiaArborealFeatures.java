@@ -353,7 +353,7 @@ public interface PlantopiaArborealFeatures {
 
                 return new RandomFeatureConfiguration(
                     List.of(
-                        new WeightedPlacedFeature(placements.getOrThrow(fir.tallTree), 0.2F)
+                        new WeightedPlacedFeature(placements.getOrThrow(fir.tallTree), 0.1F)
                     ),
                     placements.getOrThrow(fir.tree)
                 );

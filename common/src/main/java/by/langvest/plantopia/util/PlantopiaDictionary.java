@@ -13,8 +13,6 @@ public final class PlantopiaDictionary {
     public static final String PIT = "pit";
     public static final String LAKE = "lake";
     public static final String PATCH = "patch";
-    public static final String STALACTITE = "stalactite";
-    public static final String STALAGMITE = "stalagmite";
     public static final String BONEMEAL = "bonemeal";
     public static final String VEGETATION = "vegetation";
     public static final String COLONY = "colony";

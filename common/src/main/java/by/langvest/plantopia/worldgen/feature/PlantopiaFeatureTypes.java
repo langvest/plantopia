@@ -23,15 +23,11 @@ public class PlantopiaFeatureTypes {
     public static final RegistryObject<PlantopiaPitFeature> PIT = registerFeatureType("pit", () -> new PlantopiaPitFeature(PlantopiaPitConfiguration.CODEC));
     public static final RegistryObject<PlantopiaBranchingShrubPatchFeature> BRANCHING_SHRUB_PATCH = registerFeatureType("branching_shrub_patch", () -> new PlantopiaBranchingShrubPatchFeature(PlantopiaBranchingShrubPatchConfiguration.CODEC));
     public static final RegistryObject<PlantopiaVegetationPatchFeature> VEGETATION_PATCH = registerFeatureType("vegetation_patch", () -> new PlantopiaVegetationPatchFeature(PlantopiaVegetationPatchConfiguration.CODEC));
+    public static final RegistryObject<PlantopiaVegetationRadialPatchFeature> VEGETATION_RADIAL_PATCH = registerFeatureType("vegetation_radial_patch", () -> new PlantopiaVegetationRadialPatchFeature(PlantopiaVegetationRadialPatchConfiguration.CODEC));
     public static final RegistryObject<PlantopiaPoiAnchorFeature> POI_ANCHOR = registerFeatureType("poi_anchor", () -> new PlantopiaPoiAnchorFeature(PlantopiaPoiAnchorConfiguration.CODEC));
     public static final RegistryObject<PlantopiaCactusColumnFeature> CACTUS_COLUMN = registerFeatureType("cactus_column", () -> new PlantopiaCactusColumnFeature(BlockColumnConfiguration.CODEC));
     public static final RegistryObject<PlantopiaQuagmireFeature> QUAGMIRE_WATER_LEVEL = registerFeatureType("quagmire_water_level", () -> new PlantopiaQuagmireFeature(PlantopiaQuagmireConfiguration.CODEC));
     public static final RegistryObject<PlantopiaFrazilFeature> FRAZIL_WATER_LEVEL = registerFeatureType("frazil_water_level", () -> new PlantopiaFrazilFeature(PlantopiaFrazilConfiguration.CODEC));
-    public static final RegistryObject<PlantopiaIciclePatchFeature> ICICLE_PATCH = registerFeatureType("icicle_patch", () -> new PlantopiaIciclePatchFeature(PlantopiaIciclePatchConfiguration.CODEC));
-    public static final RegistryObject<PlantopiaIcicleClusterFeature> ICICLE_CLUSTER = registerFeatureType("icicle_cluster", () -> new PlantopiaIcicleClusterFeature(PlantopiaIcicleClusterConfiguration.CODEC));
-    public static final RegistryObject<PlantopiaIcicleColumnFeature> ICICLE_COLUMN = registerFeatureType("icicle_column", () -> new PlantopiaIcicleColumnFeature(PlantopiaIcicleColumnConfiguration.CODEC));
-    public static final RegistryObject<PlantopiaLargeIcicleFeature> LARGE_ICICLE = registerFeatureType("large_icicle", () -> new PlantopiaLargeIcicleFeature(PlantopiaLargeIcicleConfiguration.CODEC));
-    public static final RegistryObject<PlantopiaIcicleFeature> ICICLE = registerFeatureType("icicle", () -> new PlantopiaIcicleFeature(PlantopiaIcicleConfiguration.CODEC));
     public static final RegistryObject<PlantopiaCompositeFeature> COMPOSITE = registerFeatureType("composite", () -> new PlantopiaCompositeFeature(PlantopiaCompositeConfiguration.CODEC));
     public static final RegistryObject<PlantopiaHogweedColonyFeature> HOGWEED_COLONY = registerFeatureType("hogweed_colony", () -> new PlantopiaHogweedColonyFeature(NoneFeatureConfiguration.CODEC));
     public static final RegistryObject<PlantopiaSeaHangingMossClusterFeature> SEA_HANGING_MOSS_CLUSTER = registerFeatureType("sea_hanging_moss_cluster", () -> new PlantopiaSeaHangingMossClusterFeature(PlantopiaSeaHangingMossClusterConfiguration.CODEC));

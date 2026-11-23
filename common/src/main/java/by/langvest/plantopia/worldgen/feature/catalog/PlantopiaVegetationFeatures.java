@@ -141,21 +141,21 @@ public interface PlantopiaVegetationFeatures {
         PlantopiaFeatureDeclaration.builder()
             .feature(vegetationPatch(context ->
                 new PlantopiaVegetationPatchConfiguration(
+                    BlockPredicate.matchesTag(PlantopiaBlockTags.SEA_MOSS_REPLACEABLE),
+                    simpleProvider(PlantopiaBlocks.SEA_MOSS_BLOCK.get()),
+                    0.6F, // vegetationChance
                     BlockPredicate.anyOf(
                         BlockPredicate.matchesFluids(Fluids.WATER),
                         BlockPredicate.matchesBlocks(Blocks.WATER)
                     ),
-                    PlantopiaBlockTags.SEA_MOSS_REPLACEABLE,
-                    simpleProvider(PlantopiaBlocks.SEA_MOSS_BLOCK.get()),
                     PlacementUtils.inlinePlaced(
                         lookupFeatures(context).getOrThrow(SEA_MOSS_VEGETATION)
                     ),
                     CaveSurface.FLOOR,
-                    ConstantInt.of(1),
-                    0.0F,
-                    5,
-                    0.6F,
-                    UniformInt.of(1, 2),
+                    ConstantInt.of(1), // depth
+                    ConstantInt.of(0), // bonusDepth
+                    UniformInt.of(2, 3), // xzSpread
+                    ConstantInt.of(5), // ySpread
                     0.75F
                 )
             ))
@@ -700,7 +700,7 @@ public interface PlantopiaVegetationFeatures {
                     ConstantFloat.of(0.364F), // heightErosion
                     ConstantFloat.of(-0.548F), // shapeSigma
                     ConstantFloat.of(0.332F), // shapeErosion
-                    ConstantInt.of(6), // searchDistance
+                    ConstantInt.of(6), // ySpread
                     BlockPredicate.allOf(
                         BlockPredicate.matchesTag(PlantopiaBlockTags.BRANCHING_SHRUB_CAN_GENERATE_ON),
                         BlockPredicate.not(BlockPredicate.matchesBlocks(PlantopiaBlocks.SEA_MOSS_BLOCK.get()))
@@ -735,7 +735,7 @@ public interface PlantopiaVegetationFeatures {
                     ConstantFloat.of(0.364F), // heightErosion
                     ConstantFloat.of(-0.548F), // shapeSigma
                     ConstantFloat.of(0.332F), // shapeErosion
-                    ConstantInt.of(12), // searchDistance
+                    ConstantInt.of(12), // ySpread
                     BlockPredicate.allOf(
                         BlockPredicate.matchesTag(PlantopiaBlockTags.BRANCHING_SHRUB_CAN_GENERATE_ON),
                         BlockPredicate.not(BlockPredicate.matchesBlocks(PlantopiaBlocks.SEA_MOSS_BLOCK.get()))

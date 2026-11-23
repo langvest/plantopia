@@ -179,6 +179,24 @@ public class PlantopiaPrimaryOverworldRegion extends PlantopiaRegion {
         { null, null, null, null, null }
     };
 
+    @SuppressWarnings("unchecked")
+    protected final ResourceKey<Biome>[][] PLANTOPIA_SLOPE_BIOMES = new ResourceKey[][]{
+        { null, null, null, null, null },
+        { null, null, PlantopiaBiomes.MOSSY_CRAG, PlantopiaBiomes.MOSSY_CRAG, PlantopiaBiomes.MOSSY_CRAG },
+        { null, null, null, null, null },
+        { null, null, null, null, null },
+        { null, null, null, null, null }
+    };
+
+    @SuppressWarnings("unchecked")
+    protected final ResourceKey<Biome>[][] PLANTOPIA_PEAK_BIOMES = new ResourceKey[][]{
+        { null, null, null, null, null },
+        { null, null, PlantopiaBiomes.MOSSY_CRAG, PlantopiaBiomes.MOSSY_CRAG, PlantopiaBiomes.MOSSY_CRAG },
+        { null, null, null, null, null },
+        { null, null, null, null, null },
+        { null, null, null, null, null }
+    };
+
     /* ADD BIOMES *****************************************************************************************************/
 
     public PlantopiaPrimaryOverworldRegion(ResourceLocation name, int weight) {
@@ -539,11 +557,9 @@ public class PlantopiaPrimaryOverworldRegion extends PlantopiaRegion {
     }
 
     protected ResourceKey<Biome> pickPlantopiaSlopeBiome(int temperatureIndex, int humidityIndex, Climate.Parameter weirdness) {
-        ResourceKey<Biome> biome;
-        if (temperatureIndex >= 3) {
+        ResourceKey<Biome> biome = PLANTOPIA_SLOPE_BIOMES[temperatureIndex][humidityIndex];
+        if (biome == null && temperatureIndex >= 3) {
             biome = pickPlantopiaPlateauBiome(temperatureIndex, humidityIndex, weirdness);
-        } else {
-            biome = null;
         }
         if (biome == null) {
             biome = pickMinecraftSlopeBiome(temperatureIndex, humidityIndex, weirdness);
@@ -609,13 +625,13 @@ public class PlantopiaPrimaryOverworldRegion extends PlantopiaRegion {
     }
 
     protected ResourceKey<Biome> pickPlantopiaPeakBiome(int temperatureIndex, int humidityIndex, Climate.Parameter weirdness) {
-        ResourceKey<Biome> biome;
-        if (temperatureIndex <= 2) {
-            biome = null;
-        } else {
-            biome = temperatureIndex == 3 ? null : pickPlantopiaBadlandsBiome(temperatureIndex, humidityIndex, weirdness);
+        ResourceKey<Biome> biome = PLANTOPIA_PEAK_BIOMES[temperatureIndex][humidityIndex];
+        if (biome == null && temperatureIndex == 4) {
+            biome = pickPlantopiaBadlandsBiome(temperatureIndex, humidityIndex, weirdness);
         }
-        if (biome == null) biome = pickMinecraftPeakBiome(temperatureIndex, humidityIndex, weirdness);
+        if (biome == null) {
+            biome = pickMinecraftPeakBiome(temperatureIndex, humidityIndex, weirdness);
+        }
         return biome;
     }
 

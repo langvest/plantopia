@@ -16,7 +16,6 @@ import by.langvest.plantopia.worldgen.util.PlantopiaThresholdType;
 import by.langvest.plantopia.worldgen.feature.blockplacer.PlantopiaSimpleBlockPlacer;
 import by.langvest.toolkit.collection.catalog.Catalog;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
@@ -44,7 +43,6 @@ import static by.langvest.plantopia.util.PlantopiaDictionary.*;
 import static by.langvest.plantopia.util.helper.PlantopiaResourceHelper.compileNameFrom;
 import static by.langvest.plantopia.worldgen.feature.PlantopiaFeatureUtils.*;
 import static by.langvest.plantopia.worldgen.util.PlantopiaProviderUtils.simpleProvider;
-import static by.langvest.plantopia.worldgen.util.PlantopiaProviderUtils.weightedListInt;
 
 /**
  * @see net.minecraft.data.worldgen.features.MiscOverworldFeatures
@@ -179,43 +177,43 @@ public interface PlantopiaMiscOverworldFeatures {
             ))
     );
 
-    ResourceKey<ConfiguredFeature<?, ?>> SINGLE_ICICLE_STALACTITE = declareFeature(
-        compileNameFrom(SINGLE, PlantopiaBlocks.ICICLE, STALACTITE),
-        PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(PlantopiaFeatureTypes.ICICLE_COLUMN, context ->
-                new PlantopiaIcicleColumnConfiguration(
-                    weightedListInt(values -> values
-                        .add(ConstantInt.of(1), 2)
-                        .add(ConstantInt.of(2), 3)
-                        .add(ConstantInt.of(3), 1)
-                    ), // height
-                    Direction.DOWN,
-                    BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE
-                )
-            ))
-    );
+//    ResourceKey<ConfiguredFeature<?, ?>> SINGLE_ICICLE_STALACTITE = declareFeature(
+//        compileNameFrom(SINGLE, PlantopiaBlocks.ICICLE, STALACTITE),
+//        PlantopiaFeatureDeclaration.builder()
+//            .feature(configuredFeature(PlantopiaFeatureTypes.ICICLE_COLUMN, context ->
+//                new PlantopiaIcicleColumnConfiguration(
+//                    weightedListInt(values -> values
+//                        .add(ConstantInt.of(1), 2)
+//                        .add(ConstantInt.of(2), 3)
+//                        .add(ConstantInt.of(3), 1)
+//                    ), // height
+//                    Direction.DOWN,
+//                    BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE
+//                )
+//            ))
+//    );
 
-    ResourceKey<ConfiguredFeature<?, ?>> PATCH_ICICLE_STALAGMITE = declareFeature(
-        compileNameFrom(PATCH, PlantopiaBlocks.ICICLE, STALAGMITE),
-        PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(PlantopiaFeatureTypes.ICICLE_PATCH, context ->
-                new PlantopiaIciclePatchConfiguration(
-                    ConstantInt.of(3), // xzSpread
-                    ConstantInt.of(1), // ySpread
-                    ConstantInt.of(4), // tries
-                    UniformInt.of(3, 4), // height
-                    UniformFloat.of(0.52F, 0.56F), // heightFalloff
-                    ConstantFloat.of(0.128F), // heightErosion
-                    ConstantFloat.of(-0.448F), // shapeSigma
-                    ConstantFloat.of(0.354F), // shapeErosion
-                    ConstantInt.of(6), // searchDistance
-                    BlockPredicate.matchesBlocks(Blocks.PACKED_ICE),
-                    BlockPredicate.ONLY_IN_AIR_PREDICATE,
-                    List.of(Direction.UP),
-                    Optional.of(Heightmap.Types.WORLD_SURFACE_WG)
-                )
-            ))
-    );
+//    ResourceKey<ConfiguredFeature<?, ?>> PATCH_ICICLE_STALAGMITE = declareFeature(
+//        compileNameFrom(PATCH, PlantopiaBlocks.ICICLE, STALAGMITE),
+//        PlantopiaFeatureDeclaration.builder()
+//            .feature(configuredFeature(PlantopiaFeatureTypes.ICICLE_PATCH, context ->
+//                new PlantopiaIciclePatchConfiguration(
+//                    ConstantInt.of(3), // xzSpread
+//                    ConstantInt.of(1), // ySpread
+//                    ConstantInt.of(4), // tries
+//                    UniformInt.of(3, 4), // height
+//                    UniformFloat.of(0.52F, 0.56F), // heightFalloff
+//                    ConstantFloat.of(0.128F), // heightErosion
+//                    ConstantFloat.of(-0.448F), // shapeSigma
+//                    ConstantFloat.of(0.354F), // shapeErosion
+//                    ConstantInt.of(6), // ySpread
+//                    BlockPredicate.matchesBlocks(Blocks.PACKED_ICE),
+//                    BlockPredicate.ONLY_IN_AIR_PREDICATE,
+//                    List.of(Direction.UP),
+//                    Optional.of(Heightmap.Types.WORLD_SURFACE_WG)
+//                )
+//            ))
+//    );
 
     ResourceKey<ConfiguredFeature<?, ?>> FRAZIL_WATER_LEVEL = declareFeature(
         compileNameFrom("frazil_water_level"),

@@ -1,0 +1,6 @@
+{
+    "type": "neoforge:add_features",
+    "biomes": "#plantopia:has_feature/mossy_crag_moss_patch",
+    "features": "plantopia:mossy_crag_moss_patch",
+    "step": "vegetal_decoration"
+}

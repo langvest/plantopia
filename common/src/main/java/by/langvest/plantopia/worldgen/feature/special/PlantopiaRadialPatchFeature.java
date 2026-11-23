@@ -31,14 +31,13 @@ public class PlantopiaRadialPatchFeature extends Feature<PlantopiaRadialPatchCon
         int ySpread = config.ySpread().sample(random);
 
         int successfulPlacements = 0;
-
         for (int attempt = 0; attempt < tries; attempt++) {
-            var targetPos = this.findTargetPos(context, xzSpread, ySpread);
+            var targetPos = findTargetPos(context, xzSpread, ySpread);
             if (targetPos == null) {
                 continue;
             }
 
-            var selectedBlockPlacer = this.selectWeightedBlockPlacer(config, random);
+            var selectedBlockPlacer = selectWeightedBlockPlacer(config, random);
             if (selectedBlockPlacer == null) {
                 continue;
             }
@@ -54,8 +53,8 @@ public class PlantopiaRadialPatchFeature extends Feature<PlantopiaRadialPatchCon
 
     @Nullable
     private BlockPos findTargetPos(FeaturePlaceContext<PlantopiaRadialPatchConfiguration> context, int xzSpread, int ySpread) {
-        var xzPos = this.findXZPos(context, xzSpread);
-        return this.findYPos(context, xzPos, ySpread);
+        var xzPos = findXZPos(context, xzSpread);
+        return findYPos(context, xzPos, ySpread);
     }
 
     @Nullable

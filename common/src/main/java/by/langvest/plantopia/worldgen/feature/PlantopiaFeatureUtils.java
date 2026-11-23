@@ -130,6 +130,11 @@ public final class PlantopiaFeatureUtils {
     }
 
     @Contract(pure = true)
+    public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> vegetationRadialPatch(Function<BootstapContext<ConfiguredFeature<?, ?>>, PlantopiaVegetationRadialPatchConfiguration> configFactory) {
+        return configuredFeature(PlantopiaFeatureTypes.VEGETATION_RADIAL_PATCH, configFactory);
+    }
+
+    @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> limitedRandomPatch(Function<BootstapContext<ConfiguredFeature<?, ?>>, PlantopiaLimitedRandomPatchConfiguration> configFactory) {
         return configuredFeature(PlantopiaFeatureTypes.LIMITED_RANDOM_PATCH, configFactory);
     }

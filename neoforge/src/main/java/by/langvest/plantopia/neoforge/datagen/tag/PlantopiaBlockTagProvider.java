@@ -99,8 +99,6 @@ public class PlantopiaBlockTagProvider extends BlockTagsProvider implements Plan
     public static final PlantopiaTagSet<Block> SEA_MOSS_REPLACEABLE = getOrCreateTagSet(PlantopiaBlockTags.SEA_MOSS_REPLACEABLE);
     public static final PlantopiaTagSet<Block> ORES_OVERWORLD = getOrCreateTagSet(PlantopiaBlockTags.ORES_OVERWORLD);
     public static final PlantopiaTagSet<Block> GROUND_OVERWORLD = getOrCreateTagSet(PlantopiaBlockTags.GROUND_OVERWORLD);
-    public static final PlantopiaTagSet<Block> PACKED_ICE_REPLACEABLE_BLOCKS = getOrCreateTagSet(PlantopiaBlockTags.PACKED_ICE_REPLACEABLE_BLOCKS);
-    public static final PlantopiaTagSet<Block> SEA_MOSS_REPLACEABLE_BLOCKS = getOrCreateTagSet(PlantopiaBlockTags.SEA_MOSS_REPLACEABLE_BLOCKS);
     public static final PlantopiaTagSet<Block> LEAVES_CAN_SURVIVE_ON = getOrCreateTagSet(PlantopiaBlockTags.LEAVES_CAN_SURVIVE_ON);
     public static final PlantopiaTagSet<Block> COBBLESTONE_SHARDS = getOrCreateTagSet(PlantopiaBlockTags.COBBLESTONE_SHARDS);
     public static final PlantopiaTagSet<Block> BRANCHING_SHRUB_MAY_PLACE_ON = getOrCreateTagSet(PlantopiaBlockTags.BRANCHING_SHRUB_MAY_PLACE_ON);
@@ -140,7 +138,6 @@ public class PlantopiaBlockTagProvider extends BlockTagsProvider implements Plan
         INFESTED_DIRT_CAN_SPREAD_TO.add(Blocks.DIRT, Blocks.FARMLAND, Blocks.DIRT_PATH);
         COBBLESTONE_SHARD_CAN_GENERATE_ON.addTag(PlantopiaBlockTags.GROUND_OVERWORLD);
         SEA_MOSS_REPLACEABLE.addTag(BlockTags.BASE_STONE_OVERWORLD, BlockTags.DIRT, BlockTags.SAND);
-        PACKED_ICE_REPLACEABLE_BLOCKS.addTag(BlockTags.BASE_STONE_OVERWORLD);
         INSIDE_STEP_SOUND_BLOCKS.add(PlantopiaBlocks.ICE_CRUST.get());
         COMPLETES_FIND_TREE_TUTORIAL.addTag(PlantopiaBlockTags.BALKS);
         LAVA_POOL_STONE_CANNOT_REPLACE.addTag(PlantopiaBlockTags.BALKS);
@@ -186,10 +183,6 @@ public class PlantopiaBlockTagProvider extends BlockTagsProvider implements Plan
             .add(Blocks.SWEET_BERRY_BUSH)
             .addTag(PlantopiaBlockTags.COBBLESTONE_SHARDS)
             .addTag(BlockTags.FLOWERS);
-
-        SEA_MOSS_REPLACEABLE_BLOCKS
-            .addTag(BlockTags.BASE_STONE_OVERWORLD, BlockTags.DIRT)
-            .add(Blocks.SANDSTONE, Blocks.GRAVEL);
 
         saveAll();
     }

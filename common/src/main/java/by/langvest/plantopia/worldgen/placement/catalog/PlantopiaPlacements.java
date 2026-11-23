@@ -15,6 +15,7 @@ public interface PlantopiaPlacements extends
     PlantopiaMiscOverworldPlacements,
     PlantopiaCavePlacements,
     PlantopiaMarshPlacements,
+    PlantopiaMountainPlacements,
     PlantopiaSeasonalPlacements {
     Catalog<ResourceKey<PlacedFeature>, PlantopiaPlacementDeclaration> DECLARATION = Catalog.newCatalog(catalog -> Catalog.merge(
         PlantopiaVegetationPlacements.DECLARATION,
@@ -23,6 +24,7 @@ public interface PlantopiaPlacements extends
         PlantopiaMiscOverworldPlacements.DECLARATION,
         PlantopiaCavePlacements.DECLARATION,
         PlantopiaMarshPlacements.DECLARATION,
+        PlantopiaMountainPlacements.DECLARATION,
         PlantopiaSeasonalPlacements.DECLARATION
     ));
 

@@ -1,9 +1,9 @@
 {
-    "feature": "plantopia:patch_icicle_stalagmite",
+    "feature": "plantopia:mossy_crag_moss_patch",
     "placement": [
         {
             "type": "minecraft:count",
-            "count": 6
+            "count": 3
         },
         {
             "type": "minecraft:in_square"
@@ -15,27 +15,16 @@
         {
             "type": "plantopia:range_filter",
             "bottom_anchor": {
-                "type": "plantopia:heightmap_anchor",
-                "heightmap": "MOTION_BLOCKING",
-                "offset": 0
+                "type": "plantopia:absolute_anchor",
+                "anchor": {
+                    "absolute": 63
+                }
             },
             "top_anchor": {
                 "type": "plantopia:absolute_anchor",
                 "anchor": {
                     "below_top": 0
                 }
-            }
-        },
-        {
-            "type": "minecraft:block_predicate_filter",
-            "predicate": {
-                "type": "minecraft:matching_blocks",
-                "blocks": "minecraft:packed_ice",
-                "offset": [
-                    0,
-                    -1,
-                    0
-                ]
             }
         },
         {
