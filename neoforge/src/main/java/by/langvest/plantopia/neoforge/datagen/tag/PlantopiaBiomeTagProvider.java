@@ -57,7 +57,7 @@ public class PlantopiaBiomeTagProvider extends BiomeTagsProvider implements Plan
             .add(Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST)
             .add(PlantopiaBiomes.LAVENDER_FIELDS, PlantopiaBiomes.POPPY_FIELDS)
             .add(PlantopiaBiomes.ASPEN_CLEARING, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
-            .add(PlantopiaBiomes.MAPLE_WOODS)
+            .add(PlantopiaBiomes.RUBY_WOODS)
             .add(PlantopiaBiomes.BLOOMING_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
             .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA);
         IS_MARSH.add(PlantopiaBiomes.MARSH, PlantopiaBiomes.DEAD_MARSH);

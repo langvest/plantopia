@@ -58,8 +58,8 @@ public interface PlantopiaForestBiomes {
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
     );
 
-    ResourceKey<Biome> MAPLE_WOODS = declareBiome(
-        "maple_woods",
+    ResourceKey<Biome> RUBY_WOODS = declareBiome(
+        "ruby_woods",
         PlantopiaBiomeDeclaration.builder()
             .applySpawn(BiomeDefaultFeatures::farmAnimals)
             .addSpawn(MobCategory.CREATURE, EntityType.WOLF, 8, 4, 4)

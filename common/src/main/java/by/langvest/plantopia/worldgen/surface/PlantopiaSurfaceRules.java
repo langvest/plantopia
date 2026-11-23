@@ -52,7 +52,7 @@ public class PlantopiaSurfaceRules {
 
         return sequence(
             ifTrue(
-                isBiome(PlantopiaBiomes.MAPLE_WOODS),
+                isBiome(PlantopiaBiomes.RUBY_WOODS),
                 sequence(
                     ifTrue(
                         noiseCondition(PlantopiaNoises.GRAVEL, 0.34D, 0.46D),

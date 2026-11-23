@@ -70,7 +70,7 @@ public interface PlantopiaArborealFeatures {
     );
 
     ResourceKey<ConfiguredFeature<?, ?>> TREES_MAPLE_WOODS = declareFeature(
-        compileNameFrom(TREES, PlantopiaBiomes.MAPLE_WOODS),
+        compileNameFrom(TREES, PlantopiaBiomes.RUBY_WOODS),
         PlantopiaFeatureDeclaration.builder()
             .feature(randomSelector(context -> {
                 var placements = lookupPlacements(context);

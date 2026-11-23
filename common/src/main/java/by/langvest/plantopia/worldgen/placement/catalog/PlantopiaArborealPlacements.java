@@ -105,7 +105,7 @@ public interface PlantopiaArborealPlacements {
         compileNameFrom(PlantopiaFeatures.TREES_MAPLE_WOODS),
         treesDeclaration(PlantopiaFeatures.TREES_MAPLE_WOODS, PlacementUtils.countExtra(10, 0.1F, 1))
             .biomes(biomes -> biomes
-                .add(PlantopiaBiomes.MAPLE_WOODS)
+                .add(PlantopiaBiomes.RUBY_WOODS)
             )
     );
 
