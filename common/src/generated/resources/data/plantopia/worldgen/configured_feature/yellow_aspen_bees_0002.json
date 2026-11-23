@@ -79,7 +79,7 @@
                     }
                 ],
                 "max_branches_per_block": 1,
-                "probability": 0.1
+                "probability": 0.08
             }
         ],
         "dirt_provider": {

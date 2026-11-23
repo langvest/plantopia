@@ -110,7 +110,7 @@ public class PlantopiaFirFeatureKit extends PlantopiaKit {
                         ConstantInt.of(2),
                         simpleProvider(leaves.get()),
                         PlantopiaIntProportion.relative(
-                            UniformFloat.of(0.78F, 0.86F),
+                            UniformFloat.of(0.78F, 0.84F),
                             ConstantInt.of(10)
                         ),
                         foliageOffset,

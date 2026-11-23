@@ -30,10 +30,13 @@ public class PlantopiaBiomeTagProvider extends BiomeTagsProvider implements Plan
 
     public static final PlantopiaTagSet<Biome> IS_OVERWORLD = getOrCreateTagSet(BiomeTags.IS_OVERWORLD);
     public static final PlantopiaTagSet<Biome> SPAWNS_SNOW_FOXES = getOrCreateTagSet(BiomeTags.SPAWNS_SNOW_FOXES);
+    public static final PlantopiaTagSet<Biome> SPAWNS_WHITE_RABBITS = getOrCreateTagSet(BiomeTags.SPAWNS_WHITE_RABBITS);
+    public static final PlantopiaTagSet<Biome> SPAWNS_COLD_VARIANT_FROGS = getOrCreateTagSet(BiomeTags.SPAWNS_COLD_VARIANT_FROGS);
     public static final PlantopiaTagSet<Biome> ALLOWS_QUAGMIRE = getOrCreateTagSet(PlantopiaBiomeTags.ALLOWS_QUAGMIRE);
     public static final PlantopiaTagSet<Biome> ALLOWS_FRAZIL = getOrCreateTagSet(PlantopiaBiomeTags.ALLOWS_FRAZIL);
     public static final PlantopiaTagSet<Biome> ALLOWS_STONY_CLIFF = getOrCreateTagSet(PlantopiaBiomeTags.ALLOWS_STONY_CLIFF);
     public static final PlantopiaTagSet<Biome> IS_MARSH = getOrCreateTagSet(PlantopiaBiomeTags.IS_MARSH);
+    public static final PlantopiaTagSet<Biome> IS_SNOWY = getOrCreateTagSet(PlantopiaBiomeTags.IS_SNOWY);
     public static final PlantopiaTagSet<Biome> IS_PALE = getOrCreateTagSet(PlantopiaBiomeTags.IS_PALE);
     public static final PlantopiaTagSet<Biome> IS_QUICKSAND_PRECIPITABLE = getOrCreateTagSet(PlantopiaBiomeTags.IS_QUICKSAND_PRECIPITABLE);
 
@@ -60,7 +63,12 @@ public class PlantopiaBiomeTagProvider extends BiomeTagsProvider implements Plan
         IS_MARSH.add(PlantopiaBiomes.MARSH, PlantopiaBiomes.DEAD_MARSH);
         IS_PALE.add(PlantopiaBiomes.PALE_GROVE);
         IS_QUICKSAND_PRECIPITABLE.add(Biomes.DESERT);
-        SPAWNS_SNOW_FOXES.add(PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_CLEARING);
+        SPAWNS_SNOW_FOXES.addTag(PlantopiaBiomeTags.IS_SNOWY);
+        SPAWNS_WHITE_RABBITS.addTag(PlantopiaBiomeTags.IS_SNOWY);
+        SPAWNS_COLD_VARIANT_FROGS.addTag(PlantopiaBiomeTags.IS_SNOWY);
+        IS_SNOWY
+            .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
+            .add(PlantopiaBiomes.SNOWY_FIR_TAIGA, PlantopiaBiomes.SNOWY_OLD_GROWTH_FIR_TAIGA);
 
         saveAll();
     }

@@ -9,7 +9,8 @@
     "downfall": 0.5,
     "effects": {
         "fog_color": 12638463,
-        "grass_color": -8801913,
+        "foliage_color": -11101340,
+        "grass_color": -8801916,
         "mood_sound": {
             "block_search_extent": 8,
             "offset": 2.0,

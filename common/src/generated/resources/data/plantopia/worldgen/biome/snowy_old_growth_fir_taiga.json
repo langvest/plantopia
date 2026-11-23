@@ -7,10 +7,11 @@
         ]
     },
     "creature_spawn_probability": 0.07,
-    "downfall": 0.4,
+    "downfall": 0.5,
     "effects": {
         "fog_color": 12638463,
-        "grass_color": -8801913,
+        "foliage_color": -10114172,
+        "grass_color": -8473189,
         "mood_sound": {
             "block_search_extent": 8,
             "offset": 2.0,
@@ -140,6 +141,12 @@
             },
             {
                 "type": "minecraft:rabbit",
+                "maxCount": 3,
+                "minCount": 2,
+                "weight": 4
+            },
+            {
+                "type": "minecraft:fox",
                 "maxCount": 3,
                 "minCount": 2,
                 "weight": 4

@@ -89,7 +89,7 @@
             "ratio": {
                 "type": "minecraft:uniform",
                 "value": {
-                    "max_exclusive": 0.86,
+                    "max_exclusive": 0.84,
                     "min_inclusive": 0.78
                 }
             }

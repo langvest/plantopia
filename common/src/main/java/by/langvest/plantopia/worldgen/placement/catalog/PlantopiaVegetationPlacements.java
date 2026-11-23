@@ -680,7 +680,7 @@ public interface PlantopiaVegetationPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.PATCH_SNOWDROP)
             .modifiers(context -> List.of(
-                PlantopiaRarityFilter.onAverageOnceEvery(12.64f),
+                PlantopiaRarityFilter.onAverageOnceEvery(16.64f),
                 CountPlacement.of(ClampedInt.of(UniformInt.of(0, 2), 1, 2)),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP_WORLD_SURFACE,

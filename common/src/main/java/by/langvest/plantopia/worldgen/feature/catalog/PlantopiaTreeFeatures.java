@@ -214,7 +214,7 @@ public interface PlantopiaTreeFeatures {
             .feature(deciduousTree(context ->
                 createSimpleAspenTree(Blocks.BIRCH_LOG, PlantopiaKits.MAPLE.yellowLeaves.get())
                     .ignoreVines()
-                    .decorators(List.of(BIRCH_BASE_LOG_DECORATOR.get(), BIRCH_BRANCH_DECORATOR_01.get()))
+                    .decorators(List.of(BIRCH_BASE_LOG_DECORATOR.get(), BIRCH_BRANCH_DECORATOR_008.get()))
                     .build()
             ))
     );
@@ -225,7 +225,7 @@ public interface PlantopiaTreeFeatures {
             .feature(deciduousTree(context ->
                 createSimpleAspenTree(Blocks.BIRCH_LOG, PlantopiaKits.MAPLE.yellowLeaves.get())
                     .ignoreVines()
-                    .decorators(List.of(BIRCH_BASE_LOG_DECORATOR.get(), BEEHIVE_DECORATOR_0002, BIRCH_BRANCH_DECORATOR_01.get()))
+                    .decorators(List.of(BIRCH_BASE_LOG_DECORATOR.get(), BEEHIVE_DECORATOR_0002, BIRCH_BRANCH_DECORATOR_008.get()))
                     .build()
             ))
     );
@@ -288,7 +288,7 @@ public interface PlantopiaTreeFeatures {
             .feature(deciduousTree(context ->
                 createSimpleAspenTree(Blocks.BIRCH_LOG, PlantopiaKits.MAPLE.redLeaves.get())
                     .ignoreVines()
-                    .decorators(List.of(BIRCH_BASE_LOG_DECORATOR.get(), BIRCH_BRANCH_DECORATOR_01.get()))
+                    .decorators(List.of(BIRCH_BASE_LOG_DECORATOR.get(), BIRCH_BRANCH_DECORATOR_008.get()))
                     .build()
             ))
     );

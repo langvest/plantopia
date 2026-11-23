@@ -68,10 +68,6 @@ public class PlantopiaSurfaceRules {
                 isBiome(PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA),
                 sequence(
                     ifTrue(
-                        noiseCondition(PlantopiaNoises.COARSE_DIRT, 0.12D, 0.22D),
-                        placeDeep(stone)
-                    ),
-                    ifTrue(
                         noiseCondition(PlantopiaNoises.COARSE_DIRT, 0.12D, 0.36D),
                         ifTrue(ON_FLOOR, coarseDirt)
                     ),

@@ -77,8 +77,8 @@ public interface PlantopiaForestBiomes {
             .hasPrecipitation(true)
             .temperature(0.5F)
             .downfall(0.8F)
-            .grassColorOverride("#79b180")
-            .foliageColorOverride("#67b180")
+            .grassColorOverride("#79b178")
+            .foliageColorOverride("#5fa060")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
     );
@@ -417,8 +417,8 @@ public interface PlantopiaForestBiomes {
             .hasPrecipitation(true)
             .temperature(0.45F)
             .downfall(0.5F)
-            .grassColorOverride("#79b187")
-            //            .foliageColorOverride("#67b181")
+            .grassColorOverride("#79b184")
+            .foliageColorOverride("#569b64")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST));
     }
@@ -428,6 +428,7 @@ public interface PlantopiaForestBiomes {
             .applySpawn(BiomeDefaultFeatures::farmAnimals)
             .addSpawn(MobCategory.CREATURE, EntityType.WOLF, 8, 4, 4)
             .addSpawn(MobCategory.CREATURE, EntityType.RABBIT, 4, 2, 3)
+            .addSpawn(MobCategory.CREATURE, EntityType.FOX, 4, 2, 3)
             .applySpawn(BiomeDefaultFeatures::commonSpawns)
             .creatureGenerationProbability(0.07F)
             .applyGeneration(PlantopiaOverworldBiomes::globalOverworldGeneration)
@@ -441,9 +442,9 @@ public interface PlantopiaForestBiomes {
             .applyGeneration(BiomeDefaultFeatures::addCommonBerryBushes)
             .hasPrecipitation(true)
             .temperature(-0.5F)
-            .downfall(0.4F)
-            .grassColorOverride("#79b187")
-            //            .foliageColorOverride("#67b181")
+            .downfall(0.5F)
+            .grassColorOverride("#7eb59b")
+            .foliageColorOverride("#65ab84")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST));
     }
