@@ -4,8 +4,8 @@
         "default": "plantopia:fir_checked",
         "features": [
             {
-                "chance": 0.1,
-                "feature": "plantopia:tall_fir_checked"
+                "chance": 0.6,
+                "feature": "plantopia:tiny_fir_checked"
             }
         ]
     }

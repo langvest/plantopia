@@ -4,15 +4,19 @@
         "default": "minecraft:spruce_checked",
         "features": [
             {
-                "chance": 0.24333334,
+                "chance": 0.2333334,
                 "feature": "minecraft:pine_checked"
             },
             {
-                "chance": 0.3,
+                "chance": 0.2,
+                "feature": "plantopia:tall_spruce_checked"
+            },
+            {
+                "chance": 0.3333334,
                 "feature": "plantopia:red_maple_bees_0002_litter_055"
             },
             {
-                "chance": 0.35,
+                "chance": 0.3333334,
                 "feature": "plantopia:lush_red_maple_bees_0002_litter_055"
             }
         ]

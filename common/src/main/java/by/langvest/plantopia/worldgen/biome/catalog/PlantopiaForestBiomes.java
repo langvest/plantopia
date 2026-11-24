@@ -417,8 +417,8 @@ public interface PlantopiaForestBiomes {
             .hasPrecipitation(true)
             .temperature(0.45F)
             .downfall(0.5F)
-            .grassColorOverride("#79b184")
-            .foliageColorOverride("#569b64")
+            .grassColorOverride("#79b182")
+            .foliageColorOverride("#569b62")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST));
     }
@@ -441,10 +441,8 @@ public interface PlantopiaForestBiomes {
             .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
             .applyGeneration(BiomeDefaultFeatures::addCommonBerryBushes)
             .hasPrecipitation(true)
-            .temperature(-0.5F)
+            .temperature(-0.3F)
             .downfall(0.5F)
-            .grassColorOverride("#7eb59b")
-            .foliageColorOverride("#65ab84")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST));
     }

@@ -59,6 +59,12 @@ public class PlantopiaRegistryProvider extends DatapackBuiltinEntriesProvider {
         context.register(PlantopiaNoises.COARSE_DIRT, new NormalNoise.NoiseParameters(-5, 0.75, 0.5, 1.0, 0.5, 0.25));
         context.register(PlantopiaNoises.ROTTED_DIRT, new NormalNoise.NoiseParameters(-5, 0.5, 1.0, 0.5, 0.75, 0.25));
         context.register(PlantopiaNoises.GRAVEL, new NormalNoise.NoiseParameters(-4, 0.75, 0.5, 0.75, 0.25));
+        context.register(PlantopiaNoises.VEIN_1, new NormalNoise.NoiseParameters(-3, 1.0));
+        context.register(PlantopiaNoises.VEIN_2, new NormalNoise.NoiseParameters(-3, 1.0));
+        context.register(PlantopiaNoises.VEIN_3, new NormalNoise.NoiseParameters(-2, 1.0));
+        context.register(PlantopiaNoises.VEIN_4, new NormalNoise.NoiseParameters(-2, 1.0));
+        context.register(PlantopiaNoises.VEIN_5, new NormalNoise.NoiseParameters(-1, 1.0));
+        context.register(PlantopiaNoises.VEIN_6, new NormalNoise.NoiseParameters(-1, 1.0));
     }
 
     private static void addDamageTypes(@NotNull BootstapContext<DamageType> context) {

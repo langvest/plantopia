@@ -20,8 +20,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
 import java.util.function.Supplier;
 
-import static by.langvest.plantopia.util.PlantopiaDictionary.MEGA;
-import static by.langvest.plantopia.util.PlantopiaDictionary.TALL;
+import static by.langvest.plantopia.util.PlantopiaDictionary.*;
 import static by.langvest.plantopia.util.helper.PlantopiaResourceHelper.compileNameFrom;
 import static by.langvest.plantopia.worldgen.feature.PlantopiaFeatureUtils.*;
 import static by.langvest.plantopia.worldgen.feature.PlantopiaTreeFeatureUtils.UPWARD_PINE_CONE_DECORATOR_00033;
@@ -30,6 +29,7 @@ import static by.langvest.plantopia.worldgen.util.PlantopiaProviderUtils.*;
 @ParametersAreNonnullByDefault
 public class PlantopiaFirFeatureKit extends PlantopiaKit {
     public final ResourceKey<ConfiguredFeature<?, ?>> tree;
+    public final ResourceKey<ConfiguredFeature<?, ?>> tinyTree;
     public final ResourceKey<ConfiguredFeature<?, ?>> tallTree;
     public final ResourceKey<ConfiguredFeature<?, ?>> megaTree;
 
@@ -74,6 +74,26 @@ public class PlantopiaFirFeatureKit extends PlantopiaKit {
                             ConstantFloat.of(1.12F),
                             ConstantInt.of(8),
                             ConstantInt.of(10)
+                        ),
+                        foliageOffset,
+                        List.of(UPWARD_PINE_CONE_DECORATOR_00033.get())
+                    )
+                ))
+        );
+
+        this.tinyTree = PlantopiaFeatures.declareFeature(
+            compileNameFrom(TINY, baseName),
+            PlantopiaFeatureDeclaration.builder()
+                .feature(configuredFeature(PlantopiaFeatureTypes.FIR_TREE, context ->
+                    new PlantopiaFirTreeConfiguration(
+                        simpleProvider(log.get()),
+                        ConstantInt.of(5),
+                        ConstantInt.of(1),
+                        simpleProvider(leaves.get()),
+                        PlantopiaIntProportion.relative(
+                            UniformFloat.of(1.15F, 1.35F),
+                            ConstantInt.of(6),
+                            ConstantInt.of(7)
                         ),
                         foliageOffset,
                         List.of(UPWARD_PINE_CONE_DECORATOR_00033.get())

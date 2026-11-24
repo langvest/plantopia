@@ -4,8 +4,12 @@
         "default": "minecraft:oak_bees_0002",
         "features": [
             {
-                "chance": 0.2533334,
+                "chance": 0.2,
                 "feature": "minecraft:spruce_checked"
+            },
+            {
+                "chance": 0.15,
+                "feature": "plantopia:tall_spruce_checked"
             },
             {
                 "chance": 0.2333334,

@@ -1,0 +1,69 @@
+{
+    "type": "plantopia:fir_tree",
+    "config": {
+        "decorators": [
+            {
+                "type": "plantopia:fruit",
+                "direction": "up",
+                "fruit_probability": 0.0033,
+                "provider": {
+                    "type": "minecraft:simple_state_provider",
+                    "state": {
+                        "Name": "plantopia:pine_cone",
+                        "Properties": {
+                            "vertical_direction": "up"
+                        }
+                    }
+                },
+                "tree_probability": 1.0
+            }
+        ],
+        "foliage_height": {
+            "type": "plantopia:relative_proportion",
+            "max": 7,
+            "min": 6,
+            "ratio": {
+                "type": "minecraft:uniform",
+                "value": {
+                    "max_exclusive": 1.35,
+                    "min_inclusive": 1.15
+                }
+            }
+        },
+        "foliage_offset": {
+            "type": "minecraft:weighted_list",
+            "distribution": [
+                {
+                    "data": 1,
+                    "weight": 2
+                },
+                {
+                    "data": 2,
+                    "weight": 5
+                }
+            ]
+        },
+        "foliage_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+                "Name": "plantopia:fir_leaves",
+                "Properties": {
+                    "distance": "7",
+                    "persistent": "false",
+                    "waterlogged": "false"
+                }
+            }
+        },
+        "trunk_height": 5,
+        "trunk_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+                "Name": "plantopia:fir_log",
+                "Properties": {
+                    "axis": "y"
+                }
+            }
+        },
+        "trunk_width": 1
+    }
+}

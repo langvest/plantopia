@@ -55,7 +55,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_ASPEN_GROVE = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_ASPEN_GROVE),
-        treesDeclaration(PlantopiaFeatures.TREES_ASPEN_GROVE, PlacementUtils.countExtra(6, 0.2F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_ASPEN_GROVE, PlacementUtils.countExtra(7, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.ASPEN_GROVE)
             )
@@ -63,7 +63,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_ASPEN_CLEARING = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_ASPEN_CLEARING),
-        treesDeclaration(PlantopiaFeatures.TREES_ASPEN_CLEARING, PlacementUtils.countExtra(2, 0.2F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_ASPEN_CLEARING, PlacementUtils.countExtra(2, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.ASPEN_CLEARING)
             )
@@ -71,7 +71,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_SNOWY_ASPEN_GROVE = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_SNOWY_ASPEN_GROVE),
-        treesDeclaration(PlantopiaFeatures.TREES_SNOWY_ASPEN_GROVE, PlacementUtils.countExtra(6, 0.2F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_SNOWY_ASPEN_GROVE, PlacementUtils.countExtra(7, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE)
             )
@@ -79,7 +79,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_SNOWY_ASPEN_CLEARING = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_SNOWY_ASPEN_CLEARING),
-        treesDeclaration(PlantopiaFeatures.TREES_SNOWY_ASPEN_CLEARING, PlacementUtils.countExtra(2, 0.2F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_SNOWY_ASPEN_CLEARING, PlacementUtils.countExtra(2, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
             )
@@ -101,9 +101,9 @@ public interface PlantopiaArborealPlacements {
             )
     );
 
-    ResourceKey<PlacedFeature> TREES_MAPLE_WOODS = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.TREES_MAPLE_WOODS),
-        treesDeclaration(PlantopiaFeatures.TREES_MAPLE_WOODS, PlacementUtils.countExtra(10, 0.1F, 1))
+    ResourceKey<PlacedFeature> TREES_RUBY_WOODS = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.TREES_RUBY_WOODS),
+        treesDeclaration(PlantopiaFeatures.TREES_RUBY_WOODS, PlacementUtils.countExtra(10, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.RUBY_WOODS)
             )

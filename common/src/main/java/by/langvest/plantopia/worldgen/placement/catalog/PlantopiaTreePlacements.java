@@ -118,4 +118,9 @@ public interface PlantopiaTreePlacements {
         compileNameFrom(PlantopiaFeatures.THIN_BIRCH, CHECKED),
         checkedTreeDeclaration(PlantopiaFeatures.THIN_BIRCH, Blocks.BIRCH_SAPLING)
     );
+
+    ResourceKey<PlacedFeature> TALL_SPRUCE_CHECKED = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.TALL_SPRUCE, CHECKED),
+        checkedTreeDeclaration(PlantopiaFeatures.TALL_SPRUCE, Blocks.SPRUCE_SAPLING)
+    );
 }

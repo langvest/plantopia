@@ -72,6 +72,7 @@ public interface PlantopiaMiscOverworldPlacements {
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
                 .add(PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
+                .add(PlantopiaBiomes.MOSSY_CRAG)
             )
     );
 
@@ -228,6 +229,7 @@ public interface PlantopiaMiscOverworldPlacements {
                 .add(Biomes.DEEP_LUKEWARM_OCEAN)
                 .add(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA)
                 .add(PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
+                .add(PlantopiaBiomes.MOSSY_CRAG)
             )
     );
 

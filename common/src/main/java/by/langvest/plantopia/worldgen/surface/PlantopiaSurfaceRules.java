@@ -55,27 +55,30 @@ public class PlantopiaSurfaceRules {
         var sand = makeStateRule(Blocks.SAND);
         var sandstone = makeStateRule(Blocks.SANDSTONE);
         var mud = makeStateRule(Blocks.MUD);
+        var andesite = makeStateRule(Blocks.ANDESITE);
+        var tuff = makeStateRule(Blocks.TUFF);
 
-        RuleSource sandAndSandstone = sequence(ifTrue(ON_CEILING, sandstone), sand);
-        RuleSource gravelAndStone = sequence(ifTrue(ON_CEILING, stone), gravel);
+        RuleSource sandOrSandstone = sequence(ifTrue(ON_CEILING, sandstone), sand);
+        RuleSource gravelOrStone = sequence(ifTrue(ON_CEILING, stone), gravel);
+
+        RuleSource cragRubble = sequence(
+            ifTrue(noiseCondition(PlantopiaNoises.VEIN_1, 0.3D), tuff),
+            ifTrue(noiseCondition(PlantopiaNoises.VEIN_2, 0.4D), andesite),
+            ifTrue(noiseCondition(PlantopiaNoises.VEIN_3, 0.4D), gravelOrStone),
+            stone
+        );
 
         return sequence(
             ifTrue(
                 isBiome(PlantopiaBiomes.MOSSY_CRAG),
-                ifTrue(
-                    abovePreliminarySurface(),
-                    sequence(
-                        ifTrue(ON_FLOOR, ifTrue(not(IS_AT_OR_ABOVE_WATER_LEVEL), gravelAndStone)),
-                        stone
-                    )
-                )
+                placeDeep(cragRubble)
             ),
             ifTrue(
                 isBiome(PlantopiaBiomes.RUBY_WOODS),
                 sequence(
                     ifTrue(
                         noiseCondition(PlantopiaNoises.GRAVEL, 0.34D, 0.46D),
-                        placeDeep(gravelAndStone, stone)
+                        placeDeep(gravelOrStone, stone)
                     ),
                     ifTrue(
                         noiseCondition(PlantopiaNoises.GRAVEL, 0.26D, 0.34D),
@@ -96,9 +99,9 @@ public class PlantopiaSurfaceRules {
                     )
                 )
             ),
-            ifTrue(isBiome(PlantopiaBiomes.GRAVELLY_RIVER), placeDeep(gravelAndStone, stone)),
+            ifTrue(isBiome(PlantopiaBiomes.GRAVELLY_RIVER), placeDeep(gravelOrStone, stone)),
             ifTrue(isBiome(PlantopiaBiomes.MUDDY_RIVER), placeDeep(mud, stone)),
-            ifTrue(isBiome(PlantopiaBiomes.SANDY_RIVER), placeDeep(sandAndSandstone, sandstone)),
+            ifTrue(isBiome(PlantopiaBiomes.SANDY_RIVER), placeDeep(sandOrSandstone, sandstone)),
             ifTrue(
                 ON_FLOOR,
                 sequence(

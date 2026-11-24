@@ -10,8 +10,6 @@
     "downfall": 0.5,
     "effects": {
         "fog_color": 12638463,
-        "foliage_color": -10114172,
-        "grass_color": -8473189,
         "mood_sound": {
             "block_search_extent": 8,
             "offset": 2.0,
@@ -24,7 +22,7 @@
             "replace_current_music": false,
             "sound": "minecraft:music.overworld.forest"
         },
-        "sky_color": 8625919,
+        "sky_color": 8560639,
         "water_color": 4159204,
         "water_fog_color": 329011
     },
@@ -214,5 +212,5 @@
         "water_ambient": [],
         "water_creature": []
     },
-    "temperature": -0.5
+    "temperature": -0.3
 }

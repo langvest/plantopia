@@ -32,10 +32,25 @@ public interface PlantopiaMountainPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.MOSSY_CRAG_MOSS_PATCH)
             .modifiers(context -> List.of(
-                CountPlacement.of(3),
+                CountPlacement.of(UniformInt.of(2, 3)),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP_TOP_SOLID,
                 PlantopiaRangeFilter.above(PlantopiaVerticalAnchor.seaLevel()),
+                BiomeFilter.biome()
+            ))
+            .biomes(biomes -> biomes
+                .add(PlantopiaBiomes.MOSSY_CRAG)
+            )
+    );
+
+    ResourceKey<PlacedFeature> MOSSY_CRAG_COBBLESTONE_SPLATTER = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.MOSSY_CRAG_COBBLESTONE_SPLATTER),
+        PlantopiaPlacementDeclaration.builder()
+            .feature(PlantopiaFeatures.MOSSY_CRAG_COBBLESTONE_SPLATTER)
+            .modifiers(context -> List.of(
+                CountPlacement.of(UniformInt.of(1, 2)),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_TOP_SOLID,
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes

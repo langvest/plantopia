@@ -23,7 +23,9 @@ import net.minecraft.world.level.levelgen.feature.featuresize.ThreeLayersFeature
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.DarkOakFoliagePlacer;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.SpruceFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.DarkOakTrunkPlacer;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -414,6 +416,24 @@ public interface PlantopiaTreeFeatures {
                     .ignoreVines()
                     .decorators(List.of(BIRCH_BASE_BALK_DECORATOR.get(), THIN_BIRCH_BRANCH_DECORATOR_0075.get()))
                     .build()
+            ))
+    );
+
+    ResourceKey<ConfiguredFeature<?, ?>> TALL_SPRUCE = declareFeature(
+        "tall_spruce",
+        PlantopiaFeatureDeclaration.builder()
+            .feature(deciduousTree(context ->
+                new TreeConfiguration.TreeConfigurationBuilder(
+                    simpleProvider(Blocks.SPRUCE_LOG),
+                    new StraightTrunkPlacer(9, 2, 1),
+                    simpleProvider(Blocks.SPRUCE_LEAVES),
+                    new SpruceFoliagePlacer(
+                        UniformInt.of(2, 3),
+                        UniformInt.of(0, 2),
+                        ConstantInt.of(2)
+                    ),
+                    new TwoLayersFeatureSize(2, 0, 2)
+                ).ignoreVines().decorators(List.of(PINE_CONE_DECORATOR_00077.get())).build()
             ))
     );
 }
