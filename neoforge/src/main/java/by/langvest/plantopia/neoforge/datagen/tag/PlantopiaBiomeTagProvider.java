@@ -59,7 +59,7 @@ public class PlantopiaBiomeTagProvider extends BiomeTagsProvider implements Plan
             .add(PlantopiaBiomes.ASPEN_CLEARING, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
             .add(PlantopiaBiomes.RUBY_WOODS)
             .add(PlantopiaBiomes.BLOOMING_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
-            .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA);
+            .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA);
         IS_MARSH.add(PlantopiaBiomes.MARSH, PlantopiaBiomes.DEAD_MARSH);
         IS_PALE.add(PlantopiaBiomes.PALE_GROVE);
         IS_QUICKSAND_PRECIPITABLE.add(Biomes.DESERT);
@@ -68,7 +68,7 @@ public class PlantopiaBiomeTagProvider extends BiomeTagsProvider implements Plan
         SPAWNS_COLD_VARIANT_FROGS.addTag(PlantopiaBiomeTags.IS_SNOWY);
         IS_SNOWY
             .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
-            .add(PlantopiaBiomes.SNOWY_FIR_TAIGA, PlantopiaBiomes.SNOWY_OLD_GROWTH_FIR_TAIGA);
+            .add(PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA);
 
         saveAll();
     }

@@ -6,8 +6,7 @@
             "minecraft:canyon"
         ]
     },
-    "creature_spawn_probability": 0.07,
-    "downfall": 0.5,
+    "downfall": 0.6,
     "effects": {
         "fog_color": 12638463,
         "mood_sound": {
@@ -88,7 +87,7 @@
             "minecraft:red_mushroom_normal",
             "minecraft:patch_sugar_cane",
             "minecraft:patch_pumpkin",
-            "minecraft:patch_berry_common"
+            "minecraft:patch_berry_rare"
         ],
         [
             "minecraft:freeze_top_layer"
@@ -138,13 +137,13 @@
                 "weight": 8
             },
             {
-                "type": "minecraft:rabbit",
+                "type": "minecraft:fox",
                 "maxCount": 3,
                 "minCount": 2,
                 "weight": 4
             },
             {
-                "type": "minecraft:fox",
+                "type": "minecraft:rabbit",
                 "maxCount": 3,
                 "minCount": 2,
                 "weight": 4

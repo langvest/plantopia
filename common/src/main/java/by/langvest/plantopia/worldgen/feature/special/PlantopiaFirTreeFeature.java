@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
-import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
@@ -47,23 +46,21 @@ public class PlantopiaFirTreeFeature extends PlantopiaAbstractTreeFeature<Planto
     protected static @NotNull TreeModifier makeFirStructure(PlantopiaFirTreeConfiguration config) {
         return (context, pool, setter) -> {
             var level = context.level();
-            var random = context.random();
             var origin = context.origin();
+            var shape = resolveTreeShape(config, context.random());
 
-            int trunkHeight = config.trunkHeight().sample(random);
-            int foliageHeight = config.foliageHeight().sample(random, trunkHeight);
-            int foliageOffset = config.foliageOffset().sample(random);
-            int maxTrunkWidth = config.trunkWidth().sample(random);
-            int totalTreeHeight = trunkHeight + 1 + Math.max(foliageOffset, -1);
-            int baseTrunkHeight = totalTreeHeight - foliageHeight;
-            var trunkWidthProvider = createTreeTrunkWidthProvider(totalTreeHeight, maxTrunkWidth);
-
-            if (!checkSpace(level, origin, totalTreeHeight, baseTrunkHeight, trunkWidthProvider)) {
+            // The guarantee left no room for the crown: no tree is placed at all.
+            if (shape.foliageHeight() <= 0) {
                 return false;
             }
 
-            var foliageAttachment = placeTrunk(level, random, origin, trunkHeight, trunkWidthProvider, setter, config);
-            placeFoliage(random, foliageAttachment, trunkHeight, foliageHeight, foliageOffset, trunkWidthProvider, setter, config);
+            var trunkWidthProvider = createTreeTrunkWidthProvider(shape.totalTreeHeight(), shape.maxTrunkWidth());
+            if (!checkSpace(level, origin, shape.totalTreeHeight(), shape.baseTrunkHeight(), trunkWidthProvider)) {
+                return false;
+            }
+
+            placeTrunk(level, context.random(), origin, shape, trunkWidthProvider, setter, config);
+            placeFoliage(context.random(), origin, shape, trunkWidthProvider, setter, config);
             return true;
         };
     }
@@ -115,19 +112,19 @@ public class PlantopiaFirTreeFeature extends PlantopiaAbstractTreeFeature<Planto
         return true;
     }
 
-    protected static FoliagePlacer.@NotNull FoliageAttachment placeTrunk(
+    protected static void placeTrunk(
         WorldGenLevel level,
         RandomSource random,
         BlockPos origin,
-        int trunkHeight,
+        FirTreeShape shape,
         TreeTrunkWidthProvider trunkWidthProvider,
         TreeBlockSetter setter,
         PlantopiaFirTreeConfiguration config
     ) {
         var mutablePos = new BlockPos.MutableBlockPos();
-        int foliageCoverHeight = Mth.randomBetweenInclusive(random, 0, 2);
+        int foliageTopPropagation = shape.foliageTopPropagation();
 
-        for (int dy = 0; dy < trunkHeight; dy++) {
+        for (int dy = 0; dy < shape.trunkHeight(); dy++) {
             var trunkInfo = trunkWidthProvider.provide(dy);
 
             for (int dx = trunkInfo.begin; dx <= trunkInfo.end; dx++) {
@@ -142,7 +139,7 @@ public class PlantopiaFirTreeFeature extends PlantopiaAbstractTreeFeature<Planto
 
                     mutablePos.setWithOffset(origin, dx, dy, dz);
 
-                    if (dy > trunkHeight - 1 - foliageCoverHeight) {
+                    if (dy > shape.trunkHeight() - 1 - foliageTopPropagation) {
                         setter.foliage().setSafely(mutablePos, config.foliageProvider().getState(random, mutablePos));
                     } else {
                         setter.trunk().accept(mutablePos, config.trunkProvider().getState(random, mutablePos));
@@ -150,20 +147,18 @@ public class PlantopiaFirTreeFeature extends PlantopiaAbstractTreeFeature<Planto
                 }
             }
         }
-
-        return new FoliagePlacer.FoliageAttachment(mutablePos.set(origin.getX(), mutablePos.getY() + 1, origin.getZ()), 0, false);
     }
 
     protected static void placeFoliage(
         RandomSource random,
-        FoliagePlacer.FoliageAttachment attachment,
-        int trunkHeight,
-        int foliageHeight,
-        int foliageOffset,
+        BlockPos origin,
+        FirTreeShape shape,
         TreeTrunkWidthProvider trunkWidthProvider,
         TreeBlockSetter setter,
         PlantopiaFirTreeConfiguration config
     ) {
+        int foliageHeight = shape.foliageHeight();
+
         // Phase A: compute radii + detect big tree in one pass
         int[] radii = new int[foliageHeight];
         boolean hasBigBranches = false;
@@ -206,14 +201,14 @@ public class PlantopiaFirTreeFeature extends PlantopiaAbstractTreeFeature<Planto
             }
         }
 
-        var foliageApexPos = attachment.pos().offset(0, foliageOffset, 0);
+        var foliageApexPos = origin.offset(0, shape.foliageApexDy(), 0);
         var mutablePos = new BlockPos.MutableBlockPos();
         var layerCreator = new PlantopiaLayerCreator(config.foliageProvider()::getState, setter.foliage()::setSafely);
 
         // Phase C: place
         for (int row = 0; row < effectiveHeight; row++) {
             mutablePos.setWithOffset(foliageApexPos, 0, -row, 0);
-            var trunkInfo = trunkWidthProvider.provide(trunkHeight + foliageOffset - row);
+            var trunkInfo = trunkWidthProvider.provide(shape.foliageApexDy() - row);
             placeFoliageRow(random, mutablePos, row, radii[row], foliageHeight, trunkInfo, setter, layerCreator, config);
         }
     }
@@ -315,5 +310,46 @@ public class PlantopiaFirTreeFeature extends PlantopiaAbstractTreeFeature<Planto
                 }
             }
         }
+    }
+
+    /**
+     * Fully resolved tree geometry. All parameters are sampled once and every
+     * conflict is settled here, before the world is touched.
+     */
+    protected record FirTreeShape(
+        int trunkHeight,
+        int maxTrunkWidth,
+        int totalTreeHeight,
+        int baseTrunkHeight,
+        int foliageHeight,
+        int foliageApexDy,
+        int foliageTopPropagation
+    ) {}
+
+    @Contract(pure = true)
+    protected static @NotNull FirTreeShape resolveTreeShape(PlantopiaFirTreeConfiguration config, RandomSource random) {
+        // Original samples keep their exact order, so existing configs keep their random stream.
+        int trunkHeight = config.trunkHeight().sample(random);
+        int foliageHeight = config.foliageHeight().sample(random, trunkHeight);
+        int foliageOffset = config.foliageOffset().sample(random);
+        int maxTrunkWidth = config.trunkWidth().sample(random);
+        // New parameters are sampled after the original ones.
+        int minBaseHeight = Math.min(config.trunkMinBaseHeight().sample(random, trunkHeight), trunkHeight);
+        int foliageTopPropagation = config.foliageTopPropagation().sample(random);
+
+        // The guarantee must never exceed the trunk itself; the crown is simply
+        // allowed to start right above the topmost log in that case.
+        // Propagation must never eat into the guaranteed bare trunk.
+        foliageTopPropagation = Math.min(foliageTopPropagation, trunkHeight - minBaseHeight);
+
+        // The crown yields to the trunk: its bottom row must stay at or above the bare zone.
+        int foliageApexDy = trunkHeight + foliageOffset;
+        foliageHeight = Math.min(foliageHeight, foliageApexDy - minBaseHeight + 1);
+
+        // Same formulas as before, now derived from the resolved values.
+        int totalTreeHeight = trunkHeight + 1 + Math.max(foliageOffset, -1);
+        int baseTrunkHeight = totalTreeHeight - foliageHeight;
+
+        return new FirTreeShape(trunkHeight, maxTrunkWidth, totalTreeHeight, baseTrunkHeight, foliageHeight, foliageApexDy, foliageTopPropagation);
     }
 }

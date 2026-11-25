@@ -7,6 +7,7 @@
         "plantopia:boreal_forest",
         "plantopia:dead_marsh",
         "plantopia:fen",
+        "plantopia:fir_glade",
         "plantopia:fir_taiga",
         "plantopia:gravelly_river",
         "plantopia:lavender_fields",
@@ -14,7 +15,6 @@
         "plantopia:mossy_crag",
         "plantopia:muddy_river",
         "plantopia:oak_forest",
-        "plantopia:old_growth_fir_taiga",
         "plantopia:old_growth_oak_forest",
         "plantopia:pale_grove",
         "plantopia:poppy_fields",
@@ -24,8 +24,8 @@
         "plantopia:seasonal_forest",
         "plantopia:snowy_aspen_clearing",
         "plantopia:snowy_aspen_grove",
+        "plantopia:snowy_fir_glade",
         "plantopia:snowy_fir_taiga",
-        "plantopia:snowy_old_growth_fir_taiga",
         "plantopia:temperate_glade"
     ]
 }

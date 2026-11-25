@@ -10,6 +10,8 @@
     "downfall": 0.5,
     "effects": {
         "fog_color": 12638463,
+        "foliage_color": -11101342,
+        "grass_color": -8801918,
         "mood_sound": {
             "block_search_extent": 8,
             "offset": 2.0,
@@ -22,7 +24,7 @@
             "replace_current_music": false,
             "sound": "minecraft:music.overworld.forest"
         },
-        "sky_color": 8560639,
+        "sky_color": 8103167,
         "water_color": 4159204,
         "water_fog_color": 329011
     },
@@ -79,7 +81,6 @@
         ],
         [
             "minecraft:glow_lichen",
-            "minecraft:patch_large_fern",
             "minecraft:flower_default",
             "minecraft:patch_grass_taiga_2",
             "minecraft:brown_mushroom_taiga",
@@ -88,7 +89,7 @@
             "minecraft:red_mushroom_normal",
             "minecraft:patch_sugar_cane",
             "minecraft:patch_pumpkin",
-            "minecraft:patch_berry_common"
+            "minecraft:patch_berry_rare"
         ],
         [
             "minecraft:freeze_top_layer"
@@ -132,19 +133,7 @@
                 "weight": 8
             },
             {
-                "type": "minecraft:wolf",
-                "maxCount": 4,
-                "minCount": 4,
-                "weight": 8
-            },
-            {
                 "type": "minecraft:rabbit",
-                "maxCount": 3,
-                "minCount": 2,
-                "weight": 4
-            },
-            {
-                "type": "minecraft:fox",
                 "maxCount": 3,
                 "minCount": 2,
                 "weight": 4
@@ -212,5 +201,5 @@
         "water_ambient": [],
         "water_creature": []
     },
-    "temperature": -0.3
+    "temperature": 0.45
 }

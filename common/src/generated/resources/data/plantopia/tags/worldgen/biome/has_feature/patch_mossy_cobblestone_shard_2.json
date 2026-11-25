@@ -3,7 +3,7 @@
         "minecraft:deep_lukewarm_ocean",
         "minecraft:old_growth_pine_taiga",
         "minecraft:old_growth_spruce_taiga",
-        "plantopia:mossy_crag",
-        "plantopia:old_growth_fir_taiga"
+        "plantopia:fir_taiga",
+        "plantopia:mossy_crag"
     ]
 }

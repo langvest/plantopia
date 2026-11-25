@@ -347,8 +347,8 @@ public interface PlantopiaArborealFeatures {
             }))
     );
 
-    ResourceKey<ConfiguredFeature<?, ?>> TREES_FIR_TAIGA = declareFeature(
-        compileNameFrom(TREES, PlantopiaBiomes.FIR_TAIGA),
+    ResourceKey<ConfiguredFeature<?, ?>> TREES_FIR_GLADE = declareFeature(
+        compileNameFrom(TREES, PlantopiaBiomes.FIR_GLADE),
         PlantopiaFeatureDeclaration.builder()
             .feature(randomSelector(context -> {
                 var placements = lookupPlacements(context);
@@ -356,15 +356,15 @@ public interface PlantopiaArborealFeatures {
 
                 return new RandomFeatureConfiguration(
                     List.of(
-                        new WeightedPlacedFeature(placements.getOrThrow(fir.tinyTree), 0.6F)
+                        new WeightedPlacedFeature(placements.getOrThrow(fir.tree), 0.3F)
                     ),
-                    placements.getOrThrow(fir.tree)
+                    placements.getOrThrow(fir.tinyTree)
                 );
             }))
     );
 
-    ResourceKey<ConfiguredFeature<?, ?>> TREES_OLD_GROWTH_FIR_TAIGA = declareFeature(
-        compileNameFrom(TREES, PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA),
+    ResourceKey<ConfiguredFeature<?, ?>> TREES_FIR_TAIGA = declareFeature(
+        compileNameFrom(TREES, PlantopiaBiomes.FIR_TAIGA),
         PlantopiaFeatureDeclaration.builder()
             .feature(randomSelector(context -> {
                 var placements = lookupPlacements(context);

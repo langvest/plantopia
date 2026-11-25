@@ -6,11 +6,10 @@
             "minecraft:canyon"
         ]
     },
-    "downfall": 0.5,
+    "creature_spawn_probability": 0.07,
+    "downfall": 0.6,
     "effects": {
         "fog_color": 12638463,
-        "foliage_color": -11101342,
-        "grass_color": -8801918,
         "mood_sound": {
             "block_search_extent": 8,
             "offset": 2.0,
@@ -23,7 +22,7 @@
             "replace_current_music": false,
             "sound": "minecraft:music.overworld.forest"
         },
-        "sky_color": 8103167,
+        "sky_color": 8560639,
         "water_color": 4159204,
         "water_fog_color": 329011
     },
@@ -80,16 +79,12 @@
         ],
         [
             "minecraft:glow_lichen",
-            "minecraft:patch_large_fern",
             "minecraft:flower_default",
-            "minecraft:patch_grass_taiga_2",
-            "minecraft:brown_mushroom_taiga",
-            "minecraft:red_mushroom_taiga",
+            "minecraft:patch_grass_badlands",
             "minecraft:brown_mushroom_normal",
             "minecraft:red_mushroom_normal",
             "minecraft:patch_sugar_cane",
-            "minecraft:patch_pumpkin",
-            "minecraft:patch_berry_common"
+            "minecraft:patch_pumpkin"
         ],
         [
             "minecraft:freeze_top_layer"
@@ -109,40 +104,16 @@
         "axolotls": [],
         "creature": [
             {
-                "type": "minecraft:sheep",
-                "maxCount": 4,
-                "minCount": 4,
-                "weight": 12
-            },
-            {
-                "type": "minecraft:pig",
-                "maxCount": 4,
-                "minCount": 4,
-                "weight": 10
-            },
-            {
-                "type": "minecraft:chicken",
-                "maxCount": 4,
-                "minCount": 4,
-                "weight": 10
-            },
-            {
-                "type": "minecraft:cow",
-                "maxCount": 4,
-                "minCount": 4,
-                "weight": 8
-            },
-            {
-                "type": "minecraft:wolf",
-                "maxCount": 4,
-                "minCount": 4,
-                "weight": 8
-            },
-            {
                 "type": "minecraft:rabbit",
                 "maxCount": 3,
                 "minCount": 2,
-                "weight": 4
+                "weight": 10
+            },
+            {
+                "type": "minecraft:polar_bear",
+                "maxCount": 2,
+                "minCount": 1,
+                "weight": 1
             }
         ],
         "misc": [],
@@ -169,7 +140,7 @@
                 "type": "minecraft:skeleton",
                 "maxCount": 4,
                 "minCount": 4,
-                "weight": 100
+                "weight": 20
             },
             {
                 "type": "minecraft:creeper",
@@ -194,6 +165,12 @@
                 "maxCount": 1,
                 "minCount": 1,
                 "weight": 5
+            },
+            {
+                "type": "minecraft:stray",
+                "maxCount": 4,
+                "minCount": 4,
+                "weight": 80
             }
         ],
         "underground_water_creature": [
@@ -207,5 +184,5 @@
         "water_ambient": [],
         "water_creature": []
     },
-    "temperature": 0.45
+    "temperature": -0.3
 }

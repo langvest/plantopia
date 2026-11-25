@@ -5,7 +5,7 @@
             {
                 "type": "plantopia:fruit",
                 "direction": "up",
-                "fruit_probability": 0.0033,
+                "fruit_probability": 0.0055,
                 "provider": {
                     "type": "minecraft:simple_state_provider",
                     "state": {
@@ -19,14 +19,12 @@
             }
         ],
         "foliage_height": {
-            "type": "plantopia:relative_proportion",
-            "max": 7,
-            "min": 6,
-            "ratio": {
+            "type": "plantopia:fixed_proportion",
+            "value": {
                 "type": "minecraft:uniform",
                 "value": {
-                    "max_exclusive": 1.35,
-                    "min_inclusive": 1.15
+                    "max_inclusive": 7,
+                    "min_inclusive": 6
                 }
             }
         },
@@ -54,7 +52,18 @@
                 }
             }
         },
+        "foliage_top_propagation": {
+            "type": "minecraft:uniform",
+            "value": {
+                "max_inclusive": 2,
+                "min_inclusive": 1
+            }
+        },
         "trunk_height": 5,
+        "trunk_min_base_height": {
+            "type": "plantopia:fixed_proportion",
+            "value": 1
+        },
         "trunk_provider": {
             "type": "minecraft:simple_state_provider",
             "state": {

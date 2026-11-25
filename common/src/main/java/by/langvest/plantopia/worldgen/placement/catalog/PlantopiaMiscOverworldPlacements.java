@@ -53,7 +53,6 @@ public interface PlantopiaMiscOverworldPlacements {
                 .add(PlantopiaBiomes.RUBY_WOODS)
                 .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE)
-                .add(PlantopiaBiomes.SNOWY_OLD_GROWTH_FIR_TAIGA)
             )
     );
 
@@ -71,7 +70,7 @@ public interface PlantopiaMiscOverworldPlacements {
             ))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
-                .add(PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
+                .add(PlantopiaBiomes.FIR_TAIGA)
                 .add(PlantopiaBiomes.MOSSY_CRAG)
             )
     );
@@ -175,7 +174,7 @@ public interface PlantopiaMiscOverworldPlacements {
                 .add(PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.BLOOMING_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
-                .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.SNOWY_FIR_TAIGA, PlantopiaBiomes.SNOWY_OLD_GROWTH_FIR_TAIGA)
+                .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA)
             )
     );
 
@@ -228,7 +227,7 @@ public interface PlantopiaMiscOverworldPlacements {
             .biomes(biomes -> biomes
                 .add(Biomes.DEEP_LUKEWARM_OCEAN)
                 .add(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA)
-                .add(PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA)
+                .add(PlantopiaBiomes.FIR_TAIGA)
                 .add(PlantopiaBiomes.MOSSY_CRAG)
             )
     );

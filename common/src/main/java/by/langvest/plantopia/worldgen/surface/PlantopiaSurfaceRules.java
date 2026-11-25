@@ -87,7 +87,7 @@ public class PlantopiaSurfaceRules {
                 )
             ),
             ifTrue(
-                isBiome(PlantopiaBiomes.OLD_GROWTH_FIR_TAIGA),
+                isBiome(PlantopiaBiomes.FIR_TAIGA),
                 sequence(
                     ifTrue(
                         noiseCondition(PlantopiaNoises.COARSE_DIRT, 0.12D, 0.36D),

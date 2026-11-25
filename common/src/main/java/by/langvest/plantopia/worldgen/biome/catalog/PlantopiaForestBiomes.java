@@ -299,8 +299,6 @@ public interface PlantopiaForestBiomes {
             .applyGeneration(BiomeDefaultFeatures::addDefaultOres)
             .applyGeneration(BiomeDefaultFeatures::addDefaultSoftDisks)
             .applyGeneration(BiomeDefaultFeatures::addDefaultFlowers)
-            .applyGeneration(BiomeDefaultFeatures::addExtraEmeralds)
-            .applyGeneration(BiomeDefaultFeatures::addInfestedStone)
             .applyGeneration(BiomeDefaultFeatures::addTaigaGrass)
             .applyGeneration(BiomeDefaultFeatures::addDefaultMushrooms)
             .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
@@ -361,28 +359,24 @@ public interface PlantopiaForestBiomes {
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
     );
 
-    ResourceKey<Biome> FIR_TAIGA = declareBiome(
-        "fir_taiga",
-        PlantopiaBiomeDeclaration.builder()
-            .apply(PlantopiaForestBiomes::firTaiga)
+    ResourceKey<Biome> FIR_GLADE = declareBiome(
+        "fir_glade",
+        firTaigaDeclaration(true)
     );
 
-    ResourceKey<Biome> OLD_GROWTH_FIR_TAIGA = declareBiome(
-        "old_growth_fir_taiga",
-        PlantopiaBiomeDeclaration.builder()
-            .apply(PlantopiaForestBiomes::firTaiga)
+    ResourceKey<Biome> FIR_TAIGA = declareBiome(
+        "fir_taiga",
+        firTaigaDeclaration(false)
+    );
+
+    ResourceKey<Biome> SNOWY_FIR_GLADE = declareBiome(
+        "snowy_fir_glade",
+        snowyFirTaigaDeclaration(true)
     );
 
     ResourceKey<Biome> SNOWY_FIR_TAIGA = declareBiome(
         "snowy_fir_taiga",
-        PlantopiaBiomeDeclaration.builder()
-            .apply(PlantopiaForestBiomes::snowyFirTaiga)
-    );
-
-    ResourceKey<Biome> SNOWY_OLD_GROWTH_FIR_TAIGA = declareBiome(
-        "snowy_old_growth_fir_taiga",
-        PlantopiaBiomeDeclaration.builder()
-            .apply(PlantopiaForestBiomes::snowyFirTaiga)
+        snowyFirTaigaDeclaration(false)
     );
 
     /* HELPER METHODS *******************************************************/
@@ -399,21 +393,23 @@ public interface PlantopiaForestBiomes {
         builder.grassColorOverride("#92bd42").foliageColorOverride("#7cb312");
     }
 
-    static void firTaiga(PlantopiaBiomeDeclaration.Builder builder) {
-        builder
+    static PlantopiaBiomeDeclaration.Builder firTaigaDeclaration(boolean isGlade) {
+        return PlantopiaBiomeDeclaration.builder()
             .applySpawn(BiomeDefaultFeatures::farmAnimals)
-            .addSpawn(MobCategory.CREATURE, EntityType.WOLF, 8, 4, 4)
+            .applyIf(isGlade, builder -> builder.creatureGenerationProbability(0.07F))
+            .applyIf(!isGlade, builder -> builder.addSpawn(MobCategory.CREATURE, EntityType.WOLF, 8, 4, 4))
             .addSpawn(MobCategory.CREATURE, EntityType.RABBIT, 4, 2, 3)
             .applySpawn(BiomeDefaultFeatures::commonSpawns)
             .applyGeneration(PlantopiaOverworldBiomes::globalOverworldGeneration)
-            .applyGeneration(BiomeDefaultFeatures::addFerns)
+            .applyIf(!isGlade, builder -> builder.applyGeneration(BiomeDefaultFeatures::addFerns))
             .applyGeneration(BiomeDefaultFeatures::addDefaultOres)
             .applyGeneration(BiomeDefaultFeatures::addDefaultSoftDisks)
             .applyGeneration(BiomeDefaultFeatures::addDefaultFlowers)
             .applyGeneration(BiomeDefaultFeatures::addTaigaGrass)
             .applyGeneration(BiomeDefaultFeatures::addDefaultMushrooms)
             .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
-            .applyGeneration(BiomeDefaultFeatures::addCommonBerryBushes)
+            .applyIf(isGlade, builder -> builder.applyGeneration(BiomeDefaultFeatures::addRareBerryBushes))
+            .applyIf(!isGlade, builder -> builder.applyGeneration(BiomeDefaultFeatures::addCommonBerryBushes))
             .hasPrecipitation(true)
             .temperature(0.45F)
             .downfall(0.5F)
@@ -423,26 +419,32 @@ public interface PlantopiaForestBiomes {
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST));
     }
 
-    static void snowyFirTaiga(PlantopiaBiomeDeclaration.Builder builder) {
-        builder
-            .applySpawn(BiomeDefaultFeatures::farmAnimals)
-            .addSpawn(MobCategory.CREATURE, EntityType.WOLF, 8, 4, 4)
-            .addSpawn(MobCategory.CREATURE, EntityType.RABBIT, 4, 2, 3)
-            .addSpawn(MobCategory.CREATURE, EntityType.FOX, 4, 2, 3)
-            .applySpawn(BiomeDefaultFeatures::commonSpawns)
-            .creatureGenerationProbability(0.07F)
+    static PlantopiaBiomeDeclaration.Builder snowyFirTaigaDeclaration(boolean isGlade) {
+        return PlantopiaBiomeDeclaration.builder()
+            .applyIf(isGlade, builder -> builder
+                .applySpawn(BiomeDefaultFeatures::snowySpawns)
+                .creatureGenerationProbability(0.07F)
+            )
+            .applyIf(!isGlade, builder -> builder
+                .applySpawn(BiomeDefaultFeatures::farmAnimals)
+                .addSpawn(MobCategory.CREATURE, EntityType.WOLF, 8, 4, 4)
+                .addSpawn(MobCategory.CREATURE, EntityType.FOX, 4, 2, 3)
+                .addSpawn(MobCategory.CREATURE, EntityType.RABBIT, 4, 2, 3)
+                .applySpawn(BiomeDefaultFeatures::commonSpawns)
+            )
             .applyGeneration(PlantopiaOverworldBiomes::globalOverworldGeneration)
-            .applyGeneration(BiomeDefaultFeatures::addFerns)
+            .applyIf(!isGlade, builder -> builder.applyGeneration(BiomeDefaultFeatures::addFerns))
             .applyGeneration(BiomeDefaultFeatures::addDefaultOres)
             .applyGeneration(BiomeDefaultFeatures::addDefaultSoftDisks)
             .applyGeneration(BiomeDefaultFeatures::addDefaultFlowers)
-            .applyGeneration(BiomeDefaultFeatures::addTaigaGrass)
+            .applyIf(isGlade, builder -> builder.applyGeneration(BiomeDefaultFeatures::addDefaultGrass))
+            .applyIf(!isGlade, builder -> builder.applyGeneration(BiomeDefaultFeatures::addTaigaGrass))
             .applyGeneration(BiomeDefaultFeatures::addDefaultMushrooms)
             .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
-            .applyGeneration(BiomeDefaultFeatures::addCommonBerryBushes)
+            .applyIf(!isGlade, builder -> builder.applyGeneration(BiomeDefaultFeatures::addRareBerryBushes))
             .hasPrecipitation(true)
             .temperature(-0.3F)
-            .downfall(0.5F)
+            .downfall(0.6F)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST));
     }

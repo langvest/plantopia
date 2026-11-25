@@ -110,6 +110,11 @@ public class PlantopiaBiomeDeclaration {
             return this;
         }
 
+        public Builder applyIf(boolean condition, Consumer<Builder> consumer) {
+            if (condition) consumer.accept(this);
+            return this;
+        }
+
         public Builder applyBiome(Consumer<Biome.BiomeBuilder> consumer) {
             var prevModifyBiome = this.modifyBiome;
             this.modifyBiome = biomeBuilder -> {

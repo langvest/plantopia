@@ -53,6 +53,7 @@ public final class PlantopiaTreeFeatureUtils {
     public static final Supplier<TreeDecorator> BIRCH_CATKIN_DECORATOR_055 = () -> new PlantopiaFruitDecorator(CHANCE_055, CHANCE_025, simpleProvider(PlantopiaBlocks.BIRCH_CATKIN.get()), Direction.DOWN);
     public static final Supplier<TreeDecorator> PINE_CONE_DECORATOR_00077 = () -> new PlantopiaFruitDecorator(1.0F, CHANCE_00077, simpleProvider(PlantopiaPineconeBlock.getStateForDirection(Direction.DOWN)), Direction.DOWN);
     public static final Supplier<TreeDecorator> UPWARD_PINE_CONE_DECORATOR_00033 = () -> new PlantopiaFruitDecorator(1.0F, CHANCE_00033, simpleProvider(PlantopiaPineconeBlock.getStateForDirection(Direction.UP)), Direction.UP);
+    public static final Supplier<TreeDecorator> UPWARD_PINE_CONE_DECORATOR_00055 = () -> new PlantopiaFruitDecorator(1.0F, CHANCE_00055, simpleProvider(PlantopiaPineconeBlock.getStateForDirection(Direction.UP)), Direction.UP);
 
     public static final Supplier<TreeDecorator> BIRCH_BRANCH_DECORATOR_008 = () -> PlantopiaBranchDecorator.builder(CHANCE_008, 1)
         .add(PlantopiaIntProportion.fixed(5), weightedProvider(states -> states
@@ -160,7 +161,7 @@ public final class PlantopiaTreeFeatureUtils {
             new PlantopiaStraightTrunkPlacer(
                 weightedListInt(values -> values
                     .add(UniformInt.of(9, 10), 3)
-                    .add(UniformInt.of(11, 12), 2)
+                    .add(UniformInt.of(12, 13), 2)
                 ), // baseHeight
                 UniformInt.of(0, 2) // bonusHeight
             ),
@@ -169,7 +170,7 @@ public final class PlantopiaTreeFeatureUtils {
                 ConstantInt.of(2), // foliageRadius
                 ConstantInt.of(2), // foliageOffset
                 PlantopiaIntProportion.relative(
-                    UniformFloat.of(0.82F, 0.86F),
+                    UniformFloat.of(0.78F, 0.84F),
                     ConstantInt.of(8)
                 ), // foliageHeight
                 ConstantInt.of(2) // foliageTipStep

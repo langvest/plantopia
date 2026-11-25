@@ -95,8 +95,8 @@
                 "ratio": {
                     "type": "minecraft:uniform",
                     "value": {
-                        "max_exclusive": 0.86,
-                        "min_inclusive": 0.82
+                        "max_exclusive": 0.84,
+                        "min_inclusive": 0.78
                     }
                 }
             },
@@ -142,8 +142,8 @@
                         "data": {
                             "type": "minecraft:uniform",
                             "value": {
-                                "max_inclusive": 12,
-                                "min_inclusive": 11
+                                "max_inclusive": 13,
+                                "min_inclusive": 12
                             }
                         },
                         "weight": 2
