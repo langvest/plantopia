@@ -4,7 +4,7 @@
         "default": "minecraft:oak_bees_0002",
         "features": [
             {
-                "chance": 0.2,
+                "chance": 0.15,
                 "feature": "minecraft:spruce_checked"
             },
             {

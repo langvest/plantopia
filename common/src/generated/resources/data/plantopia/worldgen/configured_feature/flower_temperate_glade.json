@@ -24,10 +24,10 @@
                         "slow_scale": 1.0,
                         "states": [
                             {
-                                "Name": "minecraft:allium"
+                                "Name": "minecraft:blue_orchid"
                             },
                             {
-                                "Name": "plantopia:white_wildflowers"
+                                "Name": "minecraft:azure_bluet"
                             },
                             {
                                 "Name": "minecraft:grass"

@@ -128,7 +128,7 @@ public class PlantopiaPrimaryOverworldRegion extends PlantopiaRegion {
     @SuppressWarnings("unchecked")
     protected final ResourceKey<Biome>[][] PLANTOPIA_MIDDLE_ALTERNATE_BIOMES = new ResourceKey[][]{
         { null, null, PlantopiaBiomes.SNOWY_ASPEN_CLEARING, PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_FIR_TAIGA },
-        { PlantopiaBiomes.BLOOMING_GLADE, PlantopiaBiomes.BLOOMING_GLADE, null, PlantopiaBiomes.RUBY_WOODS, PlantopiaBiomes.FIR_TAIGA },
+        { PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE, null, PlantopiaBiomes.RUBY_WOODS, PlantopiaBiomes.FIR_TAIGA },
         { PlantopiaBiomes.LAVENDER_FIELDS, null, PlantopiaBiomes.ASPEN_CLEARING, PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.AMBER_THICKET },
         { PlantopiaBiomes.POPPY_FIELDS, null, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST, null, null },
         { null, null, null, null, null }
@@ -137,7 +137,7 @@ public class PlantopiaPrimaryOverworldRegion extends PlantopiaRegion {
     @SuppressWarnings("unchecked")
     protected final ResourceKey<Biome>[][] PLANTOPIA_PLATEAU_BIOMES = new ResourceKey[][]{
         { null, null, PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA },
-        { PlantopiaBiomes.BLOOMING_GLADE, PlantopiaBiomes.BLOOMING_GLADE, PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA },
+        { PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA },
         { null, null, PlantopiaBiomes.SEASONAL_FOREST, PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.SEASONAL_DARK_FOREST },
         { null, null, null, null, null },
         { null, null, null, null, null }
@@ -146,7 +146,7 @@ public class PlantopiaPrimaryOverworldRegion extends PlantopiaRegion {
     @SuppressWarnings("unchecked")
     protected final ResourceKey<Biome>[][] PLANTOPIA_PLATEAU_ALTERNATE_BIOMES = new ResourceKey[][]{
         { null, null, null, null, null },
-        { null, null, PlantopiaBiomes.BLOOMING_GLADE, PlantopiaBiomes.BLOOMING_GLADE, null },
+        { null, null, PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE, null },
         { null, null, null, null, PlantopiaBiomes.PALE_GROVE },
         { null, null, null, null, null },
         { null, null, null, null, null }

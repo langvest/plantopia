@@ -133,48 +133,48 @@ public interface PlantopiaArborealPlacements {
             )
     );
 
-    ResourceKey<PlacedFeature> TREES_BLOOMING_GLADE = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.TREES_BLOOMING_GLADE),
-        treesDeclaration(PlantopiaFeatures.TREES_BLOOMING_GLADE, PlacementUtils.countExtra(2, 0.1F, 1))
-            .biomes(biomes -> biomes
-                .add(PlantopiaBiomes.BLOOMING_GLADE)
-            )
-    );
-
     ResourceKey<PlacedFeature> TREES_TEMPERATE_GLADE = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_TEMPERATE_GLADE),
-        PlantopiaPlacementDeclaration.builder()
-            .feature(PlantopiaFeatures.TREES_TEMPERATE_GLADE)
-            .modifiers(context -> {
-                var noiseConfig = PlantopiaNoiseConfig.of(0.432D, 67, 788);
-                float noiseLevel = 0.0F;
-
-                var count = weightedListInt(values -> values
-                    .add(ConstantInt.of(4), 4)
-                    .add(ConstantInt.of(5), 1)
-                );
-
-                return List.of(
-                    PlantopiaSwitchPlacement.switched(
-                        List.of(
-                            PlantopiaNoiseCountPlacement.below(noiseConfig, noiseLevel, count),
-                            InSquarePlacement.spread(),
-                            PlantopiaNoiseFilter.below(noiseConfig, noiseLevel, 0.1F)
-                        ),
-                        List.of(
-                            PlantopiaRarityFilter.onAverageOnceEvery(6),
-                            InSquarePlacement.spread()
-                        )
-                    ),
-                    TREE_THRESHOLD,
-                    PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
-                    BiomeFilter.biome()
-                );
-            })
+        treesDeclaration(PlantopiaFeatures.TREES_TEMPERATE_GLADE, PlacementUtils.countExtra(2, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.TEMPERATE_GLADE)
             )
     );
+
+//    ResourceKey<PlacedFeature> TREES_TEMPERATE_GLADE = declarePlacement(
+//        compileNameFrom(PlantopiaFeatures.TREES_TEMPERATE_GLADE),
+//        PlantopiaPlacementDeclaration.builder()
+//            .feature(PlantopiaFeatures.TREES_TEMPERATE_GLADE)
+//            .modifiers(context -> {
+//                var noiseConfig = PlantopiaNoiseConfig.of(0.432D, 67, 788);
+//                float noiseLevel = 0.0F;
+//
+//                var count = weightedListInt(values -> values
+//                    .add(ConstantInt.of(4), 4)
+//                    .add(ConstantInt.of(5), 1)
+//                );
+//
+//                return List.of(
+//                    PlantopiaSwitchPlacement.switched(
+//                        List.of(
+//                            PlantopiaNoiseCountPlacement.below(noiseConfig, noiseLevel, count),
+//                            InSquarePlacement.spread(),
+//                            PlantopiaNoiseFilter.below(noiseConfig, noiseLevel, 0.1F)
+//                        ),
+//                        List.of(
+//                            PlantopiaRarityFilter.onAverageOnceEvery(6),
+//                            InSquarePlacement.spread()
+//                        )
+//                    ),
+//                    TREE_THRESHOLD,
+//                    PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
+//                    BiomeFilter.biome()
+//                );
+//            })
+//            .biomes(biomes -> biomes
+//                .add(PlantopiaBiomes.TEMPERATE_GLADE)
+//            )
+//    );
 
     ResourceKey<PlacedFeature> TREES_FEN = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_FEN),

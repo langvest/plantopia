@@ -32,7 +32,7 @@ public interface PlantopiaMountainBiomes {
             .applyGeneration(BiomeDefaultFeatures::addExtraEmeralds)
             .applyGeneration(BiomeDefaultFeatures::addInfestedStone)
             .hasPrecipitation(true)
-            .temperature(0.55F)
+            .temperature(0.6F)
             .downfall(0.55F)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_JAGGED_PEAKS))

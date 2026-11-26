@@ -288,8 +288,8 @@ public interface PlantopiaForestBiomes {
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
     );
 
-    ResourceKey<Biome> BLOOMING_GLADE = declareBiome(
-        "blooming_glade",
+    ResourceKey<Biome> TEMPERATE_GLADE = declareBiome(
+        "temperate_glade",
         PlantopiaBiomeDeclaration.builder()
             .addSpawn(MobCategory.CREATURE, EntityType.DONKEY, 1, 1, 2)
             .addSpawn(MobCategory.CREATURE, EntityType.RABBIT, 2, 2, 6)
@@ -311,29 +311,29 @@ public interface PlantopiaForestBiomes {
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_MEADOW))
     );
 
-    ResourceKey<Biome> TEMPERATE_GLADE = declareBiome(
-        "temperate_glade",
-        PlantopiaBiomeDeclaration.builder()
-            .applySpawn(BiomeDefaultFeatures::farmAnimals)
-            .addSpawn(MobCategory.CREATURE, EntityType.HORSE, 1, 2, 6)
-            .addSpawn(MobCategory.CREATURE, EntityType.DONKEY, 1, 1, 1)
-            .applySpawn(BiomeDefaultFeatures::commonSpawns)
-            .applyGeneration(PlantopiaOverworldBiomes::globalOverworldGeneration)
-            .applyGeneration(BiomeDefaultFeatures::addPlainGrass)
-            .applyGeneration(BiomeDefaultFeatures::addDefaultOres)
-            .applyGeneration(BiomeDefaultFeatures::addDefaultSoftDisks)
-            .applyGeneration(BiomeDefaultFeatures::addDefaultFlowers)
-            .addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_GRASS_PLAIN)
-            .applyGeneration(BiomeDefaultFeatures::addDefaultMushrooms)
-            .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
-            .applyGeneration(BiomeDefaultFeatures::addCommonBerryBushes)
-            .hasPrecipitation(true)
-            .temperature(0.5F)
-            .downfall(0.8F)
-            .grassColorOverride("#6d9e64")
-            .foliageColorOverride("#5a9340")
-            .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-    );
+//    ResourceKey<Biome> TEMPERATE_GLADE = declareBiome(
+//        "temperate_glade",
+//        PlantopiaBiomeDeclaration.builder()
+//            .applySpawn(BiomeDefaultFeatures::farmAnimals)
+//            .addSpawn(MobCategory.CREATURE, EntityType.HORSE, 1, 2, 6)
+//            .addSpawn(MobCategory.CREATURE, EntityType.DONKEY, 1, 1, 1)
+//            .applySpawn(BiomeDefaultFeatures::commonSpawns)
+//            .applyGeneration(PlantopiaOverworldBiomes::globalOverworldGeneration)
+//            .applyGeneration(BiomeDefaultFeatures::addPlainGrass)
+//            .applyGeneration(BiomeDefaultFeatures::addDefaultOres)
+//            .applyGeneration(BiomeDefaultFeatures::addDefaultSoftDisks)
+//            .applyGeneration(BiomeDefaultFeatures::addDefaultFlowers)
+//            .addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_GRASS_PLAIN)
+//            .applyGeneration(BiomeDefaultFeatures::addDefaultMushrooms)
+//            .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
+//            .applyGeneration(BiomeDefaultFeatures::addCommonBerryBushes)
+//            .hasPrecipitation(true)
+//            .temperature(0.5F)
+//            .downfall(0.8F)
+//            .grassColorOverride("#6d9e64")
+//            .foliageColorOverride("#5a9340")
+//            .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+//    );
 
     ResourceKey<Biome> PALE_GROVE = declareBiome(
         "pale_grove",
@@ -414,7 +414,7 @@ public interface PlantopiaForestBiomes {
             .temperature(0.45F)
             .downfall(0.5F)
             .grassColorOverride("#79b182")
-            .foliageColorOverride("#569b62")
+            .foliageColorOverride("#5da46a")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST));
     }
