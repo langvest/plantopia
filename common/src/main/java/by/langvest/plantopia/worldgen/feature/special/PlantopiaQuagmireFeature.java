@@ -37,7 +37,7 @@ public class PlantopiaQuagmireFeature extends Feature<PlantopiaQuagmireConfigura
         var random = context.random();
         var config = context.config();
         var predicate = config.predicate();
-        var noiseConfig = config.noiseConfig();
+        var noiseProvider = config.noiseProvider();
         var activationType = config.activationType();
         var allowedBiomes = config.allowedBiomes();
         float noiseThreshold = config.noiseLevel();
@@ -60,7 +60,7 @@ public class PlantopiaQuagmireFeature extends Feature<PlantopiaQuagmireConfigura
                 mutablePos.set(x, seaLevel, z);
 
                 var biomeHolder = level.getBiome(mutablePos);
-                noiseMask[dx][dz] = isBiomeAllowed(allowedBiomes, biomeHolder) ? noiseConfig.getValue(x, z) : edgeWorstNoiseLevel;
+                noiseMask[dx][dz] = isBiomeAllowed(allowedBiomes, biomeHolder) ? noiseProvider.getValue(x, z) : edgeWorstNoiseLevel;
 
                 if (firstBiomeHolder == null) {
                     firstBiomeHolder = biomeHolder;

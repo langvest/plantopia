@@ -3,6 +3,7 @@ package by.langvest.plantopia.registry;
 import by.langvest.plantopia.adv.special.PlantopiaAdvancement;
 import by.langvest.plantopia.entity.PlantopiaBoatType;
 import by.langvest.plantopia.worldgen.feature.PlantopiaBlockPlacerType;
+import by.langvest.plantopia.worldgen.noise.PlantopiaNoiseProviderType;
 import by.langvest.plantopia.worldgen.util.PlantopiaIntProportionType;
 import by.langvest.plantopia.worldgen.util.PlantopiaVerticalAnchorType;
 import by.langvest.toolkit.registry.Registry;
@@ -44,6 +45,7 @@ public class PlantopiaRegistries {
     public static final Registry<FoliagePlacerType<?>> FOLIAGE_PLACER_TYPE = createSimpleRegistry("foliage_placer_type");
     public static final Registry<FloatProviderType<?>> FLOAT_PROVIDER_TYPE = createSimpleRegistry("float_provider_type");
     public static final Registry<BlockStateProviderType<?>> BLOCK_STATE_PROVIDER_TYPE = createSimpleRegistry("block_state_provider_type");
+    public static final Registry<PlantopiaNoiseProviderType<?>> NOISE_PROVIDER_TYPE = createSimpleRegistry("noise_provider_type");
     public static final Registry<PlacementModifierType<?>> PLACEMENT_MODIFIER_TYPE = createSimpleRegistry("placement_modifier_type");
     public static final Registry<PlantopiaBlockPlacerType<?>> BLOCK_PLACER_TYPE = createSimpleRegistry("block_placer_type");
     public static final Registry<PlantopiaVerticalAnchorType<?>> VERTICAL_ANCHOR_TYPE = createSimpleRegistry("vertical_anchor_type");

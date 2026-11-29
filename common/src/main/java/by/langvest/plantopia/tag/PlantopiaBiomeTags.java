@@ -11,6 +11,7 @@ public class PlantopiaBiomeTags {
     public static final TagKey<Biome> ALLOWS_QUAGMIRE = createBiomeTag("allows_quagmire");
     public static final TagKey<Biome> ALLOWS_FRAZIL = createBiomeTag("allows_frazil");
     public static final TagKey<Biome> ALLOWS_STONY_CLIFF = createBiomeTag("allows_stony_cliff");
+    public static final TagKey<Biome> ALLOWS_PRAIRIE_GRASS = createBiomeTag("allows_prairie_grass");
     public static final TagKey<Biome> IS_SNOWY = createBiomeTag("is_snowy");
     public static final TagKey<Biome> IS_MARSH = createBiomeTag("is_marsh");
     public static final TagKey<Biome> IS_PALE = createBiomeTag("is_pale");

@@ -1,6 +1,7 @@
 {
     "values": [
         "minecraft:meadow",
-        "minecraft:plains"
+        "minecraft:plains",
+        "plantopia:prairie"
     ]
 }

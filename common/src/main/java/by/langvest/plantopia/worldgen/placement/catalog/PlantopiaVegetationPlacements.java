@@ -4,7 +4,7 @@ import by.langvest.plantopia.block.PlantopiaBlocks;
 import by.langvest.plantopia.tag.PlantopiaBiomeTags;
 import by.langvest.plantopia.worldgen.biome.catalog.PlantopiaBiomes;
 import by.langvest.plantopia.worldgen.feature.catalog.PlantopiaFeatures;
-import by.langvest.plantopia.worldgen.placement.PlantopiaNoiseConfig;
+import by.langvest.plantopia.worldgen.noise.special.PlantopiaBiomeNoise;
 import by.langvest.plantopia.worldgen.placement.PlantopiaPlacementDeclaration;
 import by.langvest.plantopia.worldgen.placement.PlantopiaPlacementUtils;
 import by.langvest.plantopia.worldgen.placement.special.*;
@@ -108,16 +108,16 @@ public interface PlantopiaVegetationPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.HOGWEED_COLONY)
             .modifiers(context -> {
-                var bigNoiseConfig = PlantopiaNoiseConfig.of(2.886D, 384, 114);
-                var smallNoiseConfig = PlantopiaNoiseConfig.of(0.116D, 562, 98);
-                float bigNoiseLevel = -0.88F;
-                float smallNoiseLevel = -0.22F;
+                var bigNoise = PlantopiaBiomeNoise.of(2.886D, 384, 114);
+                var smallNoise = PlantopiaBiomeNoise.of(0.116D, 562, 98);
+                float bigLevel = -0.88F;
+                float smallLevel = -0.22F;
 
                 return List.of(
-                    PlantopiaNoiseCountPlacement.below(bigNoiseConfig, bigNoiseLevel, 1),
+                    PlantopiaNoiseCountPlacement.below(bigNoise, bigLevel, 1),
                     InSquarePlacement.spread(),
-                    PlantopiaNoiseFilter.below(bigNoiseConfig, bigNoiseLevel, 0.1F),
-                    PlantopiaNoiseFilter.above(smallNoiseConfig, smallNoiseLevel, 0.15F),
+                    PlantopiaNoiseFilter.below(bigNoise, bigLevel, 0.1F),
+                    PlantopiaNoiseFilter.above(smallNoise, smallLevel, 0.15F),
                     PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
                     BiomeFilter.biome()
                 );
@@ -129,6 +129,7 @@ public interface PlantopiaVegetationPlacements {
                 .apply(PlantopiaPlacementUtils::addVanillaMountainBiomes)
                 .add(PlantopiaBiomes.ASPEN_CLEARING)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE)
+                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
 
@@ -153,16 +154,16 @@ public interface PlantopiaVegetationPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.PATCH_FIREWEED_MOUNTAIN)
             .modifiers(context -> {
-                var bigNoiseConfig = PlantopiaNoiseConfig.of(0.614D, 501, 402);
-                var smallNoiseConfig = PlantopiaNoiseConfig.of(0.102D, 274, 148);
-                float bigNoiseLevel = -0.815F;
-                float smallNoiseLevel = -0.1F;
+                var bigNoise = PlantopiaBiomeNoise.of(0.614D, 501, 402);
+                var smallNoise = PlantopiaBiomeNoise.of(0.102D, 274, 148);
+                float bigLevel = -0.815F;
+                float smallLevel = -0.1F;
 
                 return List.of(
-                    PlantopiaNoiseCountPlacement.below(bigNoiseConfig, bigNoiseLevel, 20),
+                    PlantopiaNoiseCountPlacement.below(bigNoise, bigLevel, 20),
                     InSquarePlacement.spread(),
-                    PlantopiaNoiseFilter.below(bigNoiseConfig, bigNoiseLevel, 0.1F),
-                    PlantopiaNoiseFilter.above(smallNoiseConfig, smallNoiseLevel, 0.15F),
+                    PlantopiaNoiseFilter.below(bigNoise, bigLevel, 0.1F),
+                    PlantopiaNoiseFilter.above(smallNoise, smallLevel, 0.15F),
                     PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
                     PlantopiaRangeFilter.above(PlantopiaVerticalAnchor.absolute(86)),
                     BiomeFilter.biome(),
@@ -172,6 +173,7 @@ public interface PlantopiaVegetationPlacements {
             .biomes(biomes -> biomes
                 .add(Biomes.PLAINS, Biomes.MEADOW)
                 .add(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.OLD_GROWTH_BIRCH_FOREST)
+                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
 
@@ -180,16 +182,16 @@ public interface PlantopiaVegetationPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.PATCH_FIREWEED_MOUNTAIN)
             .modifiers(context -> {
-                var bigNoiseConfig = PlantopiaNoiseConfig.of(1.862D, 528, 811);
-                var smallNoiseConfig = PlantopiaNoiseConfig.of(0.112D, 332, 643);
-                float bigNoiseLevel = -0.6F;
-                float smallNoiseLevel = 0.1F;
+                var bigNoise = PlantopiaBiomeNoise.of(1.862D, 528, 811);
+                var smallNoise = PlantopiaBiomeNoise.of(0.112D, 332, 643);
+                float bigLevel = -0.6F;
+                float smallLevel = 0.1F;
 
                 return List.of(
-                    PlantopiaNoiseCountPlacement.below(bigNoiseConfig, bigNoiseLevel, 17),
+                    PlantopiaNoiseCountPlacement.below(bigNoise, bigLevel, 17),
                     InSquarePlacement.spread(),
-                    PlantopiaNoiseFilter.below(bigNoiseConfig, bigNoiseLevel, 0.18F),
-                    PlantopiaNoiseFilter.above(smallNoiseConfig, smallNoiseLevel, 0.12F),
+                    PlantopiaNoiseFilter.below(bigNoise, bigLevel, 0.18F),
+                    PlantopiaNoiseFilter.above(smallNoise, smallLevel, 0.12F),
                     PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
                     PlantopiaRangeFilter.above(PlantopiaVerticalAnchor.absolute(122)),
                     BiomeFilter.biome(),
@@ -198,6 +200,7 @@ public interface PlantopiaVegetationPlacements {
             })
             .biomes(biomes -> biomes
                 .add(Biomes.PLAINS, Biomes.MEADOW)
+                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
 
@@ -249,6 +252,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.FEN)
                 .add(PlantopiaBiomes.PALE_GROVE)
                 .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
 
@@ -295,7 +299,7 @@ public interface PlantopiaVegetationPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.PATCH_FLUFFY_GRASS)
             .modifiers(context -> List.of(
-                PlantopiaRarityFilter.onAverageOnceEvery(5.32F, 6.64F),
+                PlantopiaRarityFilter.onAverageOnceEvery(4.32F, 5.64F),
                 CountPlacement.of(weightedListInt(values -> values
                     .add(ConstantInt.of(1), 3)
                     .add(ConstantInt.of(2), 2)
@@ -313,6 +317,21 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
             )
     );
+
+//    ResourceKey<PlacedFeature> PATCH_FLUFFY_GRASS_2 = declarePlacement(
+//        compileNameFrom(PlantopiaFeatures.PATCH_FLUFFY_GRASS, 2),
+//        PlantopiaPlacementDeclaration.builder()
+//            .feature(PlantopiaFeatures.PATCH_FLUFFY_GRASS)
+//            .modifiers(context -> List.of(
+//                CountPlacement.of(3),
+//                InSquarePlacement.spread(),
+//                PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+//                BiomeFilter.biome()
+//            ))
+//            .biomes(biomes -> biomes
+//                .add(PlantopiaBiomes.PRAIRIE)
+//            )
+//    );
 
     ResourceKey<PlacedFeature> PATCH_SPIKY_GRASS = declarePlacement(
         compileNameFrom(PlantopiaFeatures.PATCH_SPIKY_GRASS),
@@ -356,10 +375,10 @@ public interface PlantopiaVegetationPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.PATCH_TANSY)
             .modifiers(context -> {
-                var bigNoiseConfig = PlantopiaNoiseConfig.of(0.432D, 43, 775);
-                var smallNoiseConfig = PlantopiaNoiseConfig.of(0.046D, 123, 65);
-                float bigNoiseLevel = -0.4F;
-                float smallNoiseLevel = -0.1F;
+                var bigNoise = PlantopiaBiomeNoise.of(0.432D, 43, 775);
+                var smallNoise = PlantopiaBiomeNoise.of(0.046D, 123, 65);
+                float bigLevel = -0.4F;
+                float smallLevel = -0.1F;
 
                 return List.of(
                     PlantopiaConditionPlacement.conditional(
@@ -371,10 +390,10 @@ public interface PlantopiaVegetationPlacements {
                             InSquarePlacement.spread()
                         ),
                         List.of(
-                            PlantopiaNoiseCountPlacement.below(bigNoiseConfig, bigNoiseLevel, 8),
+                            PlantopiaNoiseCountPlacement.below(bigNoise, bigLevel, 8),
                             InSquarePlacement.spread(),
-                            PlantopiaNoiseFilter.below(bigNoiseConfig, bigNoiseLevel, 0.1F),
-                            PlantopiaNoiseFilter.above(smallNoiseConfig, smallNoiseLevel, 0.1F)
+                            PlantopiaNoiseFilter.below(bigNoise, bigLevel, 0.1F),
+                            PlantopiaNoiseFilter.above(smallNoise, smallLevel, 0.1F)
                         )
                     ),
                     PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
@@ -391,10 +410,10 @@ public interface PlantopiaVegetationPlacements {
 //        PlantopiaPlacementDeclaration.builder()
 //            .feature(PlantopiaFeatures.PATCH_CARROTWEED)
 //            .modifiers(context -> {
-//                var bigNoiseConfig = PlantopiaNoiseConfig.of(0.432D, 43, 775);
-//                var smallNoiseConfig = PlantopiaNoiseConfig.of(0.046D, 123, 65);
-//                float bigNoiseLevel = -0.4F;
-//                float smallNoiseLevel = -0.1F;
+//                var bigNoise = PlantopiaBiomeNoise.of(0.432D, 43, 775);
+//                var smallNoise = PlantopiaBiomeNoise.of(0.046D, 123, 65);
+//                float bigLevel = -0.4F;
+//                float smallLevel = -0.1F;
 //
 //                return List.of(
 //                    PlantopiaConditionPlacement.conditional(
@@ -406,10 +425,10 @@ public interface PlantopiaVegetationPlacements {
 //                            InSquarePlacement.spread()
 //                        ),
 //                        List.of(
-//                            PlantopiaNoiseCountPlacement.below(bigNoiseConfig, bigNoiseLevel, 8),
+//                            PlantopiaNoiseCountPlacement.below(bigNoise, bigLevel, 8),
 //                            InSquarePlacement.spread(),
-//                            PlantopiaNoiseFilter.below(bigNoiseConfig, bigNoiseLevel, 0.1F),
-//                            PlantopiaNoiseFilter.above(smallNoiseConfig, smallNoiseLevel, 0.1F)
+//                            PlantopiaNoiseFilter.below(bigNoise, bigLevel, 0.1F),
+//                            PlantopiaNoiseFilter.above(smallNoise, smallLevel, 0.1F)
 //                        )
 //                    ),
 //                    PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
@@ -442,16 +461,16 @@ public interface PlantopiaVegetationPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.PATCH_CARROTWEED_MOUNTAIN)
             .modifiers(context -> {
-                var bigNoiseConfig = PlantopiaNoiseConfig.of(0.158D, 188, 398);
-                var smallNoiseConfig = PlantopiaNoiseConfig.of(0.0684D, 68, 834);
-                float bigNoiseLevel = -0.426F;
-                float smallNoiseLevel = -0.1F;
+                var bigNoise = PlantopiaBiomeNoise.of(0.158D, 188, 398);
+                var smallNoise = PlantopiaBiomeNoise.of(0.0684D, 68, 834);
+                float bigLevel = -0.426F;
+                float smallLevel = -0.1F;
 
                 return List.of(
-                    PlantopiaNoiseCountPlacement.below(bigNoiseConfig, bigNoiseLevel, 20),
+                    PlantopiaNoiseCountPlacement.below(bigNoise, bigLevel, 20),
                     InSquarePlacement.spread(),
-                    PlantopiaNoiseFilter.below(bigNoiseConfig, bigNoiseLevel, 0.15F),
-                    PlantopiaNoiseFilter.above(smallNoiseConfig, smallNoiseLevel, 0.2F),
+                    PlantopiaNoiseFilter.below(bigNoise, bigLevel, 0.15F),
+                    PlantopiaNoiseFilter.above(smallNoise, smallLevel, 0.2F),
                     PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
                     BiomeFilter.biome(),
                     PlacementUtils.filteredByBlockSurvival(PlantopiaBlocks.CARROTWEED.get())
@@ -565,6 +584,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
+                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
 
@@ -773,16 +793,16 @@ public interface PlantopiaVegetationPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.FLOWER_LAVENDER_FIELDS)
             .modifiers(context -> {
-                var bigNoiseConfig = PlantopiaNoiseConfig.of(0.092D, 74, 193);
-                var smallNoiseConfig = PlantopiaNoiseConfig.of(0.046D, 12, 543);
-                float bigNoiseLevel = -0.32F;
-                float smallNoiseLevel = -0.1F;
+                var bigNoise = PlantopiaBiomeNoise.of(0.092D, 74, 193);
+                var smallNoise = PlantopiaBiomeNoise.of(0.046D, 12, 543);
+                float bigLevel = -0.32F;
+                float smallLevel = -0.1F;
 
                 return List.of(
-                    PlantopiaNoiseCountPlacement.above(bigNoiseConfig, bigNoiseLevel, 20),
+                    PlantopiaNoiseCountPlacement.above(bigNoise, bigLevel, 20),
                     InSquarePlacement.spread(),
-                    PlantopiaNoiseFilter.above(bigNoiseConfig, bigNoiseLevel, 0.1F),
-                    PlantopiaNoiseFilter.above(smallNoiseConfig, smallNoiseLevel, 0.1F),
+                    PlantopiaNoiseFilter.above(bigNoise, bigLevel, 0.1F),
+                    PlantopiaNoiseFilter.above(smallNoise, smallLevel, 0.1F),
                     PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
                     BiomeFilter.biome()
                 );
@@ -797,16 +817,16 @@ public interface PlantopiaVegetationPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.FLOWER_POPPY_FIELDS)
             .modifiers(context -> {
-                var bigNoiseConfig = PlantopiaNoiseConfig.of(0.092D, 74, 193);
-                var smallNoiseConfig = PlantopiaNoiseConfig.of(0.046D, 12, 543);
-                float bigNoiseLevel = -0.32F;
-                float smallNoiseLevel = -0.1F;
+                var bigNoise = PlantopiaBiomeNoise.of(0.092D, 74, 193);
+                var smallNoise = PlantopiaBiomeNoise.of(0.046D, 12, 543);
+                float bigLevel = -0.32F;
+                float smallLevel = -0.1F;
 
                 return List.of(
-                    PlantopiaNoiseCountPlacement.above(bigNoiseConfig, bigNoiseLevel, 20),
+                    PlantopiaNoiseCountPlacement.above(bigNoise, bigLevel, 20),
                     InSquarePlacement.spread(),
-                    PlantopiaNoiseFilter.above(bigNoiseConfig, bigNoiseLevel, 0.1F),
-                    PlantopiaNoiseFilter.above(smallNoiseConfig, smallNoiseLevel, 0.1F),
+                    PlantopiaNoiseFilter.above(bigNoise, bigLevel, 0.1F),
+                    PlantopiaNoiseFilter.above(smallNoise, smallLevel, 0.1F),
                     PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
                     BiomeFilter.biome()
                 );
@@ -821,16 +841,16 @@ public interface PlantopiaVegetationPlacements {
 //        PlantopiaPlacementDeclaration.builder()
 //            .feature(PlantopiaFeatures.PATCH_LUPINE_OLD_GROWTH_BIRCH_FOREST)
 //            .modifiers(context -> {
-//                var bigNoiseConfig = PlantopiaNoiseConfig.of(1.456D, 743, 251);
-//                var smallNoiseConfig = PlantopiaNoiseConfig.of(0.144D, 844, 134);
-//                float bigNoiseLevel = -0.52F;
-//                float smallNoiseLevel = -0.1F;
+//                var bigNoise = PlantopiaBiomeNoise.of(1.456D, 743, 251);
+//                var smallNoise = PlantopiaBiomeNoise.of(0.144D, 844, 134);
+//                float bigLevel = -0.52F;
+//                float smallLevel = -0.1F;
 //
 //                return List.of(
-//                    PlantopiaNoiseCountPlacement.below(bigNoiseConfig, bigNoiseLevel, 10),
+//                    PlantopiaNoiseCountPlacement.below(bigNoise, bigLevel, 10),
 //                    InSquarePlacement.spread(),
-//                    PlantopiaNoiseFilter.below(bigNoiseConfig, bigNoiseLevel, 0.1F),
-//                    PlantopiaNoiseFilter.above(smallNoiseConfig, smallNoiseLevel, 0.1F),
+//                    PlantopiaNoiseFilter.below(bigNoise, bigLevel, 0.1F),
+//                    PlantopiaNoiseFilter.above(smallNoise, smallLevel, 0.1F),
 //                    PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
 //                    BiomeFilter.biome()
 //                );
@@ -1024,7 +1044,7 @@ public interface PlantopiaVegetationPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.PATCH_ROSE_BUSH)
             .modifiers(context -> List.of(
-                PlantopiaRarityFilter.onAverageOnceEvery(7.0F),
+                PlantopiaRarityFilter.onAverageOnceEvery(5.32F),
                 CountPlacement.of(ClampedInt.of(UniformInt.of(-3, 1), 0, 1)),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP,
@@ -1032,6 +1052,7 @@ public interface PlantopiaVegetationPlacements {
             ))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.POPPY_FIELDS)
+                .add(PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
             )
     );
 
@@ -1043,6 +1064,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(Biomes.WINDSWEPT_FOREST)
                 .addTag(BiomeTags.IS_SAVANNA, BiomeTags.IS_JUNGLE)
                 .addTag(PlantopiaBiomeTags.IS_MARSH)
+                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
 
@@ -1075,6 +1097,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
                 .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
 
@@ -1089,6 +1112,32 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
                 .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.PRAIRIE)
+            )
+    );
+
+    ResourceKey<PlacedFeature> GRASS_PRAIRIE = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.GRASS_PRAIRIE),
+        PlantopiaPlacementDeclaration.builder()
+            .feature(PlantopiaFeatures.GRASS_PRAIRIE)
+            .biomes(biomes -> biomes
+                .addTag(PlantopiaBiomeTags.ALLOWS_PRAIRIE_GRASS)
+            )
+    );
+
+    ResourceKey<PlacedFeature> FLOWER_PRAIRIE = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.FLOWER_PRAIRIE),
+        PlantopiaPlacementDeclaration.builder()
+            .feature(PlantopiaFeatures.FLOWER_PRAIRIE)
+            .modifiers(context -> List.of(
+                NoiseThresholdCountPlacement.of(-0.8, 15, 4),
+                RarityFilter.onAverageOnceEvery(32),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP,
+                BiomeFilter.biome()
+            ))
+            .biomes(biomes -> biomes
+                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
 

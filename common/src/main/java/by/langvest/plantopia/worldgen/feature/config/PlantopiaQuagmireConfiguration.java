@@ -1,6 +1,6 @@
 package by.langvest.plantopia.worldgen.feature.config;
 
-import by.langvest.plantopia.worldgen.placement.PlantopiaMultiNoiseConfig;
+import by.langvest.plantopia.worldgen.noise.special.PlantopiaNoiseProvider;
 import by.langvest.plantopia.worldgen.util.PlantopiaThresholdType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -11,7 +11,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 
 public record PlantopiaQuagmireConfiguration(
-    PlantopiaMultiNoiseConfig noiseConfig,
+    PlantopiaNoiseProvider noiseProvider,
     PlantopiaThresholdType activationType,
     float noiseLevel,
     float erosion,
@@ -20,7 +20,7 @@ public record PlantopiaQuagmireConfiguration(
     HolderSet<Biome> allowedBiomes
 ) implements FeatureConfiguration {
     public static final Codec<PlantopiaQuagmireConfiguration> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-        PlantopiaMultiNoiseConfig.CODEC.fieldOf("noise_config").forGetter(PlantopiaQuagmireConfiguration::noiseConfig),
+        PlantopiaNoiseProvider.CODEC.fieldOf("noise_provider").forGetter(PlantopiaQuagmireConfiguration::noiseProvider),
         PlantopiaThresholdType.CODEC.fieldOf("activation_type").forGetter(PlantopiaQuagmireConfiguration::activationType),
         Codec.FLOAT.fieldOf("noise_level").forGetter(PlantopiaQuagmireConfiguration::noiseLevel),
         Codec.FLOAT.fieldOf("erosion").forGetter(PlantopiaQuagmireConfiguration::erosion),

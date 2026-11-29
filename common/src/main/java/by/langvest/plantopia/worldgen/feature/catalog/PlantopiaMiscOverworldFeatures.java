@@ -7,11 +7,11 @@ import by.langvest.plantopia.tag.PlantopiaBlockTags;
 import by.langvest.plantopia.util.PlantopiaDictionary;
 import by.langvest.plantopia.worldgen.feature.PlantopiaFeatureDeclaration;
 import by.langvest.plantopia.worldgen.feature.PlantopiaFeatureTypes;
+import by.langvest.plantopia.worldgen.noise.special.PlantopiaBiomeNoise;
+import by.langvest.plantopia.worldgen.noise.special.PlantopiaMultiNoise;
 import by.langvest.plantopia.worldgen.util.intproportion.PlantopiaIntProportion;
 import by.langvest.plantopia.worldgen.feature.config.*;
 import by.langvest.plantopia.worldgen.util.PlantopiaDipType;
-import by.langvest.plantopia.worldgen.placement.PlantopiaMultiNoiseConfig;
-import by.langvest.plantopia.worldgen.placement.PlantopiaNoiseConfig;
 import by.langvest.plantopia.worldgen.util.PlantopiaThresholdType;
 import by.langvest.plantopia.worldgen.feature.blockplacer.PlantopiaSimpleBlockPlacer;
 import by.langvest.toolkit.collection.catalog.Catalog;
@@ -220,10 +220,10 @@ public interface PlantopiaMiscOverworldFeatures {
         PlantopiaFeatureDeclaration.builder()
             .feature(configuredFeature(PlantopiaFeatureTypes.FRAZIL_WATER_LEVEL, context ->
                 new PlantopiaFrazilConfiguration(
-                    PlantopiaMultiNoiseConfig.builder()
-                        .add(PlantopiaNoiseConfig.of(0.312D, 719, 21), 1)
-                        .add(PlantopiaNoiseConfig.of(0.138D, 32, 75), 0.64)
-                        .add(PlantopiaNoiseConfig.of(0.072D, 78, 321), 0.48)
+                    PlantopiaMultiNoise.builder(PlantopiaMultiNoise.Operation.ADD)
+                        .add(PlantopiaBiomeNoise.of(0.312D, 719, 21), 1)
+                        .add(PlantopiaBiomeNoise.of(0.138D, 32, 75), 0.64)
+                        .add(PlantopiaBiomeNoise.of(0.072D, 78, 321), 0.48)
                         .build(),
                     PlantopiaThresholdType.BELOW,
                     -0.032F,

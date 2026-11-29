@@ -1,0 +1,6 @@
+{
+    "type": "forge:add_features",
+    "biomes": "#plantopia:has_feature/grass_prairie",
+    "features": "plantopia:grass_prairie",
+    "step": "vegetal_decoration"
+}

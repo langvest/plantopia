@@ -1,0 +1,96 @@
+{
+    "type": "plantopia:prairie_grass",
+    "config": {
+        "above_noise_level": 0.48,
+        "above_provider": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+                {
+                    "data": {
+                        "Name": "plantopia:tall_fluffy_grass"
+                    },
+                    "weight": 3
+                },
+                {
+                    "data": {
+                        "Name": "plantopia:fluffy_grass"
+                    },
+                    "weight": 1
+                }
+            ]
+        },
+        "allowed_biomes": "#plantopia:allows_prairie_grass",
+        "allowed_placement": {
+            "type": "minecraft:all_of",
+            "predicates": [
+                {
+                    "type": "minecraft:matching_blocks",
+                    "blocks": [
+                        "minecraft:air",
+                        "minecraft:grass"
+                    ]
+                },
+                {
+                    "type": "minecraft:solid",
+                    "offset": [
+                        0,
+                        -1,
+                        0
+                    ]
+                }
+            ]
+        },
+        "below_noise_level": -0.62,
+        "below_provider": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+                {
+                    "data": {
+                        "Name": "plantopia:tall_spiky_grass"
+                    },
+                    "weight": 3
+                },
+                {
+                    "data": {
+                        "Name": "plantopia:spiky_grass"
+                    },
+                    "weight": 1
+                }
+            ]
+        },
+        "chance": 0.48,
+        "noise_provider": {
+            "type": "plantopia:multi_noise",
+            "entries": [
+                {
+                    "provider": {
+                        "type": "plantopia:biome_noise",
+                        "scale": 0.16,
+                        "x_offset": 227,
+                        "z_offset": 75
+                    },
+                    "weight": 1.0
+                },
+                {
+                    "provider": {
+                        "type": "plantopia:biome_noise",
+                        "scale": 0.13,
+                        "x_offset": 614,
+                        "z_offset": 881
+                    },
+                    "weight": 0.75
+                },
+                {
+                    "provider": {
+                        "type": "plantopia:biome_noise",
+                        "scale": 0.1,
+                        "x_offset": 37,
+                        "z_offset": 476
+                    },
+                    "weight": 0.5
+                }
+            ],
+            "operation": "SUBTRACT"
+        }
+    }
+}

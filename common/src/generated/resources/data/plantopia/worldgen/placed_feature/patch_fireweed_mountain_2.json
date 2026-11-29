@@ -5,12 +5,13 @@
             "type": "plantopia:noise_count",
             "activation_type": "BELOW",
             "active_count": 17,
-            "noise_config": {
-                "offset_x": 528,
-                "offset_z": 811,
-                "scale": 1.862
-            },
             "noise_level": -0.6,
+            "noise_provider": {
+                "type": "plantopia:biome_noise",
+                "scale": 1.862,
+                "x_offset": 528,
+                "z_offset": 811
+            },
             "passive_count": 0
         },
         {
@@ -26,12 +27,13 @@
                     "min_inclusive": -0.78
                 }
             },
-            "noise_config": {
-                "offset_x": 528,
-                "offset_z": 811,
-                "scale": 1.862
-            },
-            "noise_level": -0.6
+            "noise_level": -0.6,
+            "noise_provider": {
+                "type": "plantopia:biome_noise",
+                "scale": 1.862,
+                "x_offset": 528,
+                "z_offset": 811
+            }
         },
         {
             "type": "plantopia:noise_filter",
@@ -43,12 +45,13 @@
                     "min_inclusive": -0.02
                 }
             },
-            "noise_config": {
-                "offset_x": 332,
-                "offset_z": 643,
-                "scale": 0.112
-            },
-            "noise_level": 0.1
+            "noise_level": 0.1,
+            "noise_provider": {
+                "type": "plantopia:biome_noise",
+                "scale": 0.112,
+                "x_offset": 332,
+                "z_offset": 643
+            }
         },
         {
             "type": "minecraft:heightmap",

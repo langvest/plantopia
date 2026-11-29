@@ -38,12 +38,13 @@
                                 "min_inclusive": -0.336
                             }
                         },
-                        "noise_config": {
-                            "offset_x": 56,
-                            "offset_z": 332,
-                            "scale": 1.264
-                        },
-                        "noise_level": -0.286
+                        "noise_level": -0.286,
+                        "noise_provider": {
+                            "type": "plantopia:biome_noise",
+                            "scale": 1.264,
+                            "x_offset": 56,
+                            "z_offset": 332
+                        }
                     },
                     {
                         "type": "plantopia:rarity_filter",

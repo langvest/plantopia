@@ -50,6 +50,7 @@ import by.langvest.plantopia.sound.PlantopiaSoundEvents;
 import by.langvest.plantopia.tab.PlantopiaCreativeModeTabContents;
 import by.langvest.plantopia.tab.PlantopiaCreativeModeTabs;
 import by.langvest.plantopia.worldgen.feature.*;
+import by.langvest.plantopia.worldgen.noise.PlantopiaNoiseProviderTypes;
 import by.langvest.plantopia.worldgen.region.PlantopiaRegions;
 import by.langvest.plantopia.worldgen.surface.PlantopiaSurfaceRules;
 import by.langvest.plantopia.worldgen.placement.PlantopiaPlacementModifierTypes;
@@ -101,6 +102,7 @@ public final class Plantopia {
         globalEventEmitter.subscribe(PlantopiaSoundEvents::setup);
         globalEventEmitter.subscribe(PlantopiaFeatureTypes::setup);
         globalEventEmitter.subscribe(PlantopiaBlockPlacerTypes::setup);
+        globalEventEmitter.subscribe(PlantopiaNoiseProviderTypes::setup);
         globalEventEmitter.subscribe(PlantopiaVerticalAnchorTypes::setup);
         globalEventEmitter.subscribe(PlantopiaTreeDecoratorTypes::setup);
         globalEventEmitter.subscribe(PlantopiaTrunkPlacerTypes::setup);

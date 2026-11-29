@@ -52,7 +52,6 @@ public interface PlantopiaMiscOverworldPlacements {
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.RUBY_WOODS)
                 .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
-                .add(PlantopiaBiomes.TEMPERATE_GLADE)
             )
     );
 
@@ -175,6 +174,7 @@ public interface PlantopiaMiscOverworldPlacements {
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
                 .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA)
+                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
 

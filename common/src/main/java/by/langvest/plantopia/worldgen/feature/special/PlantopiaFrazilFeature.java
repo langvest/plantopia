@@ -29,7 +29,7 @@ public class PlantopiaFrazilFeature extends Feature<PlantopiaFrazilConfiguration
         var random = context.random();
         var config = context.config();
         var predicate = config.predicate();
-        var noiseConfig = config.noiseConfig();
+        var noiseProvider = config.noiseProvider();
         var activationType = config.activationType();
         var allowedBiomes = config.allowedBiomes();
         float noiseThreshold = config.noiseLevel();
@@ -43,7 +43,7 @@ public class PlantopiaFrazilFeature extends Feature<PlantopiaFrazilConfiguration
                 int z = originPos.getZ() + dz;
                 mutablePos.set(x, seaLevel, z);
 
-                double noiseLevel = noiseConfig.getValue(x, z);
+                double noiseLevel = noiseProvider.getValue(x, z);
 
                 boolean shouldPlace;
                 if (activationType.isAbove()) {

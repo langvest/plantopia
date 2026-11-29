@@ -17,8 +17,6 @@ import by.langvest.plantopia.meta.property.PlantopiaTintType;
 import by.langvest.toolkit.registry.SupposedRegistryObject;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.features.TreeFeatures;
-import net.minecraft.data.worldgen.features.VegetationFeatures;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.DyeColor;
@@ -59,11 +57,11 @@ public class PlantopiaBlocks {
     public static final RegistryObject<Block> GIANT_GRASS = registerBlock("giant_grass", PlantopiaTriplePlantBlock::new, MetaProperties.of(MetaType.TALL_GRASS).tripleHighPlant().grassTint().customDrop());
     public static final RegistryObject<Block> GIANT_FERN = registerBlock("giant_fern", PlantopiaTriplePlantBlock::new, MetaProperties.of(MetaType.TALL_GRASS).tripleHighPlant().grassTint().customDrop().customModel());
 
-    public static final RegistryObject<Block> FLUFFY_GRASS = registerBlock("fluffy_grass", properties -> new PlantopiaShortBushBlock(properties, supposeBlock("tall_fluffy_grass")), MetaProperties.of(MetaType.TINY_GRASS).grassTint().customModel());
-    public static final RegistryObject<Block> TALL_FLUFFY_GRASS = registerBlock("tall_fluffy_grass", properties -> new PlantopiaTallBushBlock(properties, FLUFFY_GRASS), MetaProperties.of(MetaType.SMALL_GRASS).grassTint().customModel().notPottable());
+    public static final RegistryObject<Block> FLUFFY_GRASS = registerBlock("fluffy_grass", properties -> new PlantopiaShortBushBlock(properties, supposeBlock("tall_fluffy_grass")), MetaProperties.of(MetaType.TINY_GRASS).customTint().customModel());
+    public static final RegistryObject<Block> TALL_FLUFFY_GRASS = registerBlock("tall_fluffy_grass", properties -> new PlantopiaTallBushBlock(properties, FLUFFY_GRASS), MetaProperties.of(MetaType.SMALL_GRASS).customTint().customModel().notPottable());
 
-    public static final RegistryObject<Block> SPIKY_GRASS = registerBlock("spiky_grass", properties -> new PlantopiaShortBushBlock(properties, supposeBlock("tall_spiky_grass")), MetaProperties.of(MetaType.TINY_GRASS).grassTint().customModel());
-    public static final RegistryObject<Block> TALL_SPIKY_GRASS = registerBlock("tall_spiky_grass", properties -> new PlantopiaTallBushBlock(properties, SPIKY_GRASS), MetaProperties.of(MetaType.SMALL_GRASS).grassTint().customModel().notPottable());
+    public static final RegistryObject<Block> SPIKY_GRASS = registerBlock("spiky_grass", properties -> new PlantopiaShortBushBlock(properties, supposeBlock("tall_spiky_grass")), MetaProperties.of(MetaType.TINY_GRASS));
+    public static final RegistryObject<Block> TALL_SPIKY_GRASS = registerBlock("tall_spiky_grass", properties -> new PlantopiaTallBushBlock(properties, SPIKY_GRASS), MetaProperties.of(MetaType.SMALL_GRASS).notPottable());
 
     public static final RegistryObject<Block> DEAD_GRASS = registerBlock("dead_grass", properties -> new PlantopiaShortDeadGrassBlock(properties, supposeBlock("tall_dead_grass")), MetaProperties.of(MetaType.TINY_GRASS).dropSelfByShears());
     public static final RegistryObject<Block> TALL_DEAD_GRASS = registerBlock("tall_dead_grass", properties -> new PlantopiaTallDeadGrassBlock(properties, DEAD_GRASS), MetaProperties.of(MetaType.SMALL_GRASS).dropSelfByShears().notPottable());

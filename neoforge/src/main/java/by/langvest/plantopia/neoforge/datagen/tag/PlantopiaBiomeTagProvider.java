@@ -35,6 +35,7 @@ public class PlantopiaBiomeTagProvider extends BiomeTagsProvider implements Plan
     public static final PlantopiaTagSet<Biome> ALLOWS_QUAGMIRE = getOrCreateTagSet(PlantopiaBiomeTags.ALLOWS_QUAGMIRE);
     public static final PlantopiaTagSet<Biome> ALLOWS_FRAZIL = getOrCreateTagSet(PlantopiaBiomeTags.ALLOWS_FRAZIL);
     public static final PlantopiaTagSet<Biome> ALLOWS_STONY_CLIFF = getOrCreateTagSet(PlantopiaBiomeTags.ALLOWS_STONY_CLIFF);
+    public static final PlantopiaTagSet<Biome> ALLOWS_PRAIRIE_GRASS = getOrCreateTagSet(PlantopiaBiomeTags.ALLOWS_PRAIRIE_GRASS);
     public static final PlantopiaTagSet<Biome> IS_MARSH = getOrCreateTagSet(PlantopiaBiomeTags.IS_MARSH);
     public static final PlantopiaTagSet<Biome> IS_SNOWY = getOrCreateTagSet(PlantopiaBiomeTags.IS_SNOWY);
     public static final PlantopiaTagSet<Biome> IS_PALE = getOrCreateTagSet(PlantopiaBiomeTags.IS_PALE);
@@ -50,6 +51,7 @@ public class PlantopiaBiomeTagProvider extends BiomeTagsProvider implements Plan
 
         ALLOWS_QUAGMIRE.add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, PlantopiaBiomes.FEN);
         ALLOWS_FRAZIL.add(Biomes.FROZEN_OCEAN);
+        ALLOWS_PRAIRIE_GRASS.add(PlantopiaBiomes.PRAIRIE);
         ALLOWS_STONY_CLIFF
             .add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW)
             .add(Biomes.SNOWY_PLAINS, Biomes.ICE_SPIKES)
@@ -59,7 +61,8 @@ public class PlantopiaBiomeTagProvider extends BiomeTagsProvider implements Plan
             .add(PlantopiaBiomes.ASPEN_CLEARING, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
             .add(PlantopiaBiomes.RUBY_WOODS)
             .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
-            .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA);
+            .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
+            .add(PlantopiaBiomes.PRAIRIE);
         IS_MARSH.add(PlantopiaBiomes.MARSH, PlantopiaBiomes.DEAD_MARSH);
         IS_PALE.add(PlantopiaBiomes.PALE_GROVE);
         IS_QUICKSAND_PRECIPITABLE.add(Biomes.DESERT);

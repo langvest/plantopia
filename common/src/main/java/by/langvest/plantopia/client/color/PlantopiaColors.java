@@ -1,5 +1,6 @@
 package by.langvest.plantopia.client.color;
 
+import by.langvest.plantopia.block.PlantopiaBlocks;
 import by.langvest.plantopia.blockentity.special.PlantopiaSeaShellBlockEntity;
 import by.langvest.plantopia.block.special.PlantopiaSeaShellBlock;
 import by.langvest.plantopia.extension.PlantopiaBiomeGetterExtension;
@@ -7,6 +8,7 @@ import by.langvest.plantopia.meta.PlantopiaMetaBuckets;
 import by.langvest.plantopia.meta.property.PlantopiaTintType;
 import by.langvest.plantopia.tag.PlantopiaBiomeTags;
 import by.langvest.plantopia.util.helper.PlantopiaBlockHelper;
+import by.langvest.plantopia.worldgen.noise.special.PlantopiaSimpleNoise;
 import by.langvest.toolkit.meta.SimpleMetaObject;
 import com.google.common.collect.Sets;
 import net.minecraft.client.Minecraft;
@@ -16,7 +18,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Cursor3D;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -31,6 +32,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
+import static by.langvest.plantopia.util.helper.PlantopiaColorHelper.diversifyColor;
 import static by.langvest.plantopia.util.helper.PlantopiaColorHelper.hexToInt;
 
 /**
@@ -43,8 +45,9 @@ public class PlantopiaColors {
     private static final Set<Block> BLOCK_LILY_PAD_COLOR_ALL = Sets.newHashSet();
     private static final Set<Block> BLOCK_WATERLILY_COLOR_ALL = Sets.newHashSet();
     private static final Set<Block> BLOCK_DRY_COLOR_ALL = Sets.newHashSet();
-    private static final Set<Item> ITEM_GRASS_COLOR_0 = Sets.newHashSet();
-    private static final Set<Item> ITEM_INHERIT_BLOCK_COLOR_0 = Sets.newHashSet();
+    private static final Set<ItemLike> ITEM_GRASS_COLOR_0 = Sets.newHashSet();
+    private static final Set<ItemLike> ITEM_INHERIT_BLOCK_COLOR_0 = Sets.newHashSet();
+    private static final Set<ItemLike> ITEM_INHERIT_BLOCK_COLOR_ALL = Sets.newHashSet();
 
     public static final int LILY_PAD_BLOCK_COLOR = hexToInt("#208030");
     public static final int LILY_PAD_ITEM_COLOR = hexToInt("#71C35C");
@@ -52,9 +55,11 @@ public class PlantopiaColors {
     public static final int DRY_FOLIAGE_COLOR = hexToInt("#a18962");
     public static final int PALE_DRY_FOLIAGE_COLOR = hexToInt("#A0A69C");
     public static final int PALE_FOLIAGE_COLOR = hexToInt("#8c927a");
+    public static final int GRAINY_GRASS_COLOR = hexToInt("#e56d3a");
 
     private static final PlantopiaColorResolver BIRCH_FOLIAGE_RESOLVER =  (biome, pos) -> biome.is(PlantopiaBiomeTags.IS_PALE) ? PALE_FOLIAGE_COLOR : FoliageColor.getBirchColor();
-    private static final PlantopiaColorResolver DRY_FOLIAGE_RESOLVER =  (biome, pos) -> biome.is(PlantopiaBiomeTags.IS_PALE) ? PALE_DRY_FOLIAGE_COLOR : DRY_FOLIAGE_COLOR;
+    private static final PlantopiaColorResolver DRY_FOLIAGE_RESOLVER = (biome, pos) -> biome.is(PlantopiaBiomeTags.IS_PALE) ? PALE_DRY_FOLIAGE_COLOR : DRY_FOLIAGE_COLOR;
+    private static final PlantopiaColorResolver GRAINY_GRASS_RESOLVER = (biome, pos) -> GRAINY_GRASS_COLOR;
 
     private static final EnumSet<ColorPhase> completedPhases = EnumSet.noneOf(ColorPhase.class);
 
@@ -69,8 +74,8 @@ public class PlantopiaColors {
 
             seaShellBlocks();
             pottedFernBlock(Blocks.POTTED_FERN);
-
-            PlantopiaBlockColors.add(Blocks.BIRCH_LEAVES, (state, level, pos, tintIndex) -> getBlockTint(level, pos, BIRCH_FOLIAGE_RESOLVER, FoliageColor::getBirchColor));
+            birchLeavesBlock(Blocks.BIRCH_LEAVES);
+            grainyGrassBlock(PlantopiaBlocks.FLUFFY_GRASS.get(), PlantopiaBlocks.TALL_FLUFFY_GRASS.get());
         });
     }
 
@@ -88,6 +93,7 @@ public class PlantopiaColors {
         runColorPhaseOnce(ColorPhase.ITEM, () -> {
             PlantopiaItemColors.add(ITEM_GRASS_COLOR_0, (itemStuck, tintIndex) -> grassTint(tintIndex, 0));
             PlantopiaItemColors.add(ITEM_INHERIT_BLOCK_COLOR_0, (itemStack, tintIndex) -> inheritBlockTint(blockColors, (BlockItem) itemStack.getItem(), tintIndex, 0));
+            PlantopiaItemColors.add(ITEM_INHERIT_BLOCK_COLOR_ALL, (itemStack, tintIndex) -> inheritBlockTint(blockColors, (BlockItem) itemStack.getItem(), tintIndex, tintIndex));
         });
     }
 
@@ -101,7 +107,7 @@ public class PlantopiaColors {
             var tintType = blockMeta.getTintType();
 
             if (blockMeta.shouldApplyTintToItem()) {
-                ITEM_INHERIT_BLOCK_COLOR_0.add(block.asItem());
+                ITEM_INHERIT_BLOCK_COLOR_0.add(block);
             }
 
             if (tintType == PlantopiaTintType.GRASS) {
@@ -134,10 +140,6 @@ public class PlantopiaColors {
             .filter(block -> block instanceof PlantopiaSeaShellBlock)
             .collect(Collectors.toSet());
 
-        Set<Item> seaShellItems = seaShellBlocks.stream()
-            .map(Block::asItem)
-            .collect(Collectors.toSet());
-
         PlantopiaBlockColors.add(seaShellBlocks, (state, level, pos, tintIndex) -> {
             if (tintIndex == 1 && level != null && pos != null && level.getBlockEntity(pos) instanceof PlantopiaSeaShellBlockEntity seaShellBlockEntity) {
                 return seaShellBlockEntity.getColor();
@@ -145,7 +147,7 @@ public class PlantopiaColors {
             return noColor();
         });
 
-        PlantopiaItemColors.add(seaShellItems, (itemStack, tintIndex) -> {
+        PlantopiaItemColors.add(seaShellBlocks, (itemStack, tintIndex) -> {
             if (tintIndex == 1) {
                 var tag = BlockItem.getBlockEntityData(itemStack);
                 if (tag != null && tag.contains("Color")) {
@@ -161,6 +163,31 @@ public class PlantopiaColors {
     @SuppressWarnings("SameParameterValue")
     private static void pottedFernBlock(Block block) {
         BLOCK_GRASS_COLOR_ALL.add(block);
+    }
+
+    @SuppressWarnings("SameParameterValue")
+    private static void birchLeavesBlock(Block block) {
+        PlantopiaBlockColors.add(block, (state, level, pos, tintIndex) -> getBlockTint(level, pos, BIRCH_FOLIAGE_RESOLVER, FoliageColor::getBirchColor));
+    }
+
+    @SuppressWarnings("SameParameterValue")
+    private static void grainyGrassBlock(Block ...blocks) {
+        var blockSet = Sets.newHashSet(blocks);
+
+        var bigNoise = PlantopiaSimpleNoise.of(10.0D, 23, 456);
+        var smallNoise = PlantopiaSimpleNoise.of(1.0D, 516, 78);
+
+        PlantopiaBlockColors.add(blockSet, (state, level, pos, tintIndex) -> {
+            if (tintIndex == 0) return grassColor(level, pos);
+            if (tintIndex == 1) {
+                int color = getBlockTint(level, pos, GRAINY_GRASS_RESOLVER, () -> GRAINY_GRASS_COLOR);
+                color = diversifyColor(color, pos, bigNoise, 0.03F, 0, 0.015F, 1.0F, 0.5F);
+                return diversifyColor(color, pos, smallNoise, 0.06F, 0, 0.03F, 0, 0.5F);
+            }
+            return noColor();
+        });
+
+        ITEM_INHERIT_BLOCK_COLOR_ALL.addAll(blockSet);
     }
 
     /* COLORS ******************************************/

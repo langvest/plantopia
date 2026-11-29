@@ -1,7 +1,7 @@
 package by.langvest.plantopia.worldgen.placement.catalog;
 
 import by.langvest.plantopia.worldgen.feature.catalog.PlantopiaFeatures;
-import by.langvest.plantopia.worldgen.placement.PlantopiaNoiseConfig;
+import by.langvest.plantopia.worldgen.noise.special.PlantopiaBiomeNoise;
 import by.langvest.plantopia.worldgen.placement.PlantopiaPlacementDeclaration;
 import by.langvest.plantopia.worldgen.placement.special.*;
 import by.langvest.plantopia.worldgen.util.verticalanchor.PlantopiaVerticalAnchor;
@@ -50,8 +50,8 @@ public interface PlantopiaCavePlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.SEA_HANGING_MOSS_CLUSTER)
             .modifiers(context -> {
-                var bigNoiseConfig = PlantopiaNoiseConfig.of(1.264D, 56, 332);
-                float bigNoiseLevel = -0.286F;
+                var bigNoise = PlantopiaBiomeNoise.of(1.264D, 56, 332);
+                float bigLevel = -0.286F;
 
                 return List.of(
                     PlantopiaDensityPlacement.of(
@@ -63,7 +63,7 @@ public interface PlantopiaCavePlacements {
                     PlantopiaSwitchPlacement.switched(
                         List.of(
                             PlantopiaBiomeFilter.include(directBiomes(context, Biomes.DRIPSTONE_CAVES)),
-                            PlantopiaNoiseFilter.below(bigNoiseConfig, bigNoiseLevel, 0.05F),
+                            PlantopiaNoiseFilter.below(bigNoise, bigLevel, 0.05F),
                             PlantopiaRarityFilter.onAverageOnceEvery(1.352F)
                         ),
                         List.of(

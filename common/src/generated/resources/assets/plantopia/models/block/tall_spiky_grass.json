@@ -1,7 +1,6 @@
 {
-    "parent": "plantopia:block/tinted_cross_with_overlay",
+    "parent": "minecraft:block/cross",
     "textures": {
-        "cross": "plantopia:block/tall_spiky_grass",
-        "overlay": "plantopia:block/tall_spiky_grass_overlay"
+        "cross": "plantopia:block/tall_spiky_grass"
     }
 }

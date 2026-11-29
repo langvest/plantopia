@@ -1,0 +1,6 @@
+{
+    "type": "neoforge:add_features",
+    "biomes": "#plantopia:has_feature/flower_prairie",
+    "features": "plantopia:flower_prairie",
+    "step": "vegetal_decoration"
+}

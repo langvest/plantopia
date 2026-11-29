@@ -13,8 +13,8 @@ import by.langvest.plantopia.worldgen.feature.blockplacer.PlantopiaBlockPlacer;
 import by.langvest.plantopia.worldgen.feature.blockplacer.PlantopiaGradientBlockPlacer;
 import by.langvest.plantopia.worldgen.feature.blockplacer.PlantopiaSimpleBlockPlacer;
 import by.langvest.plantopia.worldgen.feature.config.*;
-import by.langvest.plantopia.worldgen.placement.PlantopiaMultiNoiseConfig;
-import by.langvest.plantopia.worldgen.placement.PlantopiaNoiseConfig;
+import by.langvest.plantopia.worldgen.noise.special.PlantopiaBiomeNoise;
+import by.langvest.plantopia.worldgen.noise.special.PlantopiaMultiNoise;
 import by.langvest.plantopia.worldgen.util.PlantopiaThresholdType;
 import by.langvest.toolkit.collection.catalog.Catalog;
 import com.google.common.collect.Lists;
@@ -34,9 +34,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.DualNoiseProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.NoiseThresholdProvider;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import net.minecraft.world.level.material.Fluids;
@@ -595,10 +597,10 @@ public interface PlantopiaVegetationFeatures {
         PlantopiaFeatureDeclaration.builder()
             .feature(configuredFeature(PlantopiaFeatureTypes.QUAGMIRE_WATER_LEVEL, context ->
                 new PlantopiaQuagmireConfiguration(
-                    PlantopiaMultiNoiseConfig.builder()
-                        .add(PlantopiaNoiseConfig.of(0.362D, 719, 112), 1)
-                        .add(PlantopiaNoiseConfig.of(0.158D, 32, 775), 0.42)
-                        .add(PlantopiaNoiseConfig.of(0.074D, 78, 21), 0.24)
+                    PlantopiaMultiNoise.builder(PlantopiaMultiNoise.Operation.ADD)
+                        .add(PlantopiaBiomeNoise.of(0.362D, 719, 112), 1)
+                        .add(PlantopiaBiomeNoise.of(0.158D, 32, 775), 0.42)
+                        .add(PlantopiaBiomeNoise.of(0.074D, 78, 21), 0.24)
                         .build(),
                     PlantopiaThresholdType.BELOW,
                     -0.012F,
@@ -763,6 +765,76 @@ public interface PlantopiaVegetationFeatures {
         patchNameOf(PlantopiaBlocks.PINK_CLOVER_BLOSSOM),
         PlantopiaFeatureDeclaration.builder()
             .feature(radialPatch(getCloverConfig(PlantopiaBlocks.PINK_CLOVER_BLOSSOM)))
+    );
+
+    ResourceKey<ConfiguredFeature<?, ?>> GRASS_PRAIRIE = declareFeature(
+        compileNameFrom("grass", PlantopiaBiomes.PRAIRIE),
+        PlantopiaFeatureDeclaration.builder()
+            .feature(configuredFeature(PlantopiaFeatureTypes.PRAIRIE_GRASS, context ->
+                new PlantopiaPrairieGrassConfiguration(
+                    PlantopiaMultiNoise.builder(PlantopiaMultiNoise.Operation.SUBTRACT)
+                        .add(PlantopiaBiomeNoise.of(0.16D, 227, 75), 1)
+                        .add(PlantopiaBiomeNoise.of(0.13D, 614, 881), 0.75)
+                        .add(PlantopiaBiomeNoise.of(0.1D, 37, 476), 0.5)
+                        .build(),
+                    0.48F,
+                    -0.62F,
+                    0.48F,
+                    GRASS_PLANT_PREDICATE,
+                    weightedProvider(states -> states
+                        .add(PlantopiaBlocks.TALL_FLUFFY_GRASS.get().defaultBlockState(), 3)
+                        .add(PlantopiaBlocks.FLUFFY_GRASS.get().defaultBlockState(), 1)
+                    ),
+                    weightedProvider(states -> states
+                        .add(PlantopiaBlocks.TALL_SPIKY_GRASS.get().defaultBlockState(), 3)
+                        .add(PlantopiaBlocks.SPIKY_GRASS.get().defaultBlockState(), 1)
+                    ),
+                    lookupBiomes(context).getOrThrow(PlantopiaBiomeTags.ALLOWS_PRAIRIE_GRASS)
+                )
+            ))
+    );
+
+    ResourceKey<ConfiguredFeature<?, ?>> FLOWER_PRAIRIE = declareFeature(
+        compileNameFrom("flower", PlantopiaBiomes.PRAIRIE),
+        PlantopiaFeatureDeclaration.builder()
+            .feature(randomPatch(context ->
+                new RandomPatchConfiguration(
+                    64,
+                    6,
+                    2,
+                    PlacementUtils.onlyWhenEmpty(
+                        Feature.SIMPLE_BLOCK,
+                        new SimpleBlockConfiguration(
+                            new NoiseThresholdProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(0, 1.0F),
+                                0.005F,
+                                -0.8F,
+                                0.33333334F,
+                                PlantopiaBlocks.FLUFFY_DANDELION.get().defaultBlockState(),
+                                List.of(
+                                    Blocks.ORANGE_TULIP.defaultBlockState(),
+                                    Blocks.RED_TULIP.defaultBlockState(),
+                                    Blocks.PINK_TULIP.defaultBlockState(),
+                                    Blocks.WHITE_TULIP.defaultBlockState(),
+                                    PlantopiaBlocks.PINK_WILDFLOWERS.get().defaultBlockState(),
+                                    PlantopiaBlocks.RED_WILDFLOWERS.get().defaultBlockState()
+                                ),
+                                List.of(
+                                    Blocks.POPPY.defaultBlockState(),
+                                    Blocks.AZURE_BLUET.defaultBlockState(),
+                                    Blocks.OXEYE_DAISY.defaultBlockState(),
+                                    Blocks.CORNFLOWER.defaultBlockState(),
+                                    Blocks.DANDELION.defaultBlockState(),
+                                    PlantopiaBlocks.WHITE_WILDFLOWERS.get().defaultBlockState(),
+                                    PlantopiaBlocks.RED_WILDFLOWERS.get().defaultBlockState(),
+                                    PlantopiaBlocks.YELLOW_WILDFLOWERS.get().defaultBlockState()
+                                )
+                            )
+                        )
+                    )
+                ))
+            )
     );
 
     /* HELPER METHODS *************************************************************************/

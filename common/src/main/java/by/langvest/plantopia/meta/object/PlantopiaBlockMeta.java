@@ -212,7 +212,7 @@ public class PlantopiaBlockMeta extends SimpleMetaObject<Block> {
     }
 
     public boolean shouldApplyTintToParticles(BlockState state, ClientLevel level, BlockPos pos) {
-        return shouldApplyTint() && shouldTintParticles.apply(state, level, pos);
+        return shouldTintParticles.apply(state, level, pos);
     }
 
     public boolean shouldApplyTintToItem() {

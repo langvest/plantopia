@@ -8,12 +8,13 @@
                     "type": "plantopia:noise_count",
                     "activation_type": "BELOW",
                     "active_count": 8,
-                    "noise_config": {
-                        "offset_x": 43,
-                        "offset_z": 775,
-                        "scale": 0.432
-                    },
                     "noise_level": -0.4,
+                    "noise_provider": {
+                        "type": "plantopia:biome_noise",
+                        "scale": 0.432,
+                        "x_offset": 43,
+                        "z_offset": 775
+                    },
                     "passive_count": 0
                 },
                 {
@@ -29,12 +30,13 @@
                             "min_inclusive": -0.5
                         }
                     },
-                    "noise_config": {
-                        "offset_x": 43,
-                        "offset_z": 775,
-                        "scale": 0.432
-                    },
-                    "noise_level": -0.4
+                    "noise_level": -0.4,
+                    "noise_provider": {
+                        "type": "plantopia:biome_noise",
+                        "scale": 0.432,
+                        "x_offset": 43,
+                        "z_offset": 775
+                    }
                 },
                 {
                     "type": "plantopia:noise_filter",
@@ -46,12 +48,13 @@
                             "min_inclusive": -0.2
                         }
                     },
-                    "noise_config": {
-                        "offset_x": 123,
-                        "offset_z": 65,
-                        "scale": 0.046
-                    },
-                    "noise_level": -0.1
+                    "noise_level": -0.1,
+                    "noise_provider": {
+                        "type": "plantopia:biome_noise",
+                        "scale": 0.046,
+                        "x_offset": 123,
+                        "z_offset": 65
+                    }
                 }
             ],
             "if_placement": [

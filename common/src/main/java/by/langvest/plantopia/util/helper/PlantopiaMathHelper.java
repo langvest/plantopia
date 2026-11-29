@@ -1,11 +1,11 @@
 package by.langvest.plantopia.util.helper;
 
+import by.langvest.plantopia.worldgen.noise.special.PlantopiaSimpleNoise;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -172,8 +172,7 @@ public final class PlantopiaMathHelper {
 
         double distanceFalloff = Math.sqrt(distanceSq) / radius;
 
-        @SuppressWarnings("removal")
-        double noiseValue = Biome.BIOME_INFO_NOISE.getValue((double) x * frequency, (double) z * frequency, false);
+        double noiseValue = PlantopiaSimpleNoise.NOISE.getValue((double) x * frequency, (double) z * frequency, false);
         double normalizedNoise = (noiseValue + 1.0) / 2.0;
 
         return normalizedNoise > distanceFalloff;

@@ -4,7 +4,7 @@ import by.langvest.plantopia.block.PlantopiaBlocks;
 import by.langvest.plantopia.tag.PlantopiaBiomeTags;
 import by.langvest.plantopia.worldgen.biome.catalog.PlantopiaBiomes;
 import by.langvest.plantopia.worldgen.feature.catalog.PlantopiaFeatures;
-import by.langvest.plantopia.worldgen.placement.PlantopiaNoiseConfig;
+import by.langvest.plantopia.worldgen.noise.special.PlantopiaBiomeNoise;
 import by.langvest.plantopia.worldgen.placement.PlantopiaPlacementDeclaration;
 import by.langvest.plantopia.worldgen.placement.special.PlantopiaNoiseCountPlacement;
 import by.langvest.plantopia.worldgen.placement.special.PlantopiaNoiseFilter;
@@ -202,16 +202,16 @@ public interface PlantopiaMarshPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.PATCH_SWEET_FLAG)
             .modifiers(context -> {
-                var bigNoiseConfig = PlantopiaNoiseConfig.of(0.048D, 534, 22);
-                var smallNoiseConfig = PlantopiaNoiseConfig.of(0.022D, 43, 884);
-                float bigNoiseLevel = -0.26F;
-                float smallNoiseLevel = -0.1F;
+                var bigNoise = PlantopiaBiomeNoise.of(0.048D, 534, 22);
+                var smallNoise = PlantopiaBiomeNoise.of(0.022D, 43, 884);
+                float bigLevel = -0.26F;
+                float smallLevel = -0.1F;
 
                 return List.of(
-                    PlantopiaNoiseCountPlacement.below(bigNoiseConfig, bigNoiseLevel, 20),
+                    PlantopiaNoiseCountPlacement.below(bigNoise, bigLevel, 20),
                     InSquarePlacement.spread(),
-                    PlantopiaNoiseFilter.below(bigNoiseConfig, bigNoiseLevel, 0.1F),
-                    PlantopiaNoiseFilter.above(smallNoiseConfig, smallNoiseLevel, 0.15F),
+                    PlantopiaNoiseFilter.below(bigNoise, bigLevel, 0.1F),
+                    PlantopiaNoiseFilter.above(smallNoise, smallLevel, 0.15F),
                     PlacementUtils.HEIGHTMAP_TOP_SOLID,
                     WATER_PLANT_FIND_WATER,
                     WATER_PLANT_RANGE_FILTER,

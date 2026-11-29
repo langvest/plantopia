@@ -1,7 +1,7 @@
 package by.langvest.plantopia.worldgen.placement.special;
 
+import by.langvest.plantopia.worldgen.noise.special.PlantopiaNoiseProvider;
 import by.langvest.plantopia.worldgen.util.PlantopiaThresholdType;
-import by.langvest.plantopia.worldgen.placement.PlantopiaNoiseConfig;
 import by.langvest.plantopia.worldgen.placement.PlantopiaPlacementModifierTypes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -19,21 +19,21 @@ import javax.annotation.ParametersAreNonnullByDefault;
 @ParametersAreNonnullByDefault
 public class PlantopiaNoiseCountPlacement extends RepeatingPlacement {
     public static final Codec<PlantopiaNoiseCountPlacement> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-        PlantopiaNoiseConfig.CODEC.fieldOf("noise_config").forGetter(it -> it.noiseConfig),
+        PlantopiaNoiseProvider.CODEC.fieldOf("noise_provider").forGetter(it -> it.noiseProvider),
         PlantopiaThresholdType.CODEC.fieldOf("activation_type").forGetter(it -> it.activationType),
         Codec.FLOAT.fieldOf("noise_level").forGetter(it -> it.noiseLevel),
         IntProvider.codec(0, 256).fieldOf("active_count").forGetter(it -> it.activeCount),
         IntProvider.codec(0, 256).fieldOf("passive_count").forGetter(it -> it.passiveCount)
     ).apply(instance, PlantopiaNoiseCountPlacement::new));
 
-    private final PlantopiaNoiseConfig noiseConfig;
+    private final PlantopiaNoiseProvider noiseProvider;
     private final PlantopiaThresholdType activationType;
     private final float noiseLevel;
     private final IntProvider activeCount;
     private final IntProvider passiveCount;
 
-    private PlantopiaNoiseCountPlacement(PlantopiaNoiseConfig noiseConfig, PlantopiaThresholdType activationType, float noiseLevel, IntProvider activeCount, IntProvider passiveCount) {
-        this.noiseConfig = noiseConfig;
+    private PlantopiaNoiseCountPlacement(PlantopiaNoiseProvider noiseProvider, PlantopiaThresholdType activationType, float noiseLevel, IntProvider activeCount, IntProvider passiveCount) {
+        this.noiseProvider = noiseProvider;
         this.activationType = activationType;
         this.noiseLevel = noiseLevel;
         this.activeCount = activeCount;
@@ -41,43 +41,43 @@ public class PlantopiaNoiseCountPlacement extends RepeatingPlacement {
     }
 
     @Contract("_, _, _ -> new")
-    public static @NotNull PlantopiaNoiseCountPlacement below(PlantopiaNoiseConfig noiseConfig, float noiseLevel, int count) {
-        return below(noiseConfig, noiseLevel, count, 0);
+    public static @NotNull PlantopiaNoiseCountPlacement below(PlantopiaNoiseProvider noiseProvider, float noiseLevel, int count) {
+        return below(noiseProvider, noiseLevel, count, 0);
     }
 
     @Contract("_, _, _ -> new")
-    public static @NotNull PlantopiaNoiseCountPlacement below(PlantopiaNoiseConfig noiseConfig, float noiseLevel, IntProvider count) {
-        return below(noiseConfig, noiseLevel, count, ConstantInt.of(0));
+    public static @NotNull PlantopiaNoiseCountPlacement below(PlantopiaNoiseProvider noiseProvider, float noiseLevel, IntProvider count) {
+        return below(noiseProvider, noiseLevel, count, ConstantInt.of(0));
     }
 
     @Contract("_, _, _, _ -> new")
-    public static @NotNull PlantopiaNoiseCountPlacement below(PlantopiaNoiseConfig noiseConfig, float noiseLevel, int activeCount, int passiveCount) {
-        return below(noiseConfig, noiseLevel, ConstantInt.of(activeCount), ConstantInt.of(passiveCount));
+    public static @NotNull PlantopiaNoiseCountPlacement below(PlantopiaNoiseProvider noiseProvider, float noiseLevel, int activeCount, int passiveCount) {
+        return below(noiseProvider, noiseLevel, ConstantInt.of(activeCount), ConstantInt.of(passiveCount));
     }
 
     @Contract("_, _, _, _ -> new")
-    public static @NotNull PlantopiaNoiseCountPlacement below(PlantopiaNoiseConfig noiseConfig, float noiseLevel, IntProvider activeCount, IntProvider passiveCount) {
-        return new PlantopiaNoiseCountPlacement(noiseConfig, PlantopiaThresholdType.BELOW, noiseLevel, activeCount, passiveCount);
+    public static @NotNull PlantopiaNoiseCountPlacement below(PlantopiaNoiseProvider noiseProvider, float noiseLevel, IntProvider activeCount, IntProvider passiveCount) {
+        return new PlantopiaNoiseCountPlacement(noiseProvider, PlantopiaThresholdType.BELOW, noiseLevel, activeCount, passiveCount);
     }
 
     @Contract("_, _, _ -> new")
-    public static @NotNull PlantopiaNoiseCountPlacement above(PlantopiaNoiseConfig noiseConfig, float noiseLevel, int count) {
-        return above(noiseConfig, noiseLevel, count, 0);
+    public static @NotNull PlantopiaNoiseCountPlacement above(PlantopiaNoiseProvider noiseProvider, float noiseLevel, int count) {
+        return above(noiseProvider, noiseLevel, count, 0);
     }
 
     @Contract("_, _, _ -> new")
-    public static @NotNull PlantopiaNoiseCountPlacement above(PlantopiaNoiseConfig noiseConfig, float noiseLevel, IntProvider count) {
-        return above(noiseConfig, noiseLevel, count, ConstantInt.of(0));
+    public static @NotNull PlantopiaNoiseCountPlacement above(PlantopiaNoiseProvider noiseProvider, float noiseLevel, IntProvider count) {
+        return above(noiseProvider, noiseLevel, count, ConstantInt.of(0));
     }
 
     @Contract("_, _, _, _ -> new")
-    public static @NotNull PlantopiaNoiseCountPlacement above(PlantopiaNoiseConfig noiseConfig, float noiseLevel, int activeCount, int passiveCount) {
-        return above(noiseConfig, noiseLevel, ConstantInt.of(activeCount), ConstantInt.of(passiveCount));
+    public static @NotNull PlantopiaNoiseCountPlacement above(PlantopiaNoiseProvider noiseProvider, float noiseLevel, int activeCount, int passiveCount) {
+        return above(noiseProvider, noiseLevel, ConstantInt.of(activeCount), ConstantInt.of(passiveCount));
     }
 
     @Contract("_, _, _, _ -> new")
-    public static @NotNull PlantopiaNoiseCountPlacement above(PlantopiaNoiseConfig noiseConfig, float noiseLevel, IntProvider activeCount, IntProvider passiveCount) {
-        return new PlantopiaNoiseCountPlacement(noiseConfig, PlantopiaThresholdType.ABOVE, noiseLevel, activeCount, passiveCount);
+    public static @NotNull PlantopiaNoiseCountPlacement above(PlantopiaNoiseProvider noiseProvider, float noiseLevel, IntProvider activeCount, IntProvider passiveCount) {
+        return new PlantopiaNoiseCountPlacement(noiseProvider, PlantopiaThresholdType.ABOVE, noiseLevel, activeCount, passiveCount);
     }
 
     @Override
@@ -97,7 +97,7 @@ public class PlantopiaNoiseCountPlacement extends RepeatingPlacement {
     }
 
     private boolean shouldActivatePos(int x, int z) {
-        double noiseValue = noiseConfig.getValue(x, z);
+        double noiseValue = noiseProvider.getValue(x, z);
 
         if (activationType == PlantopiaThresholdType.BELOW) {
             return noiseValue < noiseLevel;

@@ -35,6 +35,7 @@ public class PlantopiaFeatureTypes {
     public static final RegistryObject<PlantopiaDeciduousTreeFeature> DECIDUOUS_TREE = registerFeatureType("deciduous_tree", () -> new PlantopiaDeciduousTreeFeature(TreeConfiguration.CODEC));
     public static final RegistryObject<PlantopiaMushroomTreeFeature> MUSHROOM_TREE = registerFeatureType("mushroom_tree", () -> new PlantopiaMushroomTreeFeature(TreeConfiguration.CODEC));
     public static final RegistryObject<PlantopiaFirTreeFeature> FIR_TREE = registerFeatureType("fir_tree", () -> new PlantopiaFirTreeFeature(PlantopiaFirTreeConfiguration.CODEC));
+    public static final RegistryObject<PlantopiaPrairieGrassFeature> PRAIRIE_GRASS = registerFeatureType("prairie_grass", () -> new PlantopiaPrairieGrassFeature(PlantopiaPrairieGrassConfiguration.CODEC));
 
     private static <C extends FeatureConfiguration, F extends Feature<C>> RegistryObject<F> registerFeatureType(String name, Supplier<F> supplier) {
         return registerFeatureType(plantopia(name), supplier);

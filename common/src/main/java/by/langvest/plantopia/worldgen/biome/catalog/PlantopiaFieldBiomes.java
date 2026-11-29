@@ -68,4 +68,28 @@ public interface PlantopiaFieldBiomes {
             .foliageColorOverride("#aacb53")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
     );
+
+    ResourceKey<Biome> PRAIRIE = declareBiome(
+        "prairie",
+        PlantopiaBiomeDeclaration.builder()
+            .applySpawn(BiomeDefaultFeatures::farmAnimals)
+            .addSpawn(MobCategory.CREATURE, EntityType.HORSE, 1, 2, 6)
+            .addSpawn(MobCategory.CREATURE, EntityType.DONKEY, 1, 1, 1)
+            .applySpawn(BiomeDefaultFeatures::commonSpawns)
+            .creatureGenerationProbability(0.07F)
+            .applyGeneration(PlantopiaOverworldBiomes::globalOverworldGeneration)
+            .applyGeneration(BiomeDefaultFeatures::addPlainGrass)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultOres)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultSoftDisks)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultFlowers)
+            .addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_GRASS_PLAIN)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultMushrooms)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
+            .hasPrecipitation(true)
+            .temperature(0.6F)
+            .downfall(0.4F)
+            .grassColorOverride("#bcc758")
+            .foliageColorOverride("#9c913b")
+            .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+    );
 }

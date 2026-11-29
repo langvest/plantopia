@@ -39,9 +39,9 @@ public class PlantopiaSeaShellBlockEntity extends BlockEntity {
     public static int generateRandomColor(RandomSource random) {
         var h = PlantopiaMathHelper.getRandomFloatInclusive(random, 0.0F, 1.0F);
         var s = PlantopiaMathHelper.getRandomFloatInclusive(random, 0.22F, 0.58F);
-        var b = PlantopiaMathHelper.getRandomFloatInclusive(random, 0.72F, 0.88F);
+        var v = PlantopiaMathHelper.getRandomFloatInclusive(random, 0.72F, 0.88F);
 
-        return PlantopiaColorHelper.hsbToInt(h, s, b);
+        return PlantopiaColorHelper.hsvToRgb(h, s, v) & 0x00FFFFFF;
     }
 
     public void setRandomColor(RandomSource random) {
