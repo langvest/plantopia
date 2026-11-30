@@ -88,7 +88,7 @@ public interface PlantopiaFieldBiomes {
             .hasPrecipitation(true)
             .temperature(0.6F)
             .downfall(0.4F)
-            .grassColorOverride("#bcc758")
+            .grassColorOverride("#c5c05d")
             .foliageColorOverride("#9c913b")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
     );

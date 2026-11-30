@@ -70,7 +70,6 @@ public interface PlantopiaMiscOverworldPlacements {
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
                 .add(PlantopiaBiomes.FIR_TAIGA)
-                .add(PlantopiaBiomes.MOSSY_CRAG)
             )
     );
 

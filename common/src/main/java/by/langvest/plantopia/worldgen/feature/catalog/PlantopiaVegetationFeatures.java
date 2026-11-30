@@ -35,11 +35,14 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
+import net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.DualNoiseProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.NoiseThresholdProvider;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
+import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.Contract;
@@ -773,11 +776,10 @@ public interface PlantopiaVegetationFeatures {
             .feature(configuredFeature(PlantopiaFeatureTypes.PRAIRIE_GRASS, context ->
                 new PlantopiaPrairieGrassConfiguration(
                     PlantopiaMultiNoise.builder(PlantopiaMultiNoise.Operation.SUBTRACT)
-                        .add(PlantopiaBiomeNoise.of(0.16D, 227, 75), 1)
-                        .add(PlantopiaBiomeNoise.of(0.13D, 614, 881), 0.75)
-                        .add(PlantopiaBiomeNoise.of(0.1D, 37, 476), 0.5)
+                        .add(PlantopiaBiomeNoise.of(0.188D, 227, 75), 1)
+                        .add(PlantopiaBiomeNoise.of(0.102D, 614, 881), 0.5)
                         .build(),
-                    0.48F,
+                    0.52F,
                     -0.62F,
                     0.48F,
                     GRASS_PLANT_PREDICATE,

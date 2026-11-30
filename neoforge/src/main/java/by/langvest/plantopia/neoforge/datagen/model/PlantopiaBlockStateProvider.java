@@ -100,8 +100,10 @@ public class PlantopiaBlockStateProvider extends BlockStateProvider {
         tinyCactusBlock(PlantopiaBlocks.FLOWERING_TINY_CACTUS.get());
         icicleBlock(PlantopiaBlocks.ICICLE.get());
         iceCrustBlock(PlantopiaBlocks.ICE_CRUST.get());
-        bushWithTintedOverlayBlock(PlantopiaBlocks.FLUFFY_GRASS.get());
-        bushWithTintedOverlayBlock(PlantopiaBlocks.TALL_FLUFFY_GRASS.get());
+        fluffyGrassBlock(PlantopiaBlocks.FLUFFY_GRASS.get());
+        fluffyGrassBlock(PlantopiaBlocks.TALL_FLUFFY_GRASS.get());
+        spikyGrassBlock(PlantopiaBlocks.SPIKY_GRASS.get());
+        spikyGrassBlock(PlantopiaBlocks.TALL_SPIKY_GRASS.get());
         hugeChanterelleBlock(PlantopiaBlocks.CHANTERELLE_BLOCK.get());
         deadwoodLeavesBlock(PlantopiaKits.DEADWOOD.leaves.get());
         birchCatkinBlock(PlantopiaBlocks.BIRCH_CATKIN.get());
@@ -749,13 +751,25 @@ public class PlantopiaBlockStateProvider extends BlockStateProvider {
         }, PlantopiaIcicleBlock.WATERLOGGED);
     }
 
-    private void bushWithTintedOverlayBlock(Block block) {
+    private void fluffyGrassBlock(Block block) {
         String baseName = nameOf(block);
 
         var plantTexture = texture(baseName);
         var overlayTexture = texture(baseName + "_overlay");
 
         var model = tintedCrossWithTintedOverlayModel(baseName, plantTexture, overlayTexture);
+
+        generatedItemModel(baseName, plantTexture, overlayTexture);
+        simpleBlock(block, model);
+    }
+
+    private void spikyGrassBlock(Block block) {
+        String baseName = nameOf(block);
+
+        var plantTexture = texture(baseName);
+        var overlayTexture = texture(baseName + "_overlay");
+
+        var model = tintedCrossWithOverlayModel(baseName, plantTexture, overlayTexture);
 
         generatedItemModel(baseName, plantTexture, overlayTexture);
         simpleBlock(block, model);

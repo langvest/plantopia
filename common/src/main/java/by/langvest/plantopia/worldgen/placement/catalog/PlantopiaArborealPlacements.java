@@ -51,7 +51,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_ASPEN_GROVE = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_ASPEN_GROVE),
-        treesDeclaration(PlantopiaFeatures.TREES_ASPEN_GROVE, PlacementUtils.countExtra(7, 0.1F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_ASPEN_GROVE, PlacementUtils.countExtra(8, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.ASPEN_GROVE)
             )
@@ -67,7 +67,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_SNOWY_ASPEN_GROVE = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_SNOWY_ASPEN_GROVE),
-        treesDeclaration(PlantopiaFeatures.TREES_SNOWY_ASPEN_GROVE, PlacementUtils.countExtra(7, 0.1F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_SNOWY_ASPEN_GROVE, PlacementUtils.countExtra(8, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE)
             )
@@ -209,6 +209,14 @@ public interface PlantopiaArborealPlacements {
         treesDeclaration(PlantopiaFeatures.TREES_FIR_TAIGA, PlacementUtils.countExtra(8, 0.2F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.SNOWY_FIR_TAIGA)
+            )
+    );
+
+    ResourceKey<PlacedFeature> TREES_PRAIRIE = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.TREES_PRAIRIE),
+        treesDeclaration(PlantopiaFeatures.TREES_PRAIRIE, PlacementUtils.countExtra(0, 0.05F, 1))
+            .biomes(biomes -> biomes
+                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
 }

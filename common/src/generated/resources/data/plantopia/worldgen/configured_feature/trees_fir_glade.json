@@ -9,6 +9,10 @@
             },
             {
                 "chance": 0.25,
+                "feature": "plantopia:tall_fir_checked"
+            },
+            {
+                "chance": 0.25,
                 "feature": "minecraft:oak_bees_0002"
             },
             {

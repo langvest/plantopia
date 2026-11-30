@@ -52,7 +52,7 @@ public interface PlantopiaForestBiomes {
             .hasPrecipitation(true)
             .temperature(0.5F)
             .downfall(0.8F)
-            .grassColorOverride("#86ac4e")
+            .grassColorOverride("#87ac52")
             .foliageColorOverride("#80a434")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
@@ -75,10 +75,8 @@ public interface PlantopiaForestBiomes {
             .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
             .applyGeneration(BiomeDefaultFeatures::addCommonBerryBushes)
             .hasPrecipitation(true)
-            .temperature(0.5F)
+            .temperature(0.25F)
             .downfall(0.8F)
-            .grassColorOverride("#79b178")
-            .foliageColorOverride("#5fa060")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
     );
@@ -305,8 +303,6 @@ public interface PlantopiaForestBiomes {
             .hasPrecipitation(true)
             .temperature(0.5F)
             .downfall(0.8F)
-            .grassColorOverride("#83BB6D")
-            .foliageColorOverride("#6cab53")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_MEADOW))
     );
@@ -411,10 +407,8 @@ public interface PlantopiaForestBiomes {
             .applyIf(isGlade, builder -> builder.applyGeneration(BiomeDefaultFeatures::addRareBerryBushes))
             .applyIf(!isGlade, builder -> builder.applyGeneration(BiomeDefaultFeatures::addCommonBerryBushes))
             .hasPrecipitation(true)
-            .temperature(0.45F)
-            .downfall(0.5F)
-            .grassColorOverride("#79b182")
-            .foliageColorOverride("#5da46a")
+            .temperature(0.25F)
+            .downfall(0.85F)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST));
     }

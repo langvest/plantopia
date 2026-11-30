@@ -1,10 +1,10 @@
 {
     "type": "minecraft:random_selector",
     "config": {
-        "default": "minecraft:spruce_checked",
+        "default": "minecraft:oak_bees_0002",
         "features": [
             {
-                "chance": 0.13333334,
+                "chance": 0.15,
                 "feature": "plantopia:yellow_maple_bees_0002_litter_055"
             },
             {
@@ -12,24 +12,24 @@
                 "feature": "plantopia:lush_yellow_maple_bees_0002_litter_055"
             },
             {
-                "chance": 0.35,
-                "feature": "minecraft:pine_checked"
-            },
-            {
-                "chance": 0.33333334,
-                "feature": "minecraft:oak_bees_0002"
-            },
-            {
-                "chance": 0.3,
-                "feature": "plantopia:tall_spruce_checked"
+                "chance": 0.1,
+                "feature": "minecraft:fancy_oak_bees_0002"
             },
             {
                 "chance": 0.15,
+                "feature": "minecraft:pine_checked"
+            },
+            {
+                "chance": 0.15,
+                "feature": "minecraft:spruce_checked"
+            },
+            {
+                "chance": 0.1333334,
                 "feature": "plantopia:tall_oak_bees_0002"
             },
             {
-                "chance": 0.1,
-                "feature": "minecraft:fancy_oak_bees_0002"
+                "chance": 0.1333334,
+                "feature": "plantopia:tall_spruce_checked"
             }
         ]
     }

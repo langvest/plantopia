@@ -124,11 +124,7 @@ public interface PlantopiaVegetationPlacements {
             })
             .biomes(biomes -> biomes
                 .add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS)
-                .addTag(BiomeTags.IS_SAVANNA)
                 .addTag(PlantopiaBiomeTags.IS_MARSH)
-                .apply(PlantopiaPlacementUtils::addVanillaMountainBiomes)
-                .add(PlantopiaBiomes.ASPEN_CLEARING)
-                .add(PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PRAIRIE)
             )
     );
@@ -338,7 +334,7 @@ public interface PlantopiaVegetationPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.PATCH_SPIKY_GRASS)
             .modifiers(context -> List.of(
-                PlantopiaRarityFilter.onAverageOnceEvery(5.32F, 6.64F),
+                PlantopiaRarityFilter.onAverageOnceEvery(2.16F, 4.32F),
                 CountPlacement.of(weightedListInt(values -> values
                     .add(ConstantInt.of(1), 3)
                     .add(ConstantInt.of(2), 2)
@@ -350,7 +346,6 @@ public interface PlantopiaVegetationPlacements {
             ))
             .biomes(biomes -> biomes
                 .addTag(BiomeTags.IS_SAVANNA)
-                .add(PlantopiaBiomes.POPPY_FIELDS)
             )
     );
 
@@ -709,7 +704,7 @@ public interface PlantopiaVegetationPlacements {
             ))
             .biomes(biomes -> biomes
                 .add(Biomes.SNOWY_TAIGA)
-                .add(PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA)
+                .add(PlantopiaBiomes.SNOWY_FIR_TAIGA)
             )
     );
 
@@ -925,7 +920,7 @@ public interface PlantopiaVegetationPlacements {
             ))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.RUBY_WOODS)
-                .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.FIR_TAIGA)
             )
     );
 
@@ -942,6 +937,7 @@ public interface PlantopiaVegetationPlacements {
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.ASPEN_CLEARING)
                 .add(PlantopiaBiomes.FIR_GLADE)
+//                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
 

@@ -1,7 +1,7 @@
 {
     "type": "plantopia:prairie_grass",
     "config": {
-        "above_noise_level": 0.48,
+        "above_noise_level": 0.52,
         "above_provider": {
             "type": "minecraft:weighted_state_provider",
             "entries": [
@@ -65,7 +65,7 @@
                 {
                     "provider": {
                         "type": "plantopia:biome_noise",
-                        "scale": 0.16,
+                        "scale": 0.188,
                         "x_offset": 227,
                         "z_offset": 75
                     },
@@ -74,18 +74,9 @@
                 {
                     "provider": {
                         "type": "plantopia:biome_noise",
-                        "scale": 0.13,
+                        "scale": 0.102,
                         "x_offset": 614,
                         "z_offset": 881
-                    },
-                    "weight": 0.75
-                },
-                {
-                    "provider": {
-                        "type": "plantopia:biome_noise",
-                        "scale": 0.1,
-                        "x_offset": 37,
-                        "z_offset": 476
                     },
                     "weight": 0.5
                 }
