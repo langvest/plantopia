@@ -52,7 +52,7 @@ public interface PlantopiaVegetationPlacements {
             ))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.SEASONAL_FOREST)
-                .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
             )
     );
@@ -70,7 +70,7 @@ public interface PlantopiaVegetationPlacements {
             .biomes(biomes -> biomes
                 .add(Biomes.TAIGA, Biomes.SNOWY_TAIGA, Biomes.WINDSWEPT_FOREST)
                 .add(PlantopiaBiomes.RUBY_WOODS)
-                .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SNOWY_ASPEN_FOREST, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
                 .add(PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA)
@@ -242,7 +242,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.LAVENDER_FIELDS, PlantopiaBiomes.POPPY_FIELDS)
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.RUBY_WOODS, PlantopiaBiomes.AMBER_THICKET)
                 .add(PlantopiaBiomes.SANDY_RIVER, PlantopiaBiomes.MUDDY_RIVER)
-                .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.FEN)
@@ -269,7 +269,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(Biomes.FROZEN_RIVER)
                 .add(Biomes.SNOWY_PLAINS)
                 .add(Biomes.GROVE, Biomes.SNOWY_TAIGA, Biomes.SNOWY_BEACH)
-                .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SNOWY_ASPEN_FOREST, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA)
             )
     );
@@ -310,7 +310,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA)
                 .add(PlantopiaBiomes.SEASONAL_FOREST, PlantopiaBiomes.SEASONAL_DARK_FOREST)
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.AMBER_THICKET)
-                .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
             )
     );
 
@@ -366,7 +366,7 @@ public interface PlantopiaVegetationPlacements {
     );
 
     ResourceKey<PlacedFeature> PATCH_TANSY_ASPEN_GROVE = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.PATCH_TANSY, PlantopiaBiomes.ASPEN_GROVE),
+        compileNameFrom(PlantopiaFeatures.PATCH_TANSY, PlantopiaBiomes.SEASONAL_ASPEN_FOREST),
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.PATCH_TANSY)
             .modifiers(context -> {
@@ -396,7 +396,7 @@ public interface PlantopiaVegetationPlacements {
                 );
             })
             .biomes(biomes -> biomes
-                .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
             )
     );
 
@@ -490,7 +490,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS)
                 .add(Biomes.DARK_FOREST, Biomes.FLOWER_FOREST)
                 .add(PlantopiaBiomes.SEASONAL_DARK_FOREST, PlantopiaBiomes.SEASONAL_FOREST)
-                .add(PlantopiaBiomes.ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE)
             )
@@ -509,7 +509,7 @@ public interface PlantopiaVegetationPlacements {
             .biomes(biomes -> biomes
                 .add(Biomes.WINDSWEPT_FOREST)
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.RUBY_WOODS, PlantopiaBiomes.AMBER_THICKET)
-                .add(PlantopiaBiomes.ASPEN_GROVE)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST)
                 .add(PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.FIR_TAIGA)
                 .add(PlantopiaBiomes.FIR_GLADE)
@@ -575,7 +575,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.SEASONAL_DARK_FOREST, PlantopiaBiomes.SEASONAL_FOREST)
                 .add(PlantopiaBiomes.LAVENDER_FIELDS, PlantopiaBiomes.POPPY_FIELDS)
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.AMBER_THICKET)
-                .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
@@ -935,7 +935,7 @@ public interface PlantopiaVegetationPlacements {
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
-                .add(PlantopiaBiomes.ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.FIR_GLADE)
 //                .add(PlantopiaBiomes.PRAIRIE)
             )
@@ -953,7 +953,7 @@ public interface PlantopiaVegetationPlacements {
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
-                .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
             )
     );
 
@@ -979,7 +979,7 @@ public interface PlantopiaVegetationPlacements {
                 .addTag(BiomeTags.IS_SAVANNA)
                 .add(PlantopiaBiomes.SEASONAL_DARK_FOREST, PlantopiaBiomes.SEASONAL_FOREST)
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.RUBY_WOODS, PlantopiaBiomes.AMBER_THICKET)
-                .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_GROVE)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SNOWY_ASPEN_FOREST)
                 .add(PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.FIR_TAIGA)
                 .add(PlantopiaBiomes.SNOWY_FIR_TAIGA)
@@ -1074,7 +1074,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.SEASONAL_DARK_FOREST)
                 .add(PlantopiaBiomes.LAVENDER_FIELDS, PlantopiaBiomes.POPPY_FIELDS)
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.RUBY_WOODS, PlantopiaBiomes.AMBER_THICKET)
-                .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)

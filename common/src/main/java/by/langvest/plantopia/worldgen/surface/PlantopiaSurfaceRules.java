@@ -127,7 +127,7 @@ public class PlantopiaSurfaceRules {
                         )
                     ),
                     ifTrue(
-                        isBiome(PlantopiaBiomes.ASPEN_GROVE),
+                        isBiome(PlantopiaBiomes.SEASONAL_ASPEN_FOREST),
                         ifTrue(
                             noiseCondition(PlantopiaNoises.ROTTED_DIRT, 0.2D),
                             rottedDirt

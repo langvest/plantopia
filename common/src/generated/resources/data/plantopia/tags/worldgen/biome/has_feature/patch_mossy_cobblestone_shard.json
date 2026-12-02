@@ -4,8 +4,8 @@
         "minecraft:mangrove_swamp",
         "minecraft:swamp",
         "minecraft:warm_ocean",
-        "plantopia:aspen_clearing",
-        "plantopia:aspen_grove",
-        "plantopia:muddy_river"
+        "plantopia:muddy_river",
+        "plantopia:seasonal_aspen_clearing",
+        "plantopia:seasonal_aspen_forest"
     ]
 }

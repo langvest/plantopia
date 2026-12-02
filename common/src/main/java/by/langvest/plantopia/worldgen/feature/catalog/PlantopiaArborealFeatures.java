@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration;
-import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -139,8 +138,8 @@ public interface PlantopiaArborealFeatures {
             }))
     );
 
-    ResourceKey<ConfiguredFeature<?, ?>> TREES_ASPEN_GROVE = declareFeature(
-        compileNameFrom(TREES, PlantopiaBiomes.ASPEN_GROVE),
+    ResourceKey<ConfiguredFeature<?, ?>> TREES_SEASONAL_ASPEN_FOREST = declareFeature(
+        compileNameFrom(TREES, PlantopiaBiomes.SEASONAL_ASPEN_FOREST),
         PlantopiaFeatureDeclaration.builder()
             .feature(randomSelector(context -> {
                 var placements = lookupPlacements(context);
@@ -156,8 +155,8 @@ public interface PlantopiaArborealFeatures {
             }))
     );
 
-    ResourceKey<ConfiguredFeature<?, ?>> TREES_ASPEN_CLEARING = declareFeature(
-        compileNameFrom(TREES, PlantopiaBiomes.ASPEN_CLEARING),
+    ResourceKey<ConfiguredFeature<?, ?>> TREES_SEASONAL_ASPEN_CLEARING = declareFeature(
+        compileNameFrom(TREES, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING),
         PlantopiaFeatureDeclaration.builder()
             .feature(randomSelector(context -> {
                 var placements = lookupPlacements(context);
@@ -174,8 +173,8 @@ public interface PlantopiaArborealFeatures {
             }))
     );
 
-    ResourceKey<ConfiguredFeature<?, ?>> TREES_SNOWY_ASPEN_GROVE = declareFeature(
-        compileNameFrom(TREES, PlantopiaBiomes.SNOWY_ASPEN_GROVE),
+    ResourceKey<ConfiguredFeature<?, ?>> TREES_SNOWY_ASPEN_FOREST = declareFeature(
+        compileNameFrom(TREES, PlantopiaBiomes.SNOWY_ASPEN_FOREST),
         PlantopiaFeatureDeclaration.builder()
             .feature(randomSelector(context -> {
                 var placements = lookupPlacements(context);

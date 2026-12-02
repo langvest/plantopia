@@ -4,9 +4,9 @@
         "minecraft:old_growth_pine_taiga",
         "minecraft:old_growth_spruce_taiga",
         "plantopia:amber_thicket",
-        "plantopia:aspen_clearing",
-        "plantopia:aspen_grove",
         "plantopia:boreal_forest",
+        "plantopia:seasonal_aspen_clearing",
+        "plantopia:seasonal_aspen_forest",
         "plantopia:seasonal_dark_forest",
         "plantopia:seasonal_forest"
     ]

@@ -127,9 +127,9 @@ public class PlantopiaPrimaryOverworldRegion extends PlantopiaRegion {
 
     @SuppressWarnings("unchecked")
     protected final ResourceKey<Biome>[][] PLANTOPIA_MIDDLE_ALTERNATE_BIOMES = new ResourceKey[][]{
-        { null, null, PlantopiaBiomes.SNOWY_ASPEN_CLEARING, PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_FIR_TAIGA },
+        { null, null, PlantopiaBiomes.SNOWY_ASPEN_CLEARING, PlantopiaBiomes.SNOWY_ASPEN_FOREST, PlantopiaBiomes.SNOWY_FIR_TAIGA },
         { null, null, null, PlantopiaBiomes.RUBY_WOODS, PlantopiaBiomes.FIR_TAIGA },
-        { PlantopiaBiomes.LAVENDER_FIELDS, null, PlantopiaBiomes.ASPEN_CLEARING, PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.AMBER_THICKET },
+        { PlantopiaBiomes.LAVENDER_FIELDS, null, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING, PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.AMBER_THICKET },
         { PlantopiaBiomes.POPPY_FIELDS, null, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST, null, null },
         { null, null, null, null, null }
     };

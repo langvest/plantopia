@@ -2,11 +2,11 @@
     "values": [
         "minecraft:windswept_forest",
         "plantopia:amber_thicket",
-        "plantopia:aspen_grove",
         "plantopia:boreal_forest",
         "plantopia:fir_glade",
         "plantopia:fir_taiga",
         "plantopia:old_growth_oak_forest",
-        "plantopia:ruby_woods"
+        "plantopia:ruby_woods",
+        "plantopia:seasonal_aspen_forest"
     ]
 }

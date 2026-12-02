@@ -51,7 +51,7 @@ public interface PlantopiaMiscOverworldPlacements {
             ))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.RUBY_WOODS)
-                .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SNOWY_ASPEN_FOREST, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
             )
     );
 
@@ -68,7 +68,7 @@ public interface PlantopiaMiscOverworldPlacements {
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
-                .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.FIR_TAIGA)
             )
     );
@@ -168,7 +168,7 @@ public interface PlantopiaMiscOverworldPlacements {
                 .add(PlantopiaBiomes.SEASONAL_DARK_FOREST, PlantopiaBiomes.SEASONAL_FOREST)
                 .add(PlantopiaBiomes.LAVENDER_FIELDS, PlantopiaBiomes.POPPY_FIELDS)
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.RUBY_WOODS, PlantopiaBiomes.AMBER_THICKET)
-                .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SNOWY_ASPEN_FOREST, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
@@ -191,7 +191,7 @@ public interface PlantopiaMiscOverworldPlacements {
             .biomes(biomes -> biomes
                 .add(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN)
                 .add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP)
-                .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.MUDDY_RIVER)
             )
     );

@@ -154,8 +154,8 @@ public interface PlantopiaForestBiomes {
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
     );
 
-    ResourceKey<Biome> ASPEN_GROVE = declareBiome(
-        "aspen_grove",
+    ResourceKey<Biome> SEASONAL_ASPEN_FOREST = declareBiome(
+        "seasonal_aspen_forest",
         PlantopiaBiomeDeclaration.builder()
             .applySpawn(BiomeDefaultFeatures::farmAnimals)
             .addSpawn(MobCategory.CREATURE, EntityType.RABBIT, 4, 2, 3)
@@ -173,13 +173,13 @@ public interface PlantopiaForestBiomes {
             .hasPrecipitation(true)
             .temperature(0.5F)
             .downfall(0.8F)
-            .apply(PlantopiaForestBiomes::aspenGroveColors)
+            .apply(PlantopiaForestBiomes::seasonalAspenForestColors)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
     );
 
-    ResourceKey<Biome> ASPEN_CLEARING = declareBiome(
-        "aspen_clearing",
+    ResourceKey<Biome> SEASONAL_ASPEN_CLEARING = declareBiome(
+        "seasonal_aspen_clearing",
         PlantopiaBiomeDeclaration.builder()
             .applySpawn(BiomeDefaultFeatures::plainsSpawns)
             .applyGeneration(PlantopiaOverworldBiomes::globalOverworldGeneration)
@@ -193,12 +193,12 @@ public interface PlantopiaForestBiomes {
             .hasPrecipitation(true)
             .temperature(0.5F)
             .downfall(0.8F)
-            .apply(PlantopiaForestBiomes::aspenGroveColors)
+            .apply(PlantopiaForestBiomes::seasonalAspenForestColors)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
     );
 
-    ResourceKey<Biome> SNOWY_ASPEN_GROVE = declareBiome(
-        "snowy_aspen_grove",
+    ResourceKey<Biome> SNOWY_ASPEN_FOREST = declareBiome(
+        "snowy_aspen_forest",
         PlantopiaBiomeDeclaration.builder()
             .applySpawn(BiomeDefaultFeatures::farmAnimals)
             .addSpawn(MobCategory.CREATURE, EntityType.WOLF, 8, 4, 4)
@@ -217,7 +217,7 @@ public interface PlantopiaForestBiomes {
             .hasPrecipitation(true)
             .temperature(-0.5F)
             .downfall(0.4F)
-            .apply(PlantopiaForestBiomes::snowyAspenGroveColors)
+            .apply(PlantopiaForestBiomes::snowyAspenForestColors)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
     );
@@ -237,7 +237,7 @@ public interface PlantopiaForestBiomes {
             .hasPrecipitation(true)
             .temperature(-0.5F)
             .downfall(0.4F)
-            .apply(PlantopiaForestBiomes::snowyAspenGroveColors)
+            .apply(PlantopiaForestBiomes::snowyAspenForestColors)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
     );
 
@@ -377,11 +377,11 @@ public interface PlantopiaForestBiomes {
 
     /* HELPER METHODS *******************************************************/
 
-    static void aspenGroveColors(PlantopiaBiomeDeclaration.Builder builder) {
+    static void seasonalAspenForestColors(PlantopiaBiomeDeclaration.Builder builder) {
         builder.grassColorOverride("#d2b24c").foliageColorOverride("#c0a63e");
     }
 
-    static void snowyAspenGroveColors(PlantopiaBiomeDeclaration.Builder builder) {
+    static void snowyAspenForestColors(PlantopiaBiomeDeclaration.Builder builder) {
         builder.grassColorOverride("#c06459").foliageColorOverride("#b3795a");
     }
 

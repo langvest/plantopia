@@ -1,9 +1,9 @@
 {
     "values": [
-        "plantopia:aspen_clearing",
-        "plantopia:aspen_grove",
         "plantopia:fir_glade",
         "plantopia:fir_taiga",
+        "plantopia:seasonal_aspen_clearing",
+        "plantopia:seasonal_aspen_forest",
         "plantopia:seasonal_forest"
     ]
 }

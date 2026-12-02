@@ -49,27 +49,27 @@ public interface PlantopiaArborealPlacements {
             )
     );
 
-    ResourceKey<PlacedFeature> TREES_ASPEN_GROVE = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.TREES_ASPEN_GROVE),
-        treesDeclaration(PlantopiaFeatures.TREES_ASPEN_GROVE, PlacementUtils.countExtra(8, 0.1F, 1))
+    ResourceKey<PlacedFeature> TREES_SEASONAL_ASPEN_FOREST = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.TREES_SEASONAL_ASPEN_FOREST),
+        treesDeclaration(PlantopiaFeatures.TREES_SEASONAL_ASPEN_FOREST, PlacementUtils.countExtra(8, 0.1F, 1))
             .biomes(biomes -> biomes
-                .add(PlantopiaBiomes.ASPEN_GROVE)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST)
             )
     );
 
-    ResourceKey<PlacedFeature> TREES_ASPEN_CLEARING = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.TREES_ASPEN_CLEARING),
-        treesDeclaration(PlantopiaFeatures.TREES_ASPEN_CLEARING, PlacementUtils.countExtra(2, 0.1F, 1))
+    ResourceKey<PlacedFeature> TREES_SEASONAL_ASPEN_CLEARING = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.TREES_SEASONAL_ASPEN_CLEARING),
+        treesDeclaration(PlantopiaFeatures.TREES_SEASONAL_ASPEN_CLEARING, PlacementUtils.countExtra(2, 0.1F, 1))
             .biomes(biomes -> biomes
-                .add(PlantopiaBiomes.ASPEN_CLEARING)
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
             )
     );
 
-    ResourceKey<PlacedFeature> TREES_SNOWY_ASPEN_GROVE = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.TREES_SNOWY_ASPEN_GROVE),
-        treesDeclaration(PlantopiaFeatures.TREES_SNOWY_ASPEN_GROVE, PlacementUtils.countExtra(8, 0.1F, 1))
+    ResourceKey<PlacedFeature> TREES_SNOWY_ASPEN_FOREST = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.TREES_SNOWY_ASPEN_FOREST),
+        treesDeclaration(PlantopiaFeatures.TREES_SNOWY_ASPEN_FOREST, PlacementUtils.countExtra(8, 0.1F, 1))
             .biomes(biomes -> biomes
-                .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE)
+                .add(PlantopiaBiomes.SNOWY_ASPEN_FOREST)
             )
     );
 
