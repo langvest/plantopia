@@ -64,16 +64,16 @@ public class PlantopiaMapleKit extends PlantopiaAbstractTreeKit {
         this.stuff = new PlantopiaTreeStuffKit(baseName, woodType, config);
     }
 
-    protected static @NotNull PlantopiaMapleWorldgenKit createWorldgenKit(String colorPrefix, String baseName) {
+    protected static @NotNull PlantopiaMapleWorldgenKit createWorldgenKit(String prefix, String baseName) {
         var supposedLog = PlantopiaBlocks.supposeBlock(baseName + "_log");
-        var supposedLeaves = PlantopiaBlocks.supposeBlock(colorPrefix + baseName + "_leaves");
-        var supposedSapling = PlantopiaBlocks.supposeBlock(colorPrefix + baseName + "_sapling");
+        var supposedLeaves = PlantopiaBlocks.supposeBlock(prefix + baseName + "_leaves");
+        var supposedSapling = PlantopiaBlocks.supposeBlock(prefix + baseName + "_sapling");
         var supposedBalk = PlantopiaBlocks.supposeBlock(baseName + "_balk");
         var supposedStub = PlantopiaBlocks.supposeBlock(baseName + "_stub");
-        var leafLitterPlacement = PlantopiaPlacementUtils.createKey("patch_" + colorPrefix + "leaf_litter_checked");
+        var leafLitterPlacement = PlantopiaPlacementUtils.createKey("patch_" + prefix + "leaf_litter_checked");
 
         return new PlantopiaMapleWorldgenKit(
-            colorPrefix + baseName,
+            prefix + baseName,
             supposedLog,
             supposedLeaves,
             supposedSapling,

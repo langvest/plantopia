@@ -954,7 +954,6 @@ public interface PlantopiaVegetationPlacements {
             ))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.ASPEN_GROVE, PlantopiaBiomes.ASPEN_CLEARING)
-                .add(PlantopiaBiomes.SNOWY_ASPEN_GROVE, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
             )
     );
 
@@ -1002,6 +1001,7 @@ public interface PlantopiaVegetationPlacements {
             .biomes(biomes -> biomes
                 .add(Biomes.SNOWY_PLAINS)
                 .add(PlantopiaBiomes.SNOWY_FIR_GLADE)
+                .add(PlantopiaBiomes.FIR_GLADE)
             )
     );
 

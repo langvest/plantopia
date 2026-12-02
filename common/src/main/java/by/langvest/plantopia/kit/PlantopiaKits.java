@@ -4,6 +4,7 @@ import by.langvest.plantopia.Plantopia;
 import by.langvest.plantopia.kit.config.PlantopiaTreeKitConfiguration;
 import by.langvest.plantopia.kit.special.PlantopiaExtraVanillaTreeKit;
 import by.langvest.plantopia.kit.special.PlantopiaExtraVanillaBirchTreeKit;
+import by.langvest.plantopia.kit.tree.aspen.PlantopiaAspenKit;
 import by.langvest.plantopia.kit.tree.deadwood.PlantopiaDeadwoodKit;
 import by.langvest.plantopia.kit.tree.fir.PlantopiaFirKit;
 import by.langvest.plantopia.kit.tree.jacaranda.PlantopiaJacarandaKit;
@@ -117,6 +118,14 @@ public class PlantopiaKits {
         PlantopiaTreeKitConfiguration.builder()
             .mapColors(MapColor.WOOD, MapColor.PODZOL)
             .orderType(PlantopiaOrderType.MAPLE)
+            .build()
+    );
+
+    public static final PlantopiaAspenKit ASPEN = new PlantopiaAspenKit(
+        "aspen",
+        PlantopiaTreeKitConfiguration.builder()
+            .mapColors(MapColor.SAND, MapColor.QUARTZ)
+            .orderType(PlantopiaOrderType.ASPEN)
             .build()
     );
 

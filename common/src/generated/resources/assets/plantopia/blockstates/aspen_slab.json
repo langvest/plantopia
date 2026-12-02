@@ -1,0 +1,13 @@
+{
+    "variants": {
+        "type=bottom": {
+            "model": "plantopia:block/aspen_slab"
+        },
+        "type=double": {
+            "model": "plantopia:block/aspen_planks"
+        },
+        "type=top": {
+            "model": "plantopia:block/aspen_slab_top"
+        }
+    }
+}

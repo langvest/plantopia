@@ -3,20 +3,6 @@
     "config": {
         "decorators": [
             {
-                "type": "plantopia:alter_base_log",
-                "provider": {
-                    "type": "minecraft:simple_state_provider",
-                    "state": {
-                        "Name": "plantopia:birch_base_balk",
-                        "Properties": {
-                            "facing": "up",
-                            "persistent": "true",
-                            "waterlogged": "false"
-                        }
-                    }
-                }
-            },
-            {
                 "type": "plantopia:branch",
                 "entries": [
                     {
@@ -25,7 +11,7 @@
                             "entries": [
                                 {
                                     "data": {
-                                        "Name": "plantopia:birch_stub",
+                                        "Name": "plantopia:aspen_stub",
                                         "Properties": {
                                             "facing": "up",
                                             "persistent": "false",
@@ -139,7 +125,7 @@
         "trunk_provider": {
             "type": "minecraft:simple_state_provider",
             "state": {
-                "Name": "plantopia:birch_balk",
+                "Name": "plantopia:aspen_balk",
                 "Properties": {
                     "down": "true",
                     "east": "false",

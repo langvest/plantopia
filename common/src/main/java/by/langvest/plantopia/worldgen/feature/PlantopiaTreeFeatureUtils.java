@@ -55,29 +55,45 @@ public final class PlantopiaTreeFeatureUtils {
     public static final Supplier<TreeDecorator> UPWARD_PINE_CONE_DECORATOR_00033 = () -> new PlantopiaFruitDecorator(1.0F, CHANCE_00033, simpleProvider(PlantopiaPineconeBlock.getStateForDirection(Direction.UP)), Direction.UP);
     public static final Supplier<TreeDecorator> UPWARD_PINE_CONE_DECORATOR_00055 = () -> new PlantopiaFruitDecorator(1.0F, CHANCE_00055, simpleProvider(PlantopiaPineconeBlock.getStateForDirection(Direction.UP)), Direction.UP);
 
-    public static final Supplier<TreeDecorator> BIRCH_BRANCH_DECORATOR_008 = () -> PlantopiaBranchDecorator.builder(CHANCE_008, 1)
+    public static final Supplier<TreeDecorator> ASPEN_BRANCH_DECORATOR_008 = () -> PlantopiaBranchDecorator.builder(CHANCE_008, 1)
         .add(PlantopiaIntProportion.fixed(5), weightedProvider(states -> states
-            .add(PlantopiaKits.BIRCH.plant.balk.get().defaultBlockState(), 3)
-            .add(PlantopiaKits.BIRCH.plant.stub.get().defaultBlockState(), 2)
+            .add(PlantopiaKits.ASPEN.plant.balk.get().defaultBlockState(), 3)
+            .add(PlantopiaKits.ASPEN.plant.stub.get().defaultBlockState(), 2)
         ))
-        .add(PlantopiaIntProportion.fixed(4), simpleProvider(PlantopiaKits.BIRCH.plant.stub.get()))
+        .add(PlantopiaIntProportion.fixed(4), simpleProvider(PlantopiaKits.ASPEN.plant.stub.get()))
         .build();
 
-    public static final Supplier<TreeDecorator> SUPER_BIRCH_BRANCH_DECORATOR_0075 = () -> PlantopiaBranchDecorator.builder(CHANCE_0075, 1)
-        .add(PlantopiaIntProportion.relative(0.6F, 5), weightedProvider(states -> states
-            .add(PlantopiaKits.BIRCH.plant.balk.get().defaultBlockState(), 3)
-            .add(PlantopiaKits.BIRCH.plant.stub.get().defaultBlockState(), 1)
-        ))
-        .add(PlantopiaIntProportion.relative(0.45F, 4), simpleProvider(PlantopiaKits.BIRCH.plant.stub.get()))
-        .build();
-
-    public static final Supplier<TreeDecorator> THIN_BIRCH_BRANCH_DECORATOR_01 = () -> PlantopiaBranchDecorator.builder(CHANCE_01, 1)
+    public static final Supplier<TreeDecorator> THIN_ASPEN_BRANCH_DECORATOR_01 = () -> PlantopiaBranchDecorator.builder(CHANCE_01, 1)
         .add(PlantopiaIntProportion.fixed(5), weightedProvider(states -> states
-            .add(PlantopiaKits.BIRCH.plant.stub.get().defaultBlockState(), 3)
+            .add(PlantopiaKits.ASPEN.plant.stub.get().defaultBlockState(), 3)
             .add(Blocks.AIR.defaultBlockState(), 2)
         ))
         .add(PlantopiaIntProportion.fixed(4), simpleProvider(Blocks.AIR))
         .build();
+
+//    public static final Supplier<TreeDecorator> BIRCH_BRANCH_DECORATOR_008 = () -> PlantopiaBranchDecorator.builder(CHANCE_008, 1)
+//        .add(PlantopiaIntProportion.fixed(5), weightedProvider(states -> states
+//            .add(PlantopiaKits.BIRCH.plant.balk.get().defaultBlockState(), 3)
+//            .add(PlantopiaKits.BIRCH.plant.stub.get().defaultBlockState(), 2)
+//        ))
+//        .add(PlantopiaIntProportion.fixed(4), simpleProvider(PlantopiaKits.BIRCH.plant.stub.get()))
+//        .build();
+//
+//    public static final Supplier<TreeDecorator> SUPER_BIRCH_BRANCH_DECORATOR_0075 = () -> PlantopiaBranchDecorator.builder(CHANCE_0075, 1)
+//        .add(PlantopiaIntProportion.relative(0.6F, 5), weightedProvider(states -> states
+//            .add(PlantopiaKits.BIRCH.plant.balk.get().defaultBlockState(), 3)
+//            .add(PlantopiaKits.BIRCH.plant.stub.get().defaultBlockState(), 1)
+//        ))
+//        .add(PlantopiaIntProportion.relative(0.45F, 4), simpleProvider(PlantopiaKits.BIRCH.plant.stub.get()))
+//        .build();
+//
+//    public static final Supplier<TreeDecorator> THIN_BIRCH_BRANCH_DECORATOR_01 = () -> PlantopiaBranchDecorator.builder(CHANCE_01, 1)
+//        .add(PlantopiaIntProportion.fixed(5), weightedProvider(states -> states
+//            .add(PlantopiaKits.BIRCH.plant.stub.get().defaultBlockState(), 3)
+//            .add(Blocks.AIR.defaultBlockState(), 2)
+//        ))
+//        .add(PlantopiaIntProportion.fixed(4), simpleProvider(Blocks.AIR))
+//        .build();
 
     public static final Supplier<TreeDecorator> THIN_BIRCH_BRANCH_DECORATOR_0075 = () -> PlantopiaBranchDecorator.builder(CHANCE_0075, 1)
         .add(PlantopiaIntProportion.relative(0.6F, 5), weightedProvider(states -> states

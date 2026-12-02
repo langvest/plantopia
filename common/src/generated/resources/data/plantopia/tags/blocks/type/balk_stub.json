@@ -1,6 +1,7 @@
 {
     "values": [
         "plantopia:acacia_stub",
+        "plantopia:aspen_stub",
         "plantopia:birch_base_stub",
         "plantopia:birch_stub",
         "plantopia:cherry_stub",
@@ -14,6 +15,7 @@
         "plantopia:oak_stub",
         "plantopia:spruce_stub",
         "plantopia:stripped_acacia_stub",
+        "plantopia:stripped_aspen_stub",
         "plantopia:stripped_birch_stub",
         "plantopia:stripped_cherry_stub",
         "plantopia:stripped_dark_oak_stub",

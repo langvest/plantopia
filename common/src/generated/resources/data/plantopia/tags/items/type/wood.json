@@ -1,11 +1,13 @@
 {
     "values": [
+        "plantopia:aspen_wood",
         "plantopia:birch_base_wood",
         "plantopia:deadwood_wood",
         "plantopia:fir_wood",
         "plantopia:jacaranda_wood",
         "plantopia:maple_wood",
         "plantopia:palm_wood",
+        "plantopia:stripped_aspen_wood",
         "plantopia:stripped_deadwood_wood",
         "plantopia:stripped_fir_wood",
         "plantopia:stripped_jacaranda_wood",

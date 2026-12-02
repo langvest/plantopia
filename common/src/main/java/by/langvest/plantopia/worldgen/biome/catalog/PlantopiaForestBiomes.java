@@ -378,7 +378,7 @@ public interface PlantopiaForestBiomes {
     /* HELPER METHODS *******************************************************/
 
     static void aspenGroveColors(PlantopiaBiomeDeclaration.Builder builder) {
-        builder.grassColorOverride("#c8b348").foliageColorOverride("#c0a63e");
+        builder.grassColorOverride("#d2b24c").foliageColorOverride("#c0a63e");
     }
 
     static void snowyAspenGroveColors(PlantopiaBiomeDeclaration.Builder builder) {

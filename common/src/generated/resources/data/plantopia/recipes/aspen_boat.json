@@ -1,0 +1,18 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "group": "boat",
+    "key": {
+        "#": {
+            "item": "plantopia:aspen_planks"
+        }
+    },
+    "pattern": [
+        "# #",
+        "###"
+    ],
+    "result": {
+        "item": "plantopia:aspen_boat"
+    },
+    "show_notification": true
+}

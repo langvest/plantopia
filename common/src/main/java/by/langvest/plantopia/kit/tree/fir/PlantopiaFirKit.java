@@ -9,10 +9,16 @@ import by.langvest.plantopia.kit.special.PlantopiaTreeTrunkKit;
 import by.langvest.plantopia.kit.special.PlantopiaTreeStuffKit;
 import by.langvest.plantopia.meta.object.PlantopiaBlockMeta.MetaType;
 import by.langvest.toolkit.registry.RegistryObject;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.grower.AbstractMegaTreeGrower;
+import net.minecraft.world.level.block.grower.AbstractTreeGrower;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -23,6 +29,7 @@ public class PlantopiaFirKit extends PlantopiaAbstractTreeKit {
     public final PlantopiaTreePlantKit plant;
 
     public final PlantopiaFirWorldgenKit worldgen;
+    public final AbstractTreeGrower treeGrower;
 
     public final RegistryObject<Block> sapling;
     public final RegistryObject<Block> leaves;
@@ -34,7 +41,8 @@ public class PlantopiaFirKit extends PlantopiaAbstractTreeKit {
         super(baseName, config);
 
         this.worldgen = createWorldgenKit(baseName);
-        this.sapling = PlantopiaBlocks.registerBlock(baseName + "_sapling", properties -> new SaplingBlock(worldgen.treeGrower, properties), config.applyMeta(MetaType.SAPLING));
+        this.treeGrower = createTreeGrower(worldgen.feature);
+        this.sapling = PlantopiaBlocks.registerBlock(baseName + "_sapling", properties -> new SaplingBlock(treeGrower, properties), config.applyMeta(MetaType.SAPLING));
         this.leaves = PlantopiaBlocks.registerBlock(baseName + "_leaves", LeavesBlock::new, config.applyMeta(MetaType.LEAVES));
 
         this.trunk = new PlantopiaTreeTrunkKit(baseName, config);
@@ -43,20 +51,28 @@ public class PlantopiaFirKit extends PlantopiaAbstractTreeKit {
     }
 
     protected static @NotNull PlantopiaFirWorldgenKit createWorldgenKit(String baseName) {
-        var supposedLog = PlantopiaBlocks.supposeBlock(baseName + "_log");
-        var supposedLeaves = PlantopiaBlocks.supposeBlock(baseName + "_leaves");
-        var supposedSapling = PlantopiaBlocks.supposeBlock(baseName + "_sapling");
-        var supposedBalk = PlantopiaBlocks.supposeBlock(baseName + "_balk");
-        var supposedStub = PlantopiaBlocks.supposeBlock(baseName + "_stub");
-
         return new PlantopiaFirWorldgenKit(
             baseName,
-            supposedLog,
-            supposedLeaves,
-            supposedSapling,
-            supposedBalk,
-            supposedStub
+            PlantopiaBlocks.supposeBlock(baseName + "_log"),
+            PlantopiaBlocks.supposeBlock(baseName + "_leaves"),
+            PlantopiaBlocks.supposeBlock(baseName + "_sapling"),
+            PlantopiaBlocks.supposeBlock(baseName + "_balk"),
+            PlantopiaBlocks.supposeBlock(baseName + "_stub")
         );
+    }
+
+    protected AbstractTreeGrower createTreeGrower(PlantopiaFirFeatureKit feature) {
+        return new AbstractMegaTreeGrower() {
+            @Override
+            protected @NotNull ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(@NotNull RandomSource random, boolean hasFlowers) {
+                return random.nextInt(10) == 0 ? feature.tallTree : feature.tree;
+            }
+
+            @Override
+            protected @Nullable ResourceKey<ConfiguredFeature<?, ?>> getConfiguredMegaFeature(RandomSource random) {
+                return feature.megaTree;
+            }
+        };
     }
 
     @Override

@@ -2,6 +2,7 @@
     "values": [
         "#plantopia:type/balk_stub",
         "plantopia:acacia_balk",
+        "plantopia:aspen_balk",
         "plantopia:birch_balk",
         "plantopia:birch_base_balk",
         "plantopia:cherry_balk",
@@ -15,6 +16,7 @@
         "plantopia:oak_balk",
         "plantopia:spruce_balk",
         "plantopia:stripped_acacia_balk",
+        "plantopia:stripped_aspen_balk",
         "plantopia:stripped_birch_balk",
         "plantopia:stripped_cherry_balk",
         "plantopia:stripped_dark_oak_balk",

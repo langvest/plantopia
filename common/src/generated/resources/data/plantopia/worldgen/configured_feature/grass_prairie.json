@@ -65,7 +65,7 @@
                 {
                     "provider": {
                         "type": "plantopia:biome_noise",
-                        "scale": 0.188,
+                        "scale": 0.182,
                         "x_offset": 227,
                         "z_offset": 75
                     },

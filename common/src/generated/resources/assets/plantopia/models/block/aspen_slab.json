@@ -1,0 +1,8 @@
+{
+    "parent": "minecraft:block/slab",
+    "textures": {
+        "bottom": "plantopia:block/aspen_planks",
+        "side": "plantopia:block/aspen_planks",
+        "top": "plantopia:block/aspen_planks"
+    }
+}

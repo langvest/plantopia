@@ -776,7 +776,7 @@ public interface PlantopiaVegetationFeatures {
             .feature(configuredFeature(PlantopiaFeatureTypes.PRAIRIE_GRASS, context ->
                 new PlantopiaPrairieGrassConfiguration(
                     PlantopiaMultiNoise.builder(PlantopiaMultiNoise.Operation.SUBTRACT)
-                        .add(PlantopiaBiomeNoise.of(0.188D, 227, 75), 1)
+                        .add(PlantopiaBiomeNoise.of(0.182D, 227, 75), 1)
                         .add(PlantopiaBiomeNoise.of(0.102D, 614, 881), 0.5)
                         .build(),
                     0.52F,

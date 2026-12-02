@@ -211,12 +211,12 @@ public interface PlantopiaTreeFeatures {
     );
 
     ResourceKey<ConfiguredFeature<?, ?>> YELLOW_ASPEN = declareFeature(
-        "yellow_aspen",
+        compileNameFrom("yellow_aspen"),
         PlantopiaFeatureDeclaration.builder()
             .feature(deciduousTree(context ->
-                createSimpleAspenTree(Blocks.BIRCH_LOG, PlantopiaKits.MAPLE.yellowLeaves.get())
+                createSimpleAspenTree(PlantopiaKits.ASPEN.trunk.log.get(), PlantopiaKits.MAPLE.yellowLeaves.get())
                     .ignoreVines()
-                    .decorators(List.of(BIRCH_BASE_LOG_DECORATOR.get(), BIRCH_BRANCH_DECORATOR_008.get()))
+                    .decorators(List.of(ASPEN_BRANCH_DECORATOR_008.get()))
                     .build()
             ))
     );
@@ -225,9 +225,9 @@ public interface PlantopiaTreeFeatures {
         compileNameFrom(YELLOW_ASPEN, BEES, CHANCE_0002),
         PlantopiaFeatureDeclaration.builder()
             .feature(deciduousTree(context ->
-                createSimpleAspenTree(Blocks.BIRCH_LOG, PlantopiaKits.MAPLE.yellowLeaves.get())
+                createSimpleAspenTree(PlantopiaKits.ASPEN.trunk.log.get(), PlantopiaKits.MAPLE.yellowLeaves.get())
                     .ignoreVines()
-                    .decorators(List.of(BIRCH_BASE_LOG_DECORATOR.get(), BEEHIVE_DECORATOR_0002, BIRCH_BRANCH_DECORATOR_008.get()))
+                    .decorators(List.of(BEEHIVE_DECORATOR_0002, ASPEN_BRANCH_DECORATOR_008.get()))
                     .build()
             ))
     );
@@ -251,9 +251,8 @@ public interface PlantopiaTreeFeatures {
         compileNameFrom(TINY, YELLOW_ASPEN),
         PlantopiaFeatureDeclaration.builder()
             .feature(deciduousTree(context ->
-                createTinyAspenTree(Blocks.BIRCH_LOG, PlantopiaKits.MAPLE.yellowLeaves.get())
+                createTinyAspenTree(PlantopiaKits.ASPEN.trunk.log.get(), PlantopiaKits.MAPLE.yellowLeaves.get())
                     .ignoreVines()
-                    .decorators(List.of(BIRCH_BASE_LOG_DECORATOR.get()))
                     .build()
             ))
     );
@@ -262,9 +261,9 @@ public interface PlantopiaTreeFeatures {
         compileNameFrom(THIN, YELLOW_ASPEN),
         PlantopiaFeatureDeclaration.builder()
             .feature(deciduousTree(context ->
-                createThinAspenTree(PlantopiaKits.BIRCH.plant.balk.get(), PlantopiaKits.MAPLE.yellowLeaves.get())
+                createThinAspenTree(PlantopiaKits.ASPEN.plant.balk.get(), PlantopiaKits.MAPLE.yellowLeaves.get())
                     .ignoreVines()
-                    .decorators(List.of(BIRCH_BASE_BALK_DECORATOR.get(), THIN_BIRCH_BRANCH_DECORATOR_01.get()))
+                    .decorators(List.of(THIN_ASPEN_BRANCH_DECORATOR_01.get()))
                     .build()
             ))
     );
@@ -288,9 +287,9 @@ public interface PlantopiaTreeFeatures {
         "red_aspen",
         PlantopiaFeatureDeclaration.builder()
             .feature(deciduousTree(context ->
-                createSimpleAspenTree(Blocks.BIRCH_LOG, PlantopiaKits.MAPLE.redLeaves.get())
+                createSimpleAspenTree(PlantopiaKits.ASPEN.trunk.log.get(), PlantopiaKits.MAPLE.redLeaves.get())
                     .ignoreVines()
-                    .decorators(List.of(BIRCH_BASE_LOG_DECORATOR.get(), BIRCH_BRANCH_DECORATOR_008.get()))
+                    .decorators(List.of(ASPEN_BRANCH_DECORATOR_008.get()))
                     .build()
             ))
     );
@@ -299,9 +298,8 @@ public interface PlantopiaTreeFeatures {
         compileNameFrom(TINY, RED_ASPEN),
         PlantopiaFeatureDeclaration.builder()
             .feature(deciduousTree(context ->
-                createTinyAspenTree(Blocks.BIRCH_LOG, PlantopiaKits.MAPLE.redLeaves.get())
+                createTinyAspenTree(PlantopiaKits.ASPEN.trunk.log.get(), PlantopiaKits.MAPLE.redLeaves.get())
                     .ignoreVines()
-                    .decorators(List.of(BIRCH_BASE_LOG_DECORATOR.get()))
                     .build()
             ))
     );
@@ -310,9 +308,9 @@ public interface PlantopiaTreeFeatures {
         compileNameFrom(THIN, RED_ASPEN),
         PlantopiaFeatureDeclaration.builder()
             .feature(deciduousTree(context ->
-                createThinAspenTree(PlantopiaKits.BIRCH.plant.balk.get(), PlantopiaKits.MAPLE.redLeaves.get())
+                createThinAspenTree(PlantopiaKits.ASPEN.plant.balk.get(), PlantopiaKits.MAPLE.redLeaves.get())
                     .ignoreVines()
-                    .decorators(List.of(BIRCH_BASE_BALK_DECORATOR.get(), THIN_BIRCH_BRANCH_DECORATOR_01.get()))
+                    .decorators(List.of(THIN_ASPEN_BRANCH_DECORATOR_01.get()))
                     .build()
             ))
     );
