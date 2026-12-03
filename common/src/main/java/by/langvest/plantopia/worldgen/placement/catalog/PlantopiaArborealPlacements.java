@@ -123,7 +123,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_OLD_GROWTH_OAK_FOREST = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_OLD_GROWTH_OAK_FOREST),
-        treesDeclaration(PlantopiaFeatures.TREES_OLD_GROWTH_OAK_FOREST, PlacementUtils.countExtra(10, 0.1F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_OLD_GROWTH_OAK_FOREST, PlacementUtils.countExtra(12, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
             )

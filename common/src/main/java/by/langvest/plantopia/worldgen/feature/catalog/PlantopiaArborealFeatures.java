@@ -268,6 +268,7 @@ public interface PlantopiaArborealFeatures {
                 return new RandomFeatureConfiguration(
                     List.of(
                         new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TALL_OAK_BEES_0002), 0.3F),
+                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.OAK_BUSH), 0.2F),
                         new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.OAK_BEES_0002), 0.2F)
                     ),
                     placements.getOrThrow(TreePlacements.FANCY_OAK_BEES_0002)

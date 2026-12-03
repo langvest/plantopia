@@ -120,7 +120,7 @@ public class PlantopiaSurfaceRules {
                         )
                     ),
                     ifTrue(
-                        isBiome(PlantopiaBiomes.BOREAL_FOREST),
+                        isBiome(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST),
                         ifTrue(
                             noiseCondition(PlantopiaNoises.PODZOL, 0.2D),
                             podzol
