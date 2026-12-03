@@ -9,6 +9,7 @@ import by.langvest.plantopia.worldgen.util.verticalanchor.PlantopiaVerticalAncho
 import by.langvest.toolkit.collection.catalog.Catalog;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.data.worldgen.features.MiscOverworldFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
@@ -37,16 +38,15 @@ public interface PlantopiaMiscOverworldPlacements {
         return DECLARATION.add(createKey(name), builder.build()).getKey();
     }
 
-    ResourceKey<PlacedFeature> ROCK = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.ROCK),
+    ResourceKey<PlacedFeature> ANDESITE_BOULDER = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.ANDESITE_BOULDER),
         PlantopiaPlacementDeclaration.builder()
-            .step(GenerationStep.Decoration.LOCAL_MODIFICATIONS)
-            .feature(PlantopiaFeatures.ROCK)
+            .step(GenerationStep.Decoration.UNDERGROUND_DECORATION)
+            .feature(PlantopiaFeatures.ANDESITE_BOULDER)
             .modifiers(context -> List.of(
-                PlantopiaRarityFilter.onAverageOnceEvery(4.12F),
-                CountPlacement.of(ClampedInt.of(UniformInt.of(-1, 2), 1, 2)),
+                PlantopiaRarityFilter.onAverageOnceEvery(6),
                 InSquarePlacement.spread(),
-                PlacementUtils.HEIGHTMAP,
+                PlacementUtils.HEIGHTMAP_TOP_SOLID,
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
@@ -55,11 +55,27 @@ public interface PlantopiaMiscOverworldPlacements {
             )
     );
 
+    ResourceKey<PlacedFeature> TUFF_BOULDER = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.TUFF_BOULDER),
+        PlantopiaPlacementDeclaration.builder()
+            .step(GenerationStep.Decoration.UNDERGROUND_DECORATION)
+            .feature(PlantopiaFeatures.TUFF_BOULDER)
+            .modifiers(context -> List.of(
+                PlantopiaRarityFilter.onAverageOnceEvery(6),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_TOP_SOLID,
+                BiomeFilter.biome()
+            ))
+            .biomes(biomes -> biomes
+                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
+            )
+    );
+
     ResourceKey<PlacedFeature> MOSSY_ROCK = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.MOSSY_ROCK),
+        compileNameFrom(MiscOverworldFeatures.FOREST_ROCK),
         PlantopiaPlacementDeclaration.builder()
             .step(GenerationStep.Decoration.LOCAL_MODIFICATIONS)
-            .feature(PlantopiaFeatures.MOSSY_ROCK)
+            .feature(MiscOverworldFeatures.FOREST_ROCK)
             .modifiers(context -> List.of(
                 PlantopiaRarityFilter.onAverageOnceEvery(4.12F),
                 CountPlacement.of(ClampedInt.of(UniformInt.of(-1, 2), 1, 2)),
@@ -68,7 +84,6 @@ public interface PlantopiaMiscOverworldPlacements {
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
-                .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.FIR_TAIGA)
             )
     );

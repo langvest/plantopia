@@ -120,7 +120,7 @@ public class PlantopiaPrimaryOverworldRegion extends PlantopiaRegion {
     protected final ResourceKey<Biome>[][] PLANTOPIA_MIDDLE_BIOMES = new ResourceKey[][]{
         { null, null, null, null, null },
         { PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.PRAIRIE, PlantopiaBiomes.SEASONAL_FOREST, PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.RUBY_WOODS },
-        { null, null, PlantopiaBiomes.SEASONAL_FOREST, PlantopiaBiomes.AMBER_THICKET, PlantopiaBiomes.SEASONAL_DARK_FOREST },
+        { null, PlantopiaBiomes.PRAIRIE, PlantopiaBiomes.SEASONAL_FOREST, PlantopiaBiomes.AMBER_THICKET, PlantopiaBiomes.SEASONAL_DARK_FOREST },
         { null, null, PlantopiaBiomes.OAK_FOREST, null, null },
         { null, null, null, null, null }
     };

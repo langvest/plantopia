@@ -1,0 +1,6 @@
+{
+    "type": "forge:add_features",
+    "biomes": "#plantopia:has_feature/andesite_boulder",
+    "features": "plantopia:andesite_boulder",
+    "step": "underground_decoration"
+}

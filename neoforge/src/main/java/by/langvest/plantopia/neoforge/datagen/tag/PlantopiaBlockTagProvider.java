@@ -97,6 +97,7 @@ public class PlantopiaBlockTagProvider extends BlockTagsProvider implements Plan
     public static final PlantopiaTagSet<Block> BRANCHING_SHRUB_CAN_GENERATE_ON = getOrCreateTagSet(PlantopiaBlockTags.BRANCHING_SHRUB_CAN_GENERATE_ON);
     public static final PlantopiaTagSet<Block> TOADSTOOL_CAN_GENERATE_ON = getOrCreateTagSet(PlantopiaBlockTags.TOADSTOOL_CAN_GENERATE_ON);
     public static final PlantopiaTagSet<Block> SEA_MOSS_REPLACEABLE = getOrCreateTagSet(PlantopiaBlockTags.SEA_MOSS_REPLACEABLE);
+    public static final PlantopiaTagSet<Block> BOULDER_REPLACEABLE = getOrCreateTagSet(PlantopiaBlockTags.BOULDER_REPLACEABLE);
     public static final PlantopiaTagSet<Block> ORES_OVERWORLD = getOrCreateTagSet(PlantopiaBlockTags.ORES_OVERWORLD);
     public static final PlantopiaTagSet<Block> GROUND_OVERWORLD = getOrCreateTagSet(PlantopiaBlockTags.GROUND_OVERWORLD);
     public static final PlantopiaTagSet<Block> LEAVES_CAN_SURVIVE_ON = getOrCreateTagSet(PlantopiaBlockTags.LEAVES_CAN_SURVIVE_ON);
@@ -183,6 +184,10 @@ public class PlantopiaBlockTagProvider extends BlockTagsProvider implements Plan
             .add(Blocks.SWEET_BERRY_BUSH)
             .addTag(PlantopiaBlockTags.COBBLESTONE_SHARDS)
             .addTag(BlockTags.FLOWERS);
+
+        BOULDER_REPLACEABLE
+            .addTag(PlantopiaBlockTags.GROUND_OVERWORLD)
+            .addTag(BlockTags.REPLACEABLE_BY_TREES);
 
         saveAll();
     }

@@ -181,8 +181,8 @@ public class PlantopiaColors {
             if (tintIndex == 0) return grassColor(level, pos);
             if (tintIndex == 1) {
                 int color = getBlockTint(level, pos, GRAINY_GRASS_RESOLVER, () -> GRAINY_GRASS_COLOR);
-                color = diversifyColor(color, pos, bigNoise, 0.03F, 0, 0.015F, 1.0F, 0.5F);
-                return diversifyColor(color, pos, smallNoise, 0.06F, 0, 0.03F, 0, 0.5F);
+//                color = diversifyColor(color, pos, bigNoise, 0.03F, 0, 0.015F, 1.0F, 0.5F);
+                return diversifyColor(color, pos, smallNoise, 0.02F, 0, 0.01F, 0, 0.5F);
             }
             return noColor();
         });

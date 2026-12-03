@@ -20,6 +20,7 @@ public class PlantopiaBlockTags {
     public static final TagKey<Block> BREAKS_INTO_AIR_BY_COBBLESTONE_SHARDS = createBlockTag("breaks_into_air_by_cobblestone_shards");
     public static final TagKey<Block> BREAKS_INTO_WATER_BY_COBBLESTONE_SHARDS = createBlockTag("breaks_into_water_by_cobblestone_shards");
     public static final TagKey<Block> SEA_MOSS_REPLACEABLE = createBlockTag("sea_moss_replaceable");
+    public static final TagKey<Block> BOULDER_REPLACEABLE = createBlockTag("boulder_replaceable");
     public static final TagKey<Block> GROUND_OVERWORLD = createBlockTag("ground_overworld");
     public static final TagKey<Block> ORES_OVERWORLD = createBlockTag("ores_overworld");
     public static final TagKey<Block> BALKS = createBlockTag("balks");

@@ -362,6 +362,7 @@ public interface PlantopiaVegetationPlacements {
             ))
             .biomes(biomes -> biomes
                 .add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS)
+                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
 

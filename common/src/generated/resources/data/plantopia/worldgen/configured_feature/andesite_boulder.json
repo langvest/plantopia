@@ -1,0 +1,43 @@
+{
+    "type": "plantopia:boulder",
+    "config": {
+        "allowed_placement": {
+            "type": "minecraft:any_of",
+            "predicates": [
+                {
+                    "type": "minecraft:replaceable"
+                },
+                {
+                    "type": "minecraft:matching_block_tag",
+                    "tag": "plantopia:boulder_replaceable"
+                }
+            ]
+        },
+        "child_chance": 0.72,
+        "falloff_chance": 0.72,
+        "falloff_step": 1,
+        "height": 4,
+        "limit": 10,
+        "material_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+                "Name": "minecraft:andesite"
+            }
+        },
+        "offset": {
+            "type": "minecraft:clamped",
+            "value": {
+                "max_inclusive": 1,
+                "min_inclusive": 0,
+                "source": {
+                    "type": "minecraft:uniform",
+                    "value": {
+                        "max_inclusive": 2,
+                        "min_inclusive": 0
+                    }
+                }
+            }
+        },
+        "width": 2
+    }
+}

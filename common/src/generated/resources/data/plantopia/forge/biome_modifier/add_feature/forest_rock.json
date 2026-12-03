@@ -1,0 +1,6 @@
+{
+    "type": "forge:add_features",
+    "biomes": "#plantopia:has_feature/forest_rock",
+    "features": "plantopia:forest_rock",
+    "step": "local_modifications"
+}

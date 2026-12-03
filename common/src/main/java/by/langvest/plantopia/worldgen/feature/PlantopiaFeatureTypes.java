@@ -32,6 +32,7 @@ public class PlantopiaFeatureTypes {
     public static final RegistryObject<PlantopiaHogweedColonyFeature> HOGWEED_COLONY = registerFeatureType("hogweed_colony", () -> new PlantopiaHogweedColonyFeature(NoneFeatureConfiguration.CODEC));
     public static final RegistryObject<PlantopiaSeaHangingMossClusterFeature> SEA_HANGING_MOSS_CLUSTER = registerFeatureType("sea_hanging_moss_cluster", () -> new PlantopiaSeaHangingMossClusterFeature(PlantopiaSeaHangingMossClusterConfiguration.CODEC));
     public static final RegistryObject<PlantopiaCliffFeature> CLIFF = registerFeatureType("cliff", () -> new PlantopiaCliffFeature(PlantopiaCliffConfiguration.CODEC));
+    public static final RegistryObject<PlantopiaBoulderFeature> BOULDER = registerFeatureType("boulder", () -> new PlantopiaBoulderFeature(PlantopiaBoulderConfiguration.CODEC));
     public static final RegistryObject<PlantopiaDeciduousTreeFeature> DECIDUOUS_TREE = registerFeatureType("deciduous_tree", () -> new PlantopiaDeciduousTreeFeature(TreeConfiguration.CODEC));
     public static final RegistryObject<PlantopiaMushroomTreeFeature> MUSHROOM_TREE = registerFeatureType("mushroom_tree", () -> new PlantopiaMushroomTreeFeature(TreeConfiguration.CODEC));
     public static final RegistryObject<PlantopiaFirTreeFeature> FIR_TREE = registerFeatureType("fir_tree", () -> new PlantopiaFirTreeFeature(PlantopiaFirTreeConfiguration.CODEC));

@@ -21,6 +21,9 @@ import static by.langvest.plantopia.util.PlantopiaDictionary.VEGETATION;
 import static by.langvest.plantopia.util.helper.PlantopiaResourceHelper.compileNameFrom;
 import static by.langvest.plantopia.worldgen.feature.PlantopiaFeatureUtils.*;
 
+/**
+ * @see net.minecraft.data.worldgen.features.VegetationFeatures
+ */
 public interface PlantopiaArborealFeatures {
     Catalog<ResourceKey<ConfiguredFeature<?, ?>>, PlantopiaFeatureDeclaration> DECLARATION = Catalog.newCatalog();
 
@@ -389,12 +392,13 @@ public interface PlantopiaArborealFeatures {
         PlantopiaFeatureDeclaration.builder()
             .feature(randomSelector(context -> {
                 var placements = lookupPlacements(context);
+                var yellowMaple = PlantopiaKits.MAPLE.yellowWorldgen.placement;
 
                 return new RandomFeatureConfiguration(
                     List.of(
-                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.YELLOW_ASPEN_BEES_0002_LITTER_055), 0.33333334F)
+                        new WeightedPlacedFeature(placements.getOrThrow(yellowMaple.fancyTreeBees0002litter055), 0.33333334F)
                     ),
-                    placements.getOrThrow(PlantopiaPlacements.THIN_YELLOW_ASPEN_LITTER_055)
+                    placements.getOrThrow(yellowMaple.treeBees0002litter055)
                 );
             }))
     );

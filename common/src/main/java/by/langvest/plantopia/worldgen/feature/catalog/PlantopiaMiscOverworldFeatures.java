@@ -4,7 +4,6 @@ import by.langvest.plantopia.block.PlantopiaBlocks;
 import by.langvest.plantopia.block.special.PlantopiaCobblestoneShardBlock;
 import by.langvest.plantopia.tag.PlantopiaBiomeTags;
 import by.langvest.plantopia.tag.PlantopiaBlockTags;
-import by.langvest.plantopia.util.PlantopiaDictionary;
 import by.langvest.plantopia.worldgen.feature.PlantopiaFeatureDeclaration;
 import by.langvest.plantopia.worldgen.feature.PlantopiaFeatureTypes;
 import by.langvest.plantopia.worldgen.noise.special.PlantopiaBiomeNoise;
@@ -27,9 +26,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.LakeFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -54,19 +51,49 @@ public interface PlantopiaMiscOverworldFeatures {
         return DECLARATION.add(createKey(name), builder.build()).getKey();
     }
 
-    ResourceKey<ConfiguredFeature<?, ?>> ROCK = declareFeature(
-        compileNameFrom(PlantopiaDictionary.ROCK),
+    ResourceKey<ConfiguredFeature<?, ?>> ANDESITE_BOULDER = declareFeature(
+        compileNameFrom(Blocks.ANDESITE, BOULDER),
         PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(Feature.FOREST_ROCK, context ->
-                new BlockStateConfiguration(Blocks.COBBLESTONE.defaultBlockState())
+            .feature(configuredFeature(PlantopiaFeatureTypes.BOULDER, context ->
+                new PlantopiaBoulderConfiguration(
+                    ClampedInt.of(UniformInt.of(0, 2), 0, 1), // offset
+                    ConstantInt.of(4), // height
+                    ConstantInt.of(2), // width
+                    ConstantInt.of(10), // limit
+                    0.72F, // childChance
+                    0.72F, // falloffChance
+                    ConstantInt.of(1), // falloffStep
+                    simpleProvider(Blocks.ANDESITE), // materialProvider
+                    BlockPredicate.anyOf(
+                        BlockPredicate.replaceable(),
+                        BlockPredicate.matchesTag(PlantopiaBlockTags.BOULDER_REPLACEABLE)
+                    ), // allowedPlacement
+                    Optional.empty(), // coverageProvider
+                    Optional.empty() // coverageCondition
+                )
             ))
     );
 
-    ResourceKey<ConfiguredFeature<?, ?>> MOSSY_ROCK = declareFeature(
-        compileNameFrom(MOSSY, PlantopiaDictionary.ROCK),
+    ResourceKey<ConfiguredFeature<?, ?>> TUFF_BOULDER = declareFeature(
+        compileNameFrom(Blocks.TUFF, BOULDER),
         PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(Feature.FOREST_ROCK, context ->
-                new BlockStateConfiguration(Blocks.MOSSY_COBBLESTONE.defaultBlockState())
+            .feature(configuredFeature(PlantopiaFeatureTypes.BOULDER, context ->
+                new PlantopiaBoulderConfiguration(
+                    ClampedInt.of(UniformInt.of(0, 2), 0, 1), // offset
+                    ConstantInt.of(4), // height
+                    ConstantInt.of(2), // width
+                    ConstantInt.of(10), // limit
+                    0.72F, // childChance
+                    0.72F, // falloffChance
+                    ConstantInt.of(1), // falloffStep
+                    simpleProvider(Blocks.TUFF), // materialProvider
+                    BlockPredicate.anyOf(
+                        BlockPredicate.replaceable(),
+                        BlockPredicate.matchesTag(PlantopiaBlockTags.BOULDER_REPLACEABLE)
+                    ), // allowedPlacement
+                    Optional.of(simpleProvider(Blocks.TUFF)), // coverageProvider
+                    Optional.of(BlockPredicate.not(BlockPredicate.solid(BlockPos.ZERO.above()))) // coverageCondition
+                )
             ))
     );
 

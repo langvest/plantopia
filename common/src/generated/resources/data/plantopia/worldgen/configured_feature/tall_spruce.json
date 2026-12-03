@@ -63,7 +63,7 @@
         },
         "trunk_placer": {
             "type": "minecraft:straight_trunk_placer",
-            "base_height": 10,
+            "base_height": 9,
             "height_rand_a": 2,
             "height_rand_b": 2
         },
