@@ -55,7 +55,7 @@ public class PlantopiaColors {
     public static final int DRY_FOLIAGE_COLOR = hexToInt("#a18962");
     public static final int PALE_DRY_FOLIAGE_COLOR = hexToInt("#A0A69C");
     public static final int PALE_FOLIAGE_COLOR = hexToInt("#8c927a");
-    public static final int GRAINY_GRASS_COLOR = hexToInt("#e56d3a");
+    public static final int GRAINY_GRASS_COLOR = hexToInt("#e5783a");
 
     private static final PlantopiaColorResolver BIRCH_FOLIAGE_RESOLVER =  (biome, pos) -> biome.is(PlantopiaBiomeTags.IS_PALE) ? PALE_FOLIAGE_COLOR : FoliageColor.getBirchColor();
     private static final PlantopiaColorResolver DRY_FOLIAGE_RESOLVER = (biome, pos) -> biome.is(PlantopiaBiomeTags.IS_PALE) ? PALE_DRY_FOLIAGE_COLOR : DRY_FOLIAGE_COLOR;

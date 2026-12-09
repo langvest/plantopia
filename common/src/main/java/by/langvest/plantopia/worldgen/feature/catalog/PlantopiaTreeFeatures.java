@@ -423,7 +423,7 @@ public interface PlantopiaTreeFeatures {
             .feature(deciduousTree(context ->
                 new TreeConfiguration.TreeConfigurationBuilder(
                     simpleProvider(Blocks.SPRUCE_LOG),
-                    new StraightTrunkPlacer(9, 2, 2),
+                    new StraightTrunkPlacer(9, 2, 1),
                     simpleProvider(Blocks.SPRUCE_LEAVES),
                     new SpruceFoliagePlacer(
                         UniformInt.of(2, 3),

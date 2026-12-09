@@ -16,6 +16,7 @@ public class PlantopiaBlockTags {
     public static final TagKey<Block> COBBLESTONE_SHARD_CAN_GENERATE_ON = createBlockTag("cobblestone_shard_can_generate_on");
     public static final TagKey<Block> TOADSTOOL_CAN_GENERATE_ON = createBlockTag("toadstool_can_generate_on");
     public static final TagKey<Block> BRANCHING_SHRUB_CAN_GENERATE_ON = createBlockTag("branching_shrub_can_generate_on");
+    public static final TagKey<Block> TREES_CANNOT_GROW_ON = createBlockTag("trees_cannot_grow_on");
     public static final TagKey<Block> INFESTED_DIRT_CAN_SPREAD_TO = createBlockTag("infested_dirt_can_spread_to");
     public static final TagKey<Block> BREAKS_INTO_AIR_BY_COBBLESTONE_SHARDS = createBlockTag("breaks_into_air_by_cobblestone_shards");
     public static final TagKey<Block> BREAKS_INTO_WATER_BY_COBBLESTONE_SHARDS = createBlockTag("breaks_into_water_by_cobblestone_shards");
@@ -23,6 +24,7 @@ public class PlantopiaBlockTags {
     public static final TagKey<Block> BOULDER_REPLACEABLE = createBlockTag("boulder_replaceable");
     public static final TagKey<Block> GROUND_OVERWORLD = createBlockTag("ground_overworld");
     public static final TagKey<Block> ORES_OVERWORLD = createBlockTag("ores_overworld");
+    public static final TagKey<Block> OVERGROWN_BLOCKS = createBlockTag("overgrown_blocks");
     public static final TagKey<Block> BALKS = createBlockTag("balks");
     public static final TagKey<Block> LEAVES_CAN_SURVIVE_ON = createBlockTag("leaves_can_survive_on");
     public static final TagKey<Block> BRANCHING_SHRUB_MAY_PLACE_ON = createBlockTag("branching_shrub_may_place_on");

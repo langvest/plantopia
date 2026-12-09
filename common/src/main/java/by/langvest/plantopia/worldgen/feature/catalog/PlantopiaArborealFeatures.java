@@ -167,11 +167,11 @@ public interface PlantopiaArborealFeatures {
 
                 return new RandomFeatureConfiguration(
                     List.of(
-                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.THIN_YELLOW_ASPEN_LITTER_055), 0.35F),
-                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.YELLOW_ASPEN_BEES_0002_LITTER_055), 0.3F),
+                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.THIN_YELLOW_ASPEN_LITTER_055), 0.4333334F),
+                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TINY_YELLOW_ASPEN_CHECKED), 0.3F),
                         new WeightedPlacedFeature(placements.getOrThrow(yellowMaple.fancyTreeBees0002litter055), 0.1F)
                     ),
-                    placements.getOrThrow(PlantopiaPlacements.TINY_YELLOW_ASPEN_CHECKED)
+                    placements.getOrThrow(PlantopiaPlacements.YELLOW_ASPEN_BEES_0002_LITTER_055)
                 );
             }))
     );

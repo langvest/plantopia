@@ -469,6 +469,9 @@ public class PlantopiaBlockMeta extends SimpleMetaObject<Block> {
             .copyBehaviour(Blocks.STONE)
             .makeType("stone");
 
+        public static final MetaType OVERGROWN_STONE = MetaProperties.of(STONE)
+            .makeType("overgrown_stone");
+
         public static final MetaType COBBLESTONE_SHARD = MetaProperties.of(STONE)
             .resetBehaviour()
             .sound(SoundType.DRIPSTONE_BLOCK)
@@ -663,6 +666,10 @@ public class PlantopiaBlockMeta extends SimpleMetaObject<Block> {
 
         public boolean isAbleToBePotted() {
             return instanceOf(PLANT);
+        }
+
+        public boolean isOvergrownLike() {
+            return instanceOf(OVERGROWN_STONE);
         }
 
         public boolean isWoodFamilyLike() {

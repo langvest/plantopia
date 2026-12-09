@@ -2,23 +2,54 @@
     "feature": "plantopia:trees_snowy_aspen_clearing",
     "placement": [
         {
-            "type": "minecraft:count",
-            "count": {
-                "type": "minecraft:weighted_list",
-                "distribution": [
+            "type": "plantopia:switch",
+            "placements": [
+                [
                     {
-                        "data": 2,
-                        "weight": 9
+                        "type": "plantopia:noise_count",
+                        "activation_type": "BELOW",
+                        "active_count": 10,
+                        "noise_level": 0.18,
+                        "noise_provider": {
+                            "type": "plantopia:biome_noise",
+                            "scale": 0.364,
+                            "x_offset": 67,
+                            "z_offset": 788
+                        },
+                        "passive_count": 0
                     },
                     {
-                        "data": 3,
-                        "weight": 1
+                        "type": "minecraft:in_square"
+                    },
+                    {
+                        "type": "plantopia:noise_filter",
+                        "activation_type": "BELOW",
+                        "erosion_level": {
+                            "type": "minecraft:uniform",
+                            "value": {
+                                "max_exclusive": 0.28,
+                                "min_inclusive": 0.08
+                            }
+                        },
+                        "noise_level": 0.18,
+                        "noise_provider": {
+                            "type": "plantopia:biome_noise",
+                            "scale": 0.364,
+                            "x_offset": 67,
+                            "z_offset": 788
+                        }
+                    }
+                ],
+                [
+                    {
+                        "type": "plantopia:rarity_filter",
+                        "chance": 6.0
+                    },
+                    {
+                        "type": "minecraft:in_square"
                     }
                 ]
-            }
-        },
-        {
-            "type": "minecraft:in_square"
+            ]
         },
         {
             "type": "minecraft:surface_water_depth_filter",

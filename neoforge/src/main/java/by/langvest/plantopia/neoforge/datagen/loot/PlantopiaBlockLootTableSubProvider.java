@@ -47,7 +47,6 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 
@@ -215,6 +214,11 @@ public class PlantopiaBlockLootTableSubProvider extends BlockLootSubProvider {
             return;
         }
 
+        if (type.isOvergrownLike()) {
+            generatedOvergrownBlockDrops(blockMeta);
+            return;
+        }
+
         dropSelf(blockMeta);
     }
 
@@ -295,6 +299,24 @@ public class PlantopiaBlockLootTableSubProvider extends BlockLootSubProvider {
         addTable(block, lootTable);
     }
 
+    public static void generatedOvergrownBlockDrops(@NotNull PlantopiaBlockMeta blockMeta) {
+        var block = blockMeta.get();
+        var parent = blockMeta.getParent();
+
+        if (parent == null) {
+            dropSelf(blockMeta);
+            return;
+        }
+
+        var lootEntry = item(block)
+            .when(HAS_SILK_TOUCH)
+            .otherwise(
+                withSurvivesExplosionCondition(block, item(parent))
+            );
+
+        addTable(block, createTable(blockMeta, lootEntry));
+    }
+
     /* SIMPLE DROPS GENERATION ******************************************/
 
     @Override
@@ -305,7 +327,7 @@ public class PlantopiaBlockLootTableSubProvider extends BlockLootSubProvider {
                     .add(item(block))
             );
 
-        add(block, lootTable);
+        addTable(block, lootTable);
     }
 
     public static void dropSelfIf(Block block, LootItemCondition.Builder condition) {

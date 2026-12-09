@@ -50,8 +50,8 @@ public interface PlantopiaMiscOverworldPlacements {
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
-                .add(PlantopiaBiomes.RUBY_WOODS)
-                .add(PlantopiaBiomes.SNOWY_ASPEN_FOREST, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
+//                .add(PlantopiaBiomes.RUBY_WOODS)
+//                .add(PlantopiaBiomes.SNOWY_ASPEN_FOREST, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
             )
     );
 

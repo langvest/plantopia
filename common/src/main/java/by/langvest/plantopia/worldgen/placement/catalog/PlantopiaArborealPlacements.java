@@ -2,13 +2,19 @@ package by.langvest.plantopia.worldgen.placement.catalog;
 
 import by.langvest.plantopia.worldgen.biome.catalog.PlantopiaBiomes;
 import by.langvest.plantopia.worldgen.feature.catalog.PlantopiaFeatures;
+import by.langvest.plantopia.worldgen.noise.special.PlantopiaBiomeNoise;
 import by.langvest.plantopia.worldgen.placement.PlantopiaPlacementDeclaration;
+import by.langvest.plantopia.worldgen.placement.special.PlantopiaNoiseCountPlacement;
+import by.langvest.plantopia.worldgen.placement.special.PlantopiaNoiseFilter;
+import by.langvest.plantopia.worldgen.placement.special.PlantopiaRarityFilter;
+import by.langvest.plantopia.worldgen.placement.special.PlantopiaSwitchPlacement;
 import by.langvest.toolkit.collection.catalog.Catalog;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.placement.*;
 import org.jetbrains.annotations.NotNull;
 
+import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
 
 import static by.langvest.plantopia.util.helper.PlantopiaResourceHelper.compileNameFrom;
@@ -18,6 +24,7 @@ import static by.langvest.plantopia.worldgen.placement.PlantopiaPlacementUtils.t
 /**
  * @see net.minecraft.data.worldgen.placement.VegetationPlacements
  */
+@ParametersAreNonnullByDefault
 public interface PlantopiaArborealPlacements {
     Catalog<ResourceKey<PlacedFeature>, PlantopiaPlacementDeclaration> DECLARATION = Catalog.newCatalog();
 
@@ -51,7 +58,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_SEASONAL_ASPEN_FOREST = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_SEASONAL_ASPEN_FOREST),
-        treesDeclaration(PlantopiaFeatures.TREES_SEASONAL_ASPEN_FOREST, PlacementUtils.countExtra(8, 0.1F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_SEASONAL_ASPEN_FOREST, PlacementUtils.countExtra(10, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST)
             )
@@ -59,7 +66,9 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_SEASONAL_ASPEN_CLEARING = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_SEASONAL_ASPEN_CLEARING),
-        treesDeclaration(PlantopiaFeatures.TREES_SEASONAL_ASPEN_CLEARING, PlacementUtils.countExtra(2, 0.1F, 1))
+        PlantopiaPlacementDeclaration.builder()
+            .feature(PlantopiaFeatures.TREES_SEASONAL_ASPEN_CLEARING)
+            .apply(PlantopiaArborealPlacements::aspenClearingModifiers)
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
             )
@@ -67,7 +76,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_SNOWY_ASPEN_FOREST = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_SNOWY_ASPEN_FOREST),
-        treesDeclaration(PlantopiaFeatures.TREES_SNOWY_ASPEN_FOREST, PlacementUtils.countExtra(8, 0.1F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_SNOWY_ASPEN_FOREST, PlacementUtils.countExtra(10, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.SNOWY_ASPEN_FOREST)
             )
@@ -75,7 +84,9 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_SNOWY_ASPEN_CLEARING = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_SNOWY_ASPEN_CLEARING),
-        treesDeclaration(PlantopiaFeatures.TREES_SNOWY_ASPEN_CLEARING, PlacementUtils.countExtra(2, 0.1F, 1))
+        PlantopiaPlacementDeclaration.builder()
+            .feature(PlantopiaFeatures.TREES_SNOWY_ASPEN_CLEARING)
+            .apply(PlantopiaArborealPlacements::aspenClearingModifiers)
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
             )
@@ -219,4 +230,28 @@ public interface PlantopiaArborealPlacements {
                 .add(PlantopiaBiomes.PRAIRIE)
             )
     );
+
+    private static void aspenClearingModifiers(PlantopiaPlacementDeclaration.Builder builder) {
+        builder.modifiers(context -> {
+            var noise = PlantopiaBiomeNoise.of(0.364D, 67, 788);
+            float noiseLevel = 0.18F;
+
+            return List.of(
+                PlantopiaSwitchPlacement.switched(
+                    List.of(
+                        PlantopiaNoiseCountPlacement.below(noise, noiseLevel, 10),
+                        InSquarePlacement.spread(),
+                        PlantopiaNoiseFilter.below(noise, noiseLevel, 0.1F)
+                    ),
+                    List.of(
+                        PlantopiaRarityFilter.onAverageOnceEvery(6),
+                        InSquarePlacement.spread()
+                    )
+                ),
+                TREE_THRESHOLD,
+                PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
+                BiomeFilter.biome()
+            );
+        });
+    }
 }

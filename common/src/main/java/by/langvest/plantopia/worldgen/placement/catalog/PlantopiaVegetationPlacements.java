@@ -555,6 +555,21 @@ public interface PlantopiaVegetationPlacements {
             )
     );
 
+    ResourceKey<PlacedFeature> PATCH_TALL_GRASS_BONUS = declarePlacement(
+        compileNameFrom(VegetationFeatures.PATCH_TALL_GRASS, BONUS),
+        PlantopiaPlacementDeclaration.builder()
+            .feature(VegetationFeatures.PATCH_TALL_GRASS)
+            .modifiers(context -> List.of(
+                PlantopiaRarityFilter.onAverageOnceEvery(5.0F),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+                BiomeFilter.biome()
+            ))
+            .biomes(biomes -> biomes
+                .add(PlantopiaBiomes.PRAIRIE)
+            )
+    );
+
     ResourceKey<PlacedFeature> PATCH_CATTAIL = declarePlacement(
         compileNameFrom(PlantopiaFeatures.PATCH_CATTAIL),
         PlantopiaPlacementDeclaration.builder()

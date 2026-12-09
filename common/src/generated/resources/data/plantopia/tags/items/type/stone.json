@@ -1,5 +1,6 @@
 {
     "values": [
-        "#plantopia:type/cobblestone_shard"
+        "#plantopia:type/cobblestone_shard",
+        "#plantopia:type/overgrown_stone"
     ]
 }

@@ -91,8 +91,11 @@ public interface PlantopiaMiscOverworldFeatures {
                         BlockPredicate.replaceable(),
                         BlockPredicate.matchesTag(PlantopiaBlockTags.BOULDER_REPLACEABLE)
                     ), // allowedPlacement
-                    Optional.of(simpleProvider(Blocks.TUFF)), // coverageProvider
-                    Optional.of(BlockPredicate.not(BlockPredicate.solid(BlockPos.ZERO.above()))) // coverageCondition
+                    Optional.of(simpleProvider(PlantopiaBlocks.MOSSY_TUFF.get())), // coverageProvider
+                    Optional.of(BlockPredicate.allOf(
+                        BlockPredicate.not(BlockPredicate.solid(BlockPos.ZERO.above())),
+                        BlockPredicate.noFluid(BlockPos.ZERO.above())
+                    )) // coverageCondition
                 )
             ))
     );

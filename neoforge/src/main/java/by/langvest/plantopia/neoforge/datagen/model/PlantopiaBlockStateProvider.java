@@ -82,6 +82,7 @@ public class PlantopiaBlockStateProvider extends BlockStateProvider {
         hogweedBlock(PlantopiaBlocks.HOGWEED.get());
         infestedDirtBlock(PlantopiaBlocks.INFESTED_DIRT.get());
         infestedGrassBlock(PlantopiaBlocks.INFESTED_GRASS_BLOCK.get());
+        mossyStoneBlock(PlantopiaBlocks.MOSSY_TUFF.get());
         branchingShrubBlock(PlantopiaBlocks.BRANCHING_SHRUB.get());
         thornyShrubBlock(PlantopiaBlocks.THORNY_SHRUB.get());
         quicksandBlock(PlantopiaBlocks.QUICKSAND.get());
@@ -1113,6 +1114,20 @@ public class PlantopiaBlockStateProvider extends BlockStateProvider {
         var iceModel = blockModel(Blocks.ICE);
 
         simpleBlock(block, iceModel);
+    }
+
+    private void mossyStoneBlock(Block block) {
+        String baseName = nameOf(block);
+        var parent = metaOf(block).map(PlantopiaBlockMeta::getParent).orElse(null);
+
+        var mossTexture = blockTexture(Blocks.MOSS_BLOCK);
+        var stoneTexture = parent != null ? blockTexture(parent) : texture(baseName + "_bottom");
+        var sideTexture = texture(baseName + "_side");
+
+        var model = cubeBottomTopModel(baseName, mossTexture, sideTexture, stoneTexture);
+
+        blockItemModel(baseName, model);
+        simpleBlock(block, model);
     }
 
     private void infestedDirtBlock(Block block) {

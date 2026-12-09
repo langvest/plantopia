@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "category": "building",
+    "group": "overgrown_block",
+    "ingredients": [
+        {
+            "item": "minecraft:tuff"
+        },
+        {
+            "item": "minecraft:moss_block"
+        }
+    ],
+    "result": {
+        "item": "plantopia:mossy_tuff"
+    }
+}

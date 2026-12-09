@@ -408,7 +408,7 @@ public interface PlantopiaForestBiomes {
             .applyIf(!isGlade, builder -> builder.applyGeneration(BiomeDefaultFeatures::addCommonBerryBushes))
             .hasPrecipitation(true)
             .temperature(0.25F)
-            .downfall(0.85F)
+            .downfall(0.8F)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST));
     }

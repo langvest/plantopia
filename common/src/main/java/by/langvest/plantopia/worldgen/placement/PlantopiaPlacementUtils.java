@@ -1,5 +1,6 @@
 package by.langvest.plantopia.worldgen.placement;
 
+import by.langvest.plantopia.tag.PlantopiaBlockTags;
 import by.langvest.plantopia.util.PlantopiaTagSet;
 import by.langvest.plantopia.worldgen.placement.special.PlantopiaRangeFilter;
 import by.langvest.plantopia.worldgen.util.verticalanchor.PlantopiaVerticalAnchor;
@@ -113,7 +114,12 @@ public final class PlantopiaPlacementUtils {
         return PlantopiaPlacementDeclaration.builder()
             .feature(feature)
             .modifiers(context -> List.of(
-                PlacementUtils.filteredByBlockSurvival(saplingBlock.get())
+                BlockPredicateFilter.forPredicate(
+                    BlockPredicate.allOf(
+                        BlockPredicate.wouldSurvive(saplingBlock.get().defaultBlockState(), BlockPos.ZERO),
+                        BlockPredicate.not(BlockPredicate.matchesTag(BlockPos.ZERO.below(), PlantopiaBlockTags.TREES_CANNOT_GROW_ON))
+                    )
+                )
             ));
     }
 

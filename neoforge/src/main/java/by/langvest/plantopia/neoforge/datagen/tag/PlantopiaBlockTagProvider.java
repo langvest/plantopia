@@ -95,6 +95,7 @@ public class PlantopiaBlockTagProvider extends BlockTagsProvider implements Plan
     public static final PlantopiaTagSet<Block> BREAKS_INTO_WATER_BY_COBBLESTONE_SHARDS = getOrCreateTagSet(PlantopiaBlockTags.BREAKS_INTO_WATER_BY_COBBLESTONE_SHARDS);
     public static final PlantopiaTagSet<Block> COBBLESTONE_SHARD_CAN_GENERATE_ON = getOrCreateTagSet(PlantopiaBlockTags.COBBLESTONE_SHARD_CAN_GENERATE_ON);
     public static final PlantopiaTagSet<Block> BRANCHING_SHRUB_CAN_GENERATE_ON = getOrCreateTagSet(PlantopiaBlockTags.BRANCHING_SHRUB_CAN_GENERATE_ON);
+    public static final PlantopiaTagSet<Block> TREES_CANNOT_GROW_ON = getOrCreateTagSet(PlantopiaBlockTags.TREES_CANNOT_GROW_ON);
     public static final PlantopiaTagSet<Block> TOADSTOOL_CAN_GENERATE_ON = getOrCreateTagSet(PlantopiaBlockTags.TOADSTOOL_CAN_GENERATE_ON);
     public static final PlantopiaTagSet<Block> SEA_MOSS_REPLACEABLE = getOrCreateTagSet(PlantopiaBlockTags.SEA_MOSS_REPLACEABLE);
     public static final PlantopiaTagSet<Block> BOULDER_REPLACEABLE = getOrCreateTagSet(PlantopiaBlockTags.BOULDER_REPLACEABLE);
@@ -105,6 +106,7 @@ public class PlantopiaBlockTagProvider extends BlockTagsProvider implements Plan
     public static final PlantopiaTagSet<Block> BRANCHING_SHRUB_MAY_PLACE_ON = getOrCreateTagSet(PlantopiaBlockTags.BRANCHING_SHRUB_MAY_PLACE_ON);
     public static final PlantopiaTagSet<Block> DUNE_GRASS_MAY_PLACE_ON = getOrCreateTagSet(PlantopiaBlockTags.DUNE_GRASS_MAY_PLACE_ON);
     public static final PlantopiaTagSet<Block> DEAD_GRASS_MAY_PLACE_ON = getOrCreateTagSet(PlantopiaBlockTags.DEAD_GRASS_MAY_PLACE_ON);
+    public static final PlantopiaTagSet<Block> OVERGROWN_BLOCKS = getOrCreateTagSet(PlantopiaBlockTags.OVERGROWN_BLOCKS);
 
     private static PlantopiaBlockTagProvider instance;
 
@@ -126,7 +128,8 @@ public class PlantopiaBlockTagProvider extends BlockTagsProvider implements Plan
     protected void addTags(HolderLookup.@NotNull Provider registryLookup) {
         generateAll();
 
-        DIRT.add(PlantopiaBlocks.SEA_MOSS_BLOCK.get());
+        DIRT.add(PlantopiaBlocks.SEA_MOSS_BLOCK.get()).addTag(PlantopiaBlockTags.OVERGROWN_BLOCKS);
+        TREES_CANNOT_GROW_ON.addTag(PlantopiaBlockTags.OVERGROWN_BLOCKS);
         MINEABLE_WITH_HOE.add(PlantopiaBlocks.SEA_MOSS_BLOCK.get(), PlantopiaBlocks.SEA_MOSS_CARPET.get());
         MINEABLE_WITH_AXE.addTag(PlantopiaBlockTags.BALKS);
         SWORD_EFFICIENT.add(PlantopiaBlocks.SEA_MOSS_CARPET.get());
@@ -216,6 +219,10 @@ public class PlantopiaBlockTagProvider extends BlockTagsProvider implements Plan
             if (blockMeta.isPreferredByBees()) PREFERRED_BY_BEES.add(block);
             if (type.instanceOf(MetaType.STONE)) MINEABLE_WITH_PICKAXE.add(block);
             if (type.instanceOf(MetaType.POTTED)) FLOWER_POTS.add(block);
+
+            if (type.instanceOf(MetaType.OVERGROWN_STONE)) {
+                OVERGROWN_BLOCKS.add(block);
+            }
 
             if (type.instanceOf(MetaType.COBBLESTONE_SHARD)) {
                 COBBLESTONE_SHARDS.add(block);

@@ -119,6 +119,14 @@ public class PlantopiaRecipeProvider extends RecipeProvider implements IConditio
             .define('#', PlantopiaBlocks.ICICLE.get())
             .unlockedBy(getHasName(PlantopiaBlocks.ICICLE.get()), has(PlantopiaBlocks.ICICLE.get()))
             .save(output, plantopia(getSimpleRecipeName(Blocks.PACKED_ICE)));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, PlantopiaBlocks.MOSSY_TUFF.get())
+            .requires(Blocks.TUFF)
+            .requires(Blocks.MOSS_BLOCK)
+            .group("overgrown_block")
+            .unlockedBy(getHasName(Blocks.TUFF), has(Blocks.TUFF))
+            .unlockedBy(getHasName(Blocks.MOSS_BLOCK), has(Blocks.MOSS_BLOCK))
+            .save(output, plantopia(getSimpleRecipeName(PlantopiaBlocks.MOSSY_TUFF.get())));
     }
 
     private static void setRecipeOutput(@NotNull RecipeOutput output) {

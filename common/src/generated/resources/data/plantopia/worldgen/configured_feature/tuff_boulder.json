@@ -15,20 +15,34 @@
         },
         "child_chance": 0.72,
         "coverage_condition": {
-            "type": "minecraft:not",
-            "predicate": {
-                "type": "minecraft:solid",
-                "offset": [
-                    0,
-                    1,
-                    0
-                ]
-            }
+            "type": "minecraft:all_of",
+            "predicates": [
+                {
+                    "type": "minecraft:not",
+                    "predicate": {
+                        "type": "minecraft:solid",
+                        "offset": [
+                            0,
+                            1,
+                            0
+                        ]
+                    }
+                },
+                {
+                    "type": "minecraft:matching_fluids",
+                    "fluids": "minecraft:empty",
+                    "offset": [
+                        0,
+                        1,
+                        0
+                    ]
+                }
+            ]
         },
         "coverage_provider": {
             "type": "minecraft:simple_state_provider",
             "state": {
-                "Name": "minecraft:tuff"
+                "Name": "plantopia:mossy_tuff"
             }
         },
         "falloff_chance": 0.72,

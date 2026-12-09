@@ -14,10 +14,13 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
+import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
+@ParametersAreNonnullByDefault
 public class PlantopiaPlacementDeclaration {
     private final Function<BootstapContext<PlacedFeature>, Holder<ConfiguredFeature<?, ?>>> featureFactory;
     private final Function<BootstapContext<PlacedFeature>, List<PlacementModifier>> modifiersFactory;
@@ -25,7 +28,7 @@ public class PlantopiaPlacementDeclaration {
     private final GenerationStep.Decoration generationStep;
 
     @Contract(pure = true)
-    protected PlantopiaPlacementDeclaration(@NotNull Builder builder) {
+    protected PlantopiaPlacementDeclaration(Builder builder) {
         this.featureFactory = builder.featureFactory;
         this.modifiersFactory = builder.modifiersFactory;
         this.biomesFactory = Objects.requireNonNullElse(builder.biomesFactory, tagSet -> tagSet);
@@ -33,7 +36,7 @@ public class PlantopiaPlacementDeclaration {
     }
 
     @Contract(value = " -> new", pure = true)
-    public static PlantopiaPlacementDeclaration.@NotNull Builder builder() {
+    public static PlantopiaPlacementDeclaration.Builder builder() {
         return new PlantopiaPlacementDeclaration.Builder();
     }
 
@@ -67,6 +70,11 @@ public class PlantopiaPlacementDeclaration {
 
         public PlantopiaPlacementDeclaration build() {
             return new PlantopiaPlacementDeclaration(this);
+        }
+
+        public Builder apply(Consumer<Builder> consumer) {
+            consumer.accept(this);
+            return this;
         }
 
         public Builder feature(Function<BootstapContext<PlacedFeature>, Holder<ConfiguredFeature<?, ?>>> featureFactory) {
