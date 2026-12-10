@@ -9,7 +9,7 @@ public abstract class PlantopiaTerraBlenderEvent extends Event {
     public abstract static class Region extends PlantopiaTerraBlenderEvent {
         public abstract void register(terrablender.api.Region region);
 
-        public void registerAll(@NotNull Registry<terrablender.api.Region> registry) {
+        public void registerAll(@NotNull Registry<? extends terrablender.api.Region> registry) {
             for (var registryObject : registry) {
                 register(registryObject.get());
             }

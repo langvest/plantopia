@@ -51,7 +51,7 @@ import by.langvest.plantopia.tab.PlantopiaCreativeModeTabContents;
 import by.langvest.plantopia.tab.PlantopiaCreativeModeTabs;
 import by.langvest.plantopia.worldgen.feature.*;
 import by.langvest.plantopia.worldgen.noise.PlantopiaNoiseProviderTypes;
-import by.langvest.plantopia.worldgen.region.PlantopiaRegions;
+import by.langvest.plantopia.worldgen.zone.PlantopiaZones;
 import by.langvest.plantopia.worldgen.surface.PlantopiaSurfaceRules;
 import by.langvest.plantopia.worldgen.placement.PlantopiaPlacementModifierTypes;
 import by.langvest.plantopia.worldgen.util.PlantopiaBlockStateProviderTypes;
@@ -122,7 +122,7 @@ public final class Plantopia {
         globalEventEmitter.subscribe(PlantopiaEventHandlers::setup);
 
         // TerraBlender
-        localEventEmitter.subscribe(PlantopiaRegions::setup);
+        localEventEmitter.subscribe(PlantopiaZones::setup);
         localEventEmitter.subscribe(PlantopiaSurfaceRules::setup);
     }
 }

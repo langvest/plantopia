@@ -1,9 +1,6 @@
 package by.langvest.plantopia.worldgen.biome;
 
 import by.langvest.plantopia.Plantopia;
-import by.langvest.plantopia.worldgen.region.special.PlantopiaRegion;
-import by.langvest.toolkit.registry.RegistryObject;
-import com.google.common.collect.Lists;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
@@ -22,7 +19,6 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
-import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -37,7 +33,6 @@ public class PlantopiaBiomeDeclaration {
     private final @Nullable Float temperature;
     private final Biome.TemperatureModifier temperatureModifier;
     private final @Nullable Float downfall;
-    private final List<RegistryObject<PlantopiaRegion>> regions;
 
     private final Function<Biome.BiomeBuilder, Biome.BiomeBuilder> modifyBiome;
     private final Function<BiomeSpecialEffects.Builder, BiomeSpecialEffects.Builder> modifySpecialEffects;
@@ -52,7 +47,6 @@ public class PlantopiaBiomeDeclaration {
         this.temperature = builder.temperature;
         this.temperatureModifier = builder.temperatureModifier;
         this.downfall = builder.downfall;
-        this.regions = builder.regions;
 
         this.modifyBiome = builder.modifyBiome;
         this.modifySpecialEffects = builder.modifySpecialEffects;
@@ -91,7 +85,6 @@ public class PlantopiaBiomeDeclaration {
         private @Nullable Float temperature;
         private Biome.TemperatureModifier temperatureModifier = Biome.TemperatureModifier.NONE;
         private @Nullable Float downfall;
-        private final List<RegistryObject<PlantopiaRegion>> regions = Lists.newArrayList();
 
         private Function<Biome.BiomeBuilder, Biome.BiomeBuilder> modifyBiome = biomeBuilder -> biomeBuilder;
         private Function<BiomeSpecialEffects.Builder, BiomeSpecialEffects.Builder> modifySpecialEffects = specialEffectsBuilder -> specialEffectsBuilder
@@ -152,14 +145,6 @@ public class PlantopiaBiomeDeclaration {
                 consumer.accept(builder);
                 return builder;
             };
-            return this;
-        }
-
-        /* REGION *****************************************************************************************************/
-
-        @SafeVarargs
-        public final Builder region(RegistryObject<PlantopiaRegion>... regions) {
-            this.regions.addAll(List.of(regions));
             return this;
         }
 

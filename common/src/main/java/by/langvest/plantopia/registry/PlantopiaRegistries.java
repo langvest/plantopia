@@ -6,6 +6,7 @@ import by.langvest.plantopia.worldgen.feature.PlantopiaBlockPlacerType;
 import by.langvest.plantopia.worldgen.noise.PlantopiaNoiseProviderType;
 import by.langvest.plantopia.worldgen.util.PlantopiaIntProportionType;
 import by.langvest.plantopia.worldgen.util.PlantopiaVerticalAnchorType;
+import by.langvest.plantopia.worldgen.zone.special.PlantopiaZone;
 import by.langvest.toolkit.registry.Registry;
 import by.langvest.toolkit.registry.SimpleRegistry;
 import net.minecraft.advancements.CriterionTrigger;
@@ -27,7 +28,6 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
-import terrablender.api.Region;
 
 import static by.langvest.plantopia.util.helper.PlantopiaResourceHelper.plantopia;
 
@@ -53,7 +53,7 @@ public class PlantopiaRegistries {
     public static final Registry<PlantopiaAdvancement> ADVANCEMENT = createSimpleRegistry("advancement");
     public static final Registry<RecipeSerializer<?>> RECIPE_SERIALIZER = createSimpleRegistry("recipe_serializer");
     public static final Registry<PlantopiaBoatType> BOAT_TYPE = createSimpleRegistry("boat_type");
-    public static final Registry<Region> REGION = createSimpleRegistry("region");
+    public static final Registry<PlantopiaZone> ZONE = createSimpleRegistry("zone");
     public static final Registry<CriterionTrigger<?>> TRIGGER_TYPE = createSimpleRegistry("criterion_trigger");
 
     @Contract("_ -> new")
