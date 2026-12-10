@@ -16,7 +16,7 @@
                 "feature": "minecraft:fancy_oak_bees_0002"
             },
             {
-                "chance": 0.15,
+                "chance": 0.1333334,
                 "feature": "minecraft:pine_checked"
             },
             {
@@ -24,7 +24,7 @@
                 "feature": "minecraft:spruce_checked"
             },
             {
-                "chance": 0.1333334,
+                "chance": 0.15,
                 "feature": "plantopia:tall_oak_bees_0002"
             },
             {

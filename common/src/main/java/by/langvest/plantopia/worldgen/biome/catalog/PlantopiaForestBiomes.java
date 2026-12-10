@@ -52,7 +52,7 @@ public interface PlantopiaForestBiomes {
             .hasPrecipitation(true)
             .temperature(0.5F)
             .downfall(0.8F)
-            .grassColorOverride("#87ac52")
+            .grassColorOverride("#83ac4d")
             .foliageColorOverride("#80a434")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
@@ -355,19 +355,19 @@ public interface PlantopiaForestBiomes {
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
     );
 
-    ResourceKey<Biome> FIR_GLADE = declareBiome(
-        "fir_glade",
+    ResourceKey<Biome> CONIFEROUS_GLADE = declareBiome(
+        "coniferous_glade",
         firTaigaDeclaration(true)
+    );
+
+    ResourceKey<Biome> SNOWY_CONIFEROUS_GLADE = declareBiome(
+        "snowy_coniferous_glade",
+        snowyFirTaigaDeclaration(true)
     );
 
     ResourceKey<Biome> FIR_TAIGA = declareBiome(
         "fir_taiga",
         firTaigaDeclaration(false)
-    );
-
-    ResourceKey<Biome> SNOWY_FIR_GLADE = declareBiome(
-        "snowy_fir_glade",
-        snowyFirTaigaDeclaration(true)
     );
 
     ResourceKey<Biome> SNOWY_FIR_TAIGA = declareBiome(
@@ -378,7 +378,7 @@ public interface PlantopiaForestBiomes {
     /* HELPER METHODS *******************************************************/
 
     static void seasonalAspenForestColors(PlantopiaBiomeDeclaration.Builder builder) {
-        builder.grassColorOverride("#d2b24c").foliageColorOverride("#c0a63e");
+        builder.grassColorOverride("#cbb847").foliageColorOverride("#c0a63e");
     }
 
     static void snowyAspenForestColors(PlantopiaBiomeDeclaration.Builder builder) {

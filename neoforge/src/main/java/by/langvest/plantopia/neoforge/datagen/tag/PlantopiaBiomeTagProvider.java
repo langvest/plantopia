@@ -39,6 +39,7 @@ public class PlantopiaBiomeTagProvider extends BiomeTagsProvider implements Plan
     public static final PlantopiaTagSet<Biome> IS_MARSH = getOrCreateTagSet(PlantopiaBiomeTags.IS_MARSH);
     public static final PlantopiaTagSet<Biome> IS_SNOWY = getOrCreateTagSet(PlantopiaBiomeTags.IS_SNOWY);
     public static final PlantopiaTagSet<Biome> IS_PALE = getOrCreateTagSet(PlantopiaBiomeTags.IS_PALE);
+    public static final PlantopiaTagSet<Biome> IS_SEASONAL = getOrCreateTagSet(PlantopiaBiomeTags.IS_SEASONAL);
     public static final PlantopiaTagSet<Biome> IS_QUICKSAND_PRECIPITABLE = getOrCreateTagSet(PlantopiaBiomeTags.IS_QUICKSAND_PRECIPITABLE);
 
     public PlantopiaBiomeTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registryLookup, ExistingFileHelper existingFileHelper) {
@@ -61,7 +62,7 @@ public class PlantopiaBiomeTagProvider extends BiomeTagsProvider implements Plan
             .add(PlantopiaBiomes.SEASONAL_ASPEN_CLEARING, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
             .add(PlantopiaBiomes.RUBY_WOODS)
             .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
-            .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
+            .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA)
             .add(PlantopiaBiomes.PRAIRIE);
         IS_MARSH.add(PlantopiaBiomes.MARSH, PlantopiaBiomes.DEAD_MARSH);
         IS_PALE.add(PlantopiaBiomes.PALE_GROVE);
@@ -71,7 +72,12 @@ public class PlantopiaBiomeTagProvider extends BiomeTagsProvider implements Plan
         SPAWNS_COLD_VARIANT_FROGS.addTag(PlantopiaBiomeTags.IS_SNOWY);
         IS_SNOWY
             .add(PlantopiaBiomes.SNOWY_ASPEN_FOREST, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
-            .add(PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA);
+            .add(PlantopiaBiomes.SNOWY_CONIFEROUS_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA);
+
+        IS_SEASONAL
+            .add(PlantopiaBiomes.SEASONAL_FOREST, PlantopiaBiomes.SEASONAL_DARK_FOREST)
+            .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.AMBER_THICKET)
+            .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING);
 
         saveAll();
     }

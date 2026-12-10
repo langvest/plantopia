@@ -395,17 +395,6 @@ public interface PlantopiaTreeFeatures {
             ))
     );
 
-    ResourceKey<ConfiguredFeature<?, ?>> BIRCH_BEES_0002_CATKIN_055 = declareFeature(
-        "birch_bees_0002_catkin_055",
-        PlantopiaFeatureDeclaration.builder()
-            .feature(deciduousTree(context ->
-                createBirchTree(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES)
-                    .ignoreVines()
-                    .decorators(List.of(BIRCH_BASE_LOG_DECORATOR.get(), BEEHIVE_DECORATOR_0002, BIRCH_CATKIN_DECORATOR_055.get()))
-                    .build()
-            ))
-    );
-
     ResourceKey<ConfiguredFeature<?, ?>> THIN_BIRCH = declareFeature(
         "thin_birch",
         PlantopiaFeatureDeclaration.builder()
@@ -423,12 +412,12 @@ public interface PlantopiaTreeFeatures {
             .feature(deciduousTree(context ->
                 new TreeConfiguration.TreeConfigurationBuilder(
                     simpleProvider(Blocks.SPRUCE_LOG),
-                    new StraightTrunkPlacer(9, 2, 1),
+                    new StraightTrunkPlacer(11, 2, 1),
                     simpleProvider(Blocks.SPRUCE_LEAVES),
                     new SpruceFoliagePlacer(
                         UniformInt.of(2, 3),
                         UniformInt.of(0, 2),
-                        ConstantInt.of(2)
+                        UniformInt.of(3, 4)
                     ),
                     new TwoLayersFeatureSize(2, 0, 2)
                 ).ignoreVines().decorators(List.of(PINE_CONE_DECORATOR_00077.get())).build()

@@ -43,7 +43,7 @@ public interface PlantopiaArborealFeatures {
                         new WeightedPlacedFeature(PlacementUtils.inlinePlaced(features.getOrThrow(TreeFeatures.HUGE_BROWN_MUSHROOM)), 0.025F),
                         new WeightedPlacedFeature(PlacementUtils.inlinePlaced(features.getOrThrow(TreeFeatures.HUGE_RED_MUSHROOM)), 0.05F),
                         new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.SEASONAL_DARK_OAK_LITTER_055), 0.6666667F),
-                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.BIRCH_BEES_0002_CATKIN_055), 0.2F),
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.BIRCH_BEES_0002_PLACED), 0.2F),
                         new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.FANCY_OAK_CHECKED), 0.1F)
                     ),
                     placements.getOrThrow(TreePlacements.OAK_CHECKED)
@@ -63,9 +63,9 @@ public interface PlantopiaArborealFeatures {
                         new WeightedPlacedFeature(placements.getOrThrow(yellowMaple.treeBees0002litter055), 0.15F),
                         new WeightedPlacedFeature(placements.getOrThrow(yellowMaple.lushTreeBees0002litter055), 0.15F),
                         new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.FANCY_OAK_BEES_0002), 0.1F),
-                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.PINE_CHECKED), 0.15F),
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.PINE_CHECKED), 0.1333334F),
                         new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.SPRUCE_CHECKED), 0.15F),
-                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TALL_OAK_BEES_0002), 0.1333334F),
+                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TALL_OAK_BEES_0002), 0.15F),
                         new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TALL_SPRUCE_CHECKED), 0.1333334F)
                     ),
                     placements.getOrThrow(TreePlacements.OAK_BEES_0002)
@@ -102,13 +102,13 @@ public interface PlantopiaArborealFeatures {
 
                 return new RandomFeatureConfiguration(
                     List.of(
-                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.SPRUCE_CHECKED), 0.1333334F),
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.SPRUCE_CHECKED), 0.1F),
                         new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.PINE_CHECKED), 0.2F),
                         new WeightedPlacedFeature(placements.getOrThrow(orangeMaple.treeBees0002litter055), 0.25F),
                         new WeightedPlacedFeature(placements.getOrThrow(orangeMaple.lushTreeBees0002litter055), 0.3F),
-                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.BIRCH_BEES_0002_CATKIN_055), 0.2333334F),
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.BIRCH_BEES_0002_PLACED), 0.2333334F),
+                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TALL_SPRUCE_CHECKED), 0.15F),
                         new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TALL_OAK_BEES_0002), 0.15F),
-                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TALL_SPRUCE_CHECKED), 0.1333334F),
                         new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.FANCY_OAK_BEES_0002), 0.1F)
                     ),
                     placements.getOrThrow(TreePlacements.OAK_BEES_0002)
@@ -127,7 +127,7 @@ public interface PlantopiaArborealFeatures {
 
                 return new RandomFeatureConfiguration(
                     List.of(
-                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.BIRCH_BEES_0002_CATKIN_055), 0.03F),
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.BIRCH_BEES_0002_PLACED), 0.03F),
                         new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.OAK_BEES_0002), 0.05F),
                         new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.FANCY_OAK_BEES_0002), 0.01F),
                         new WeightedPlacedFeature(placements.getOrThrow(yellowMaple.treeBees0002litter055), 0.25F),
@@ -151,7 +151,10 @@ public interface PlantopiaArborealFeatures {
                 return new RandomFeatureConfiguration(
                     List.of(
                         new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TINY_YELLOW_ASPEN_CHECKED), 0.15F),
-                        new WeightedPlacedFeature(placements.getOrThrow(yellowMaple.fancyTreeBees0002litter055), 0.1F)
+                        new WeightedPlacedFeature(placements.getOrThrow(yellowMaple.fancyTreeBees0002litter055), 0.1F),
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.SPRUCE_CHECKED), 0.15F),
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.PINE_CHECKED), 0.1333334F),
+                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TALL_SPRUCE_CHECKED), 0.1F)
                     ),
                     placements.getOrThrow(PlantopiaPlacements.YELLOW_ASPEN_BEES_0002_LITTER_055)
                 );
@@ -167,8 +170,10 @@ public interface PlantopiaArborealFeatures {
 
                 return new RandomFeatureConfiguration(
                     List.of(
-                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.THIN_YELLOW_ASPEN_LITTER_055), 0.4333334F),
+                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.THIN_YELLOW_ASPEN_LITTER_055), 0.4F),
                         new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TINY_YELLOW_ASPEN_CHECKED), 0.3F),
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.SPRUCE_CHECKED), 0.2F),
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.PINE_CHECKED), 0.15F),
                         new WeightedPlacedFeature(placements.getOrThrow(yellowMaple.fancyTreeBees0002litter055), 0.1F)
                     ),
                     placements.getOrThrow(PlantopiaPlacements.YELLOW_ASPEN_BEES_0002_LITTER_055)
@@ -187,6 +192,7 @@ public interface PlantopiaArborealFeatures {
                     List.of(
                         new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.SPRUCE_CHECKED), 0.35F),
                         new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.PINE_CHECKED), 0.2F),
+                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TALL_SPRUCE_CHECKED), 0.1333334F),
                         new WeightedPlacedFeature(placements.getOrThrow(PlantopiaPlacements.TINY_RED_ASPEN_CHECKED), 0.15F),
                         new WeightedPlacedFeature(placements.getOrThrow(redMaple.fancyTreeBees0002), 0.1F)
                     ),
@@ -351,8 +357,8 @@ public interface PlantopiaArborealFeatures {
             }))
     );
 
-    ResourceKey<ConfiguredFeature<?, ?>> TREES_FIR_GLADE = declareFeature(
-        compileNameFrom(TREES, PlantopiaBiomes.FIR_GLADE),
+    ResourceKey<ConfiguredFeature<?, ?>> TREES_CONIFEROUS_GLADE = declareFeature(
+        compileNameFrom(TREES, PlantopiaBiomes.CONIFEROUS_GLADE),
         PlantopiaFeatureDeclaration.builder()
             .feature(randomSelector(context -> {
                 var placements = lookupPlacements(context);

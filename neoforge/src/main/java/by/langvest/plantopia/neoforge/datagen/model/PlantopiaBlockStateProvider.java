@@ -107,7 +107,7 @@ public class PlantopiaBlockStateProvider extends BlockStateProvider {
         spikyGrassBlock(PlantopiaBlocks.TALL_SPIKY_GRASS.get());
         hugeChanterelleBlock(PlantopiaBlocks.CHANTERELLE_BLOCK.get());
         deadwoodLeavesBlock(PlantopiaKits.DEADWOOD.leaves.get());
-        birchCatkinBlock(PlantopiaBlocks.BIRCH_CATKIN.get());
+//        birchCatkinBlock(PlantopiaBlocks.BIRCH_CATKIN.get());
         pineConeBlock(PlantopiaBlocks.PINE_CONE.get());
 
         checkAll();
@@ -693,27 +693,27 @@ public class PlantopiaBlockStateProvider extends BlockStateProvider {
 
     /* CUSTOM MODELS GENERATION ******************************************/
 
-    private void birchCatkinBlock(Block block) {
-        String baseName = nameOf(block);
-
-        var texture = texture(baseName);
-        var itemTexture = itemTexture(baseName);
-        var model = crossWithAOModel(baseName, Direction.UP, texture);
-
-        generatedItemModel(baseName, itemTexture);
-        simpleBlock(block, model);
-    }
+//    private void birchCatkinBlock(Block block) {
+//        String baseName = nameOf(block);
+//
+//        var texture = texture(baseName);
+//        var itemTexture = itemTexture(baseName);
+//        var model = crossWithAOModel(baseName, Direction.UP, texture);
+//
+//        generatedItemModel(baseName, itemTexture);
+//        simpleBlock(block, model);
+//    }
 
     private void pineConeBlock(Block block) {
         String baseName = nameOf(block);
 
         var texture = texture(baseName);
-        var itemTexture = itemTexture(baseName);
+//        var itemTexture = itemTexture(baseName);
 
         var modelDown = crossWithAOModel(baseName + "_down", Direction.UP, texture);
         var modelUp = crossWithAOModel(baseName + "_up", Direction.DOWN, texture);
 
-        generatedItemModel(baseName, itemTexture);
+        generatedItemModel(baseName, texture);
 
         getVariantBuilder(block).forAllStates(state -> {
             var direction = state.getValue(PlantopiaPineconeBlock.DIRECTION);

@@ -55,11 +55,11 @@ public interface PlantopiaMiscOverworldPlacements {
             )
     );
 
-    ResourceKey<PlacedFeature> TUFF_BOULDER = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.TUFF_BOULDER),
+    ResourceKey<PlacedFeature> MOSSY_TUFF_BOULDER = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.MOSSY_TUFF_BOULDER),
         PlantopiaPlacementDeclaration.builder()
             .step(GenerationStep.Decoration.UNDERGROUND_DECORATION)
-            .feature(PlantopiaFeatures.TUFF_BOULDER)
+            .feature(PlantopiaFeatures.MOSSY_TUFF_BOULDER)
             .modifiers(context -> List.of(
                 PlantopiaRarityFilter.onAverageOnceEvery(6),
                 InSquarePlacement.spread(),
@@ -67,6 +67,7 @@ public interface PlantopiaMiscOverworldPlacements {
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
+                .add(PlantopiaBiomes.MUDDY_RIVER)
                 .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
             )
     );
@@ -187,7 +188,7 @@ public interface PlantopiaMiscOverworldPlacements {
                 .add(PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
-                .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA)
+                .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.SNOWY_CONIFEROUS_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA)
                 .add(PlantopiaBiomes.PRAIRIE)
             )
     );

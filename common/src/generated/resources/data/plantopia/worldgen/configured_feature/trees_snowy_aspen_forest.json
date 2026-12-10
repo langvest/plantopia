@@ -12,6 +12,10 @@
                 "feature": "minecraft:pine_checked"
             },
             {
+                "chance": 0.1333334,
+                "feature": "plantopia:tall_spruce_checked"
+            },
+            {
                 "chance": 0.15,
                 "feature": "plantopia:tiny_red_aspen_checked"
             },

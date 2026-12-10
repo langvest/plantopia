@@ -1,6 +1,5 @@
 package by.langvest.plantopia.worldgen.feature;
 
-import by.langvest.plantopia.block.PlantopiaBlocks;
 import by.langvest.plantopia.block.special.PlantopiaBalkBlock;
 import by.langvest.plantopia.block.special.PlantopiaPineconeBlock;
 import by.langvest.plantopia.kit.PlantopiaKits;
@@ -50,7 +49,7 @@ public final class PlantopiaTreeFeatureUtils {
 
     public static final Supplier<TreeDecorator> BIRCH_BASE_LOG_DECORATOR = () -> new PlantopiaAlterBaseLogDecorator(simpleProvider(PlantopiaKits.BIRCH.baseLog.get()));
     public static final Supplier<TreeDecorator> BIRCH_BASE_BALK_DECORATOR = () -> new PlantopiaAlterBaseLogDecorator(simpleProvider(PlantopiaKits.BIRCH.baseBalk.get().defaultBlockState().setValue(BlockStateProperties.PERSISTENT, true)));
-    public static final Supplier<TreeDecorator> BIRCH_CATKIN_DECORATOR_055 = () -> new PlantopiaFruitDecorator(CHANCE_055, CHANCE_025, simpleProvider(PlantopiaBlocks.BIRCH_CATKIN.get()), Direction.DOWN);
+//    public static final Supplier<TreeDecorator> BIRCH_CATKIN_DECORATOR_055 = () -> new PlantopiaFruitDecorator(CHANCE_055, CHANCE_025, simpleProvider(PlantopiaBlocks.BIRCH_CATKIN.get()), Direction.DOWN);
     public static final Supplier<TreeDecorator> PINE_CONE_DECORATOR_00077 = () -> new PlantopiaFruitDecorator(1.0F, CHANCE_00077, simpleProvider(PlantopiaPineconeBlock.getStateForDirection(Direction.DOWN)), Direction.DOWN);
     public static final Supplier<TreeDecorator> UPWARD_PINE_CONE_DECORATOR_00033 = () -> new PlantopiaFruitDecorator(1.0F, CHANCE_00033, simpleProvider(PlantopiaPineconeBlock.getStateForDirection(Direction.UP)), Direction.UP);
     public static final Supplier<TreeDecorator> UPWARD_PINE_CONE_DECORATOR_00055 = () -> new PlantopiaFruitDecorator(1.0F, CHANCE_00055, simpleProvider(PlantopiaPineconeBlock.getStateForDirection(Direction.UP)), Direction.UP);
@@ -177,7 +176,7 @@ public final class PlantopiaTreeFeatureUtils {
             new PlantopiaStraightTrunkPlacer(
                 weightedListInt(values -> values
                     .add(UniformInt.of(9, 10), 3)
-                    .add(UniformInt.of(12, 13), 2)
+                    .add(UniformInt.of(13, 14), 2)
                 ), // baseHeight
                 UniformInt.of(0, 2) // bonusHeight
             ),
@@ -237,7 +236,7 @@ public final class PlantopiaTreeFeatureUtils {
             new PlantopiaStraightTrunkPlacer(
                 weightedListInt(values -> values
                     .add(UniformInt.of(7, 8), 3)
-                    .add(UniformInt.of(9, 10), 2)
+                    .add(UniformInt.of(10, 11), 2)
                 ), // baseHeight
                 UniformInt.of(0, 2), // bonusHeight
                 false // convertDirt

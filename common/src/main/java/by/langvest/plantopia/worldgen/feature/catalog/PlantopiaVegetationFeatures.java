@@ -1,6 +1,7 @@
 package by.langvest.plantopia.worldgen.feature.catalog;
 
 import by.langvest.plantopia.block.PlantopiaBlocks;
+import by.langvest.plantopia.block.special.PlantopiaAzollaBlock;
 import by.langvest.plantopia.block.special.PlantopiaCloverBlock;
 import by.langvest.plantopia.meta.object.PlantopiaBlockMeta;
 import by.langvest.plantopia.tag.PlantopiaBiomeTags;
@@ -768,6 +769,41 @@ public interface PlantopiaVegetationFeatures {
         patchNameOf(PlantopiaBlocks.PINK_CLOVER_BLOSSOM),
         PlantopiaFeatureDeclaration.builder()
             .feature(radialPatch(getCloverConfig(PlantopiaBlocks.PINK_CLOVER_BLOSSOM)))
+    );
+
+    ResourceKey<ConfiguredFeature<?, ?>> PATCH_AZOLLA = declareFeature(
+        patchNameOf(PlantopiaBlocks.AZOLLA),
+        PlantopiaFeatureDeclaration.builder()
+            .feature(radialPatch(context -> {
+                List<PlantopiaBlockPlacer> blocks = Lists.newArrayList();
+
+                blocks.add(new PlantopiaGradientBlockPlacer(
+                    weightedProvider(states -> {
+                        for (var direction : Direction.Plane.HORIZONTAL) {
+                            var state = PlantopiaBlocks.AZOLLA.get().defaultBlockState()
+                                .setValue(PlantopiaAzollaBlock.FACING, direction);
+
+                            states.add(state, 1);
+                        }
+
+                        return states;
+                    }),
+                    PlantopiaIntegerPropertyHolder.of(PlantopiaAzollaBlock.AMOUNT),
+                    0.68D,
+                    1
+                ));
+
+                return new PlantopiaRadialPatchConfiguration(
+                    ConstantInt.of(96), // tries
+                    UniformInt.of(5, 9), // xzSpread
+                    ConstantInt.of(0), // ySpread
+                    -0.172D, // sigma
+                    0.242D, // erosion
+                    blocks,
+                    Optional.of(BlockPredicate.ONLY_IN_AIR_PREDICATE),
+                    Optional.empty()
+                );
+            }))
     );
 
     ResourceKey<ConfiguredFeature<?, ?>> GRASS_PRAIRIE = declareFeature(

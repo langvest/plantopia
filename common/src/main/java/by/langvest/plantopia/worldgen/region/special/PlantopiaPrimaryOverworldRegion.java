@@ -136,8 +136,8 @@ public class PlantopiaPrimaryOverworldRegion extends PlantopiaRegion {
 
     @SuppressWarnings("unchecked")
     protected final ResourceKey<Biome>[][] PLANTOPIA_PLATEAU_BIOMES = new ResourceKey[][]{
-        { null, null, PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA },
-        { PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA },
+        { null, null, PlantopiaBiomes.SNOWY_CONIFEROUS_GLADE, PlantopiaBiomes.SNOWY_CONIFEROUS_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA },
+        { PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA },
         { null, null, PlantopiaBiomes.SEASONAL_FOREST, PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.SEASONAL_DARK_FOREST },
         { null, null, null, null, null },
         { null, null, null, null, null }

@@ -1,5 +1,6 @@
 package by.langvest.plantopia.worldgen.surface;
 
+import by.langvest.plantopia.block.PlantopiaBlocks;
 import by.langvest.plantopia.event.PlantopiaTerraBlenderEvent;
 import by.langvest.plantopia.worldgen.biome.catalog.PlantopiaBiomes;
 import by.langvest.plantopia.worldgen.noise.PlantopiaNoises;
@@ -54,7 +55,8 @@ public class PlantopiaSurfaceRules {
         var stone = makeStateRule(Blocks.STONE);
         var sand = makeStateRule(Blocks.SAND);
         var sandstone = makeStateRule(Blocks.SANDSTONE);
-        var mud = makeStateRule(Blocks.MUD);
+//        var mud = makeStateRule(Blocks.MUD);
+        var peat = makeStateRule(PlantopiaBlocks.PEAT.get());
         var andesite = makeStateRule(Blocks.ANDESITE);
         var tuff = makeStateRule(Blocks.TUFF);
 
@@ -100,7 +102,7 @@ public class PlantopiaSurfaceRules {
                 )
             ),
             ifTrue(isBiome(PlantopiaBiomes.GRAVELLY_RIVER), placeDeep(gravelOrStone, stone)),
-            ifTrue(isBiome(PlantopiaBiomes.MUDDY_RIVER), placeDeep(mud, stone)),
+            ifTrue(isBiome(PlantopiaBiomes.MUDDY_RIVER), placeDeep(peat, stone)),
             ifTrue(isBiome(PlantopiaBiomes.SANDY_RIVER), placeDeep(sandOrSandstone, sandstone)),
             ifTrue(
                 ON_FLOOR,
@@ -129,7 +131,7 @@ public class PlantopiaSurfaceRules {
                     ifTrue(
                         isBiome(PlantopiaBiomes.SEASONAL_ASPEN_FOREST),
                         ifTrue(
-                            noiseCondition(PlantopiaNoises.ROTTED_DIRT, 0.2D),
+                            noiseCondition(PlantopiaNoises.ROTTED_DIRT, 0.12D),
                             rottedDirt
                         )
                     )

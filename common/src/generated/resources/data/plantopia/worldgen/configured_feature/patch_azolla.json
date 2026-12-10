@@ -1,0 +1,77 @@
+{
+    "type": "plantopia:radial_patch",
+    "config": {
+        "blocks": [
+            {
+                "type": "plantopia:gradient_block",
+                "erosion": 0.68,
+                "property": {
+                    "Max": 4,
+                    "Min": 1,
+                    "Name": "segment_amount"
+                },
+                "provider": {
+                    "type": "minecraft:weighted_state_provider",
+                    "entries": [
+                        {
+                            "data": {
+                                "Name": "plantopia:azolla",
+                                "Properties": {
+                                    "facing": "north",
+                                    "segment_amount": "1"
+                                }
+                            },
+                            "weight": 1
+                        },
+                        {
+                            "data": {
+                                "Name": "plantopia:azolla",
+                                "Properties": {
+                                    "facing": "east",
+                                    "segment_amount": "1"
+                                }
+                            },
+                            "weight": 1
+                        },
+                        {
+                            "data": {
+                                "Name": "plantopia:azolla",
+                                "Properties": {
+                                    "facing": "south",
+                                    "segment_amount": "1"
+                                }
+                            },
+                            "weight": 1
+                        },
+                        {
+                            "data": {
+                                "Name": "plantopia:azolla",
+                                "Properties": {
+                                    "facing": "west",
+                                    "segment_amount": "1"
+                                }
+                            },
+                            "weight": 1
+                        }
+                    ]
+                },
+                "weight": 1
+            }
+        ],
+        "erosion": 0.242,
+        "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+        },
+        "sigma": -0.172,
+        "tries": 96,
+        "xz_spread": {
+            "type": "minecraft:uniform",
+            "value": {
+                "max_inclusive": 9,
+                "min_inclusive": 5
+            }
+        },
+        "y_spread": 0
+    }
+}

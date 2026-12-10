@@ -183,7 +183,7 @@ public class PlantopiaBlockTagProvider extends BlockTagsProvider implements Plan
 
         REPLACEABLE_BY_TREES
             .add(PlantopiaBlocks.BRANCHING_SHRUB.get(), PlantopiaBlocks.THORNY_SHRUB.get())
-            .add(PlantopiaBlocks.BIRCH_CATKIN.get(), PlantopiaBlocks.PINE_CONE.get())
+            .add(PlantopiaBlocks.PINE_CONE.get())
             .add(Blocks.SWEET_BERRY_BUSH)
             .addTag(PlantopiaBlockTags.COBBLESTONE_SHARDS)
             .addTag(BlockTags.FLOWERS);

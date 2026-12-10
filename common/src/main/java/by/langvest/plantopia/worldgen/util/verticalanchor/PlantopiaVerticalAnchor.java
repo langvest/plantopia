@@ -17,7 +17,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 @ParametersAreNonnullByDefault
 public abstract class PlantopiaVerticalAnchor {
     public static final Codec<PlantopiaVerticalAnchor> CODEC = PlantopiaRegistries.VERTICAL_ANCHOR_TYPE.byNameCodec().dispatch(PlantopiaVerticalAnchor::type, PlantopiaVerticalAnchorType::codec);
-    protected static final int SEA_LEVEL = 63;
+    public static final int SEA_LEVEL = 63;
 
     public abstract PlantopiaVerticalAnchorType<?> type();
 

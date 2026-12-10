@@ -2,9 +2,9 @@
     "values": [
         "plantopia:amber_thicket",
         "plantopia:boreal_forest",
+        "plantopia:coniferous_glade",
         "plantopia:dead_marsh",
         "plantopia:fen",
-        "plantopia:fir_glade",
         "plantopia:fir_taiga",
         "plantopia:gravelly_river",
         "plantopia:lavender_fields",
@@ -24,7 +24,7 @@
         "plantopia:seasonal_forest",
         "plantopia:snowy_aspen_clearing",
         "plantopia:snowy_aspen_forest",
-        "plantopia:snowy_fir_glade",
+        "plantopia:snowy_coniferous_glade",
         "plantopia:snowy_fir_taiga",
         "plantopia:temperate_glade"
     ]

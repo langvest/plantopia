@@ -93,7 +93,7 @@ public class PlantopiaBranchingShrubBlock extends Block implements SimpleWaterlo
                     .setValue(FACING, desiredFacing)
                     .setValue(BASE, false);
             }
-        } else if (mayPlaceOn(adjacentState, level, adjacentPos)) {
+        } else if (mayPlaceOn(adjacentState, level, adjacentPos, desiredFacing)) {
             return defaultBlockState()
                 .setValue(FACING, desiredFacing)
                 .setValue(BASE, true);
@@ -189,8 +189,10 @@ public class PlantopiaBranchingShrubBlock extends Block implements SimpleWaterlo
         };
     }
 
-    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.is(PlantopiaBlockTags.BRANCHING_SHRUB_MAY_PLACE_ON);
+    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos, Direction facing) {
+        if (!state.is(PlantopiaBlockTags.BRANCHING_SHRUB_MAY_PLACE_ON)) return false;
+        if (state.is(PlantopiaBlockTags.OVERGROWN_BLOCKS)) return facing == Direction.UP;
+        return true;
     }
 
     @Override
@@ -202,7 +204,7 @@ public class PlantopiaBranchingShrubBlock extends Block implements SimpleWaterlo
         var adjacentState = level.getBlockState(adjacentPos);
 
         if (isBase) {
-            return mayPlaceOn(adjacentState, level, adjacentPos);
+            return mayPlaceOn(adjacentState, level, adjacentPos, facing);
         }
 
         return adjacentState.is(this) && adjacentState.getValue(FACING) == facing;

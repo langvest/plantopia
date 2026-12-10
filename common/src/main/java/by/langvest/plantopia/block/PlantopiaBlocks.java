@@ -44,6 +44,7 @@ public class PlantopiaBlocks {
     public static final RegistryObject<Block> INFESTED_DIRT = registerBlock("infested_dirt", PlantopiaInfestedDirtBlock::new, MetaProperties.of(MetaType.DIRT).randomlyTicking().customModel().customDrop());
     public static final RegistryObject<Block> HOGWEED = registerBlock("hogweed", PlantopiaHogweedBlock::new, MetaProperties.of(MetaType.PLANT).strength(0.4F).order(PlantopiaOrderType.EXOTIC_PLANT).tripleHighPlant().doubleWide().customModel());
 
+    public static final RegistryObject<Block> PEAT = registerBlock("peat", MudBlock::new, MetaProperties.of(MetaType.MUD));
     public static final RegistryObject<Block> MOSSY_TUFF = registerBlock("mossy_tuff", Block::new, MetaProperties.of(MetaType.OVERGROWN_STONE).copyBehaviour(Blocks.TUFF).parent(() -> Blocks.TUFF).customModel());
 
     public static final RegistryObject<Block> CLOVER = registerBlock("clover", PlantopiaCloverBlock::new, MetaProperties.of(MetaType.CLOVER).replaceable().customModel().customDrop().compostable(Compostability.PLANT_1 * 0.75F));
@@ -180,7 +181,7 @@ public class PlantopiaBlocks {
     public static final RegistryObject<Block> ORANGE_LEAF_LITTER = registerBlock("orange_leaf_litter", PlantopiaLeafLitterBlock::new, MetaProperties.of(MetaType.LEAF_LITTER).mapColor(MapColor.COLOR_ORANGE).goesAfter(PlantopiaKits.MAPLE.orangeLeaves));
     public static final RegistryObject<Block> RED_LEAF_LITTER = registerBlock("red_leaf_litter", PlantopiaLeafLitterBlock::new, MetaProperties.of(MetaType.LEAF_LITTER).mapColor(MapColor.COLOR_RED).goesAfter(PlantopiaKits.MAPLE.redLeaves));
 
-    public static final RegistryObject<Block> BIRCH_CATKIN = registerBlock("birch_catkin", PlantopiaBirchCatkinBlock::new, MetaProperties.of(MetaType.TREE_FRUIT).customModel().dropSelfByShears().replaceable());
+//    public static final RegistryObject<Block> BIRCH_CATKIN = registerBlock("birch_catkin", PlantopiaBirchCatkinBlock::new, MetaProperties.of(MetaType.TREE_FRUIT).customModel().dropSelfByShears().replaceable());
     public static final RegistryObject<Block> PINE_CONE = registerBlock("pine_cone", PlantopiaPineconeBlock::new, MetaProperties.of(MetaType.TREE_FRUIT).customModel());
 
     public static final RegistryObject<Block> POTTED_GRASS = registerPottedBlock(nameOf(Blocks.GRASS), () -> Blocks.GRASS, PlantopiaTintType.GRASS);

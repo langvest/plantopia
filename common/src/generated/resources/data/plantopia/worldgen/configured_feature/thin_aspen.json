@@ -105,8 +105,8 @@
                         "data": {
                             "type": "minecraft:uniform",
                             "value": {
-                                "max_inclusive": 10,
-                                "min_inclusive": 9
+                                "max_inclusive": 11,
+                                "min_inclusive": 10
                             }
                         },
                         "weight": 2

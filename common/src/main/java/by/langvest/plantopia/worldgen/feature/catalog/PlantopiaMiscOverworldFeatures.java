@@ -74,8 +74,8 @@ public interface PlantopiaMiscOverworldFeatures {
             ))
     );
 
-    ResourceKey<ConfiguredFeature<?, ?>> TUFF_BOULDER = declareFeature(
-        compileNameFrom(Blocks.TUFF, BOULDER),
+    ResourceKey<ConfiguredFeature<?, ?>> MOSSY_TUFF_BOULDER = declareFeature(
+        compileNameFrom(MOSSY, Blocks.TUFF, BOULDER),
         PlantopiaFeatureDeclaration.builder()
             .feature(configuredFeature(PlantopiaFeatureTypes.BOULDER, context ->
                 new PlantopiaBoulderConfiguration(

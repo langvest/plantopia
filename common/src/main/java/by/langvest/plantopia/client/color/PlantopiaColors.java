@@ -8,6 +8,7 @@ import by.langvest.plantopia.meta.PlantopiaMetaBuckets;
 import by.langvest.plantopia.meta.property.PlantopiaTintType;
 import by.langvest.plantopia.tag.PlantopiaBiomeTags;
 import by.langvest.plantopia.util.helper.PlantopiaBlockHelper;
+import by.langvest.plantopia.worldgen.biome.catalog.PlantopiaBiomes;
 import by.langvest.plantopia.worldgen.noise.special.PlantopiaSimpleNoise;
 import by.langvest.toolkit.meta.SimpleMetaObject;
 import com.google.common.collect.Sets;
@@ -55,11 +56,15 @@ public class PlantopiaColors {
     public static final int DRY_FOLIAGE_COLOR = hexToInt("#a18962");
     public static final int PALE_DRY_FOLIAGE_COLOR = hexToInt("#A0A69C");
     public static final int PALE_FOLIAGE_COLOR = hexToInt("#8c927a");
-    public static final int GRAINY_GRASS_COLOR = hexToInt("#e5783a");
+    public static final int FLUFFY_GRASS_COLOR = hexToInt("#e5783a");
 
-    private static final PlantopiaColorResolver BIRCH_FOLIAGE_RESOLVER =  (biome, pos) -> biome.is(PlantopiaBiomeTags.IS_PALE) ? PALE_FOLIAGE_COLOR : FoliageColor.getBirchColor();
+    private static final PlantopiaColorResolver BIRCH_FOLIAGE_RESOLVER =  (biome, pos) -> {
+        if (biome.is(PlantopiaBiomeTags.IS_PALE)) return PALE_FOLIAGE_COLOR;
+        return FoliageColor.getBirchColor();
+    };
+
     private static final PlantopiaColorResolver DRY_FOLIAGE_RESOLVER = (biome, pos) -> biome.is(PlantopiaBiomeTags.IS_PALE) ? PALE_DRY_FOLIAGE_COLOR : DRY_FOLIAGE_COLOR;
-    private static final PlantopiaColorResolver GRAINY_GRASS_RESOLVER = (biome, pos) -> GRAINY_GRASS_COLOR;
+    private static final PlantopiaColorResolver FLUFFY_GRASS_RESOLVER = (biome, pos) -> FLUFFY_GRASS_COLOR;
 
     private static final EnumSet<ColorPhase> completedPhases = EnumSet.noneOf(ColorPhase.class);
 
@@ -180,7 +185,7 @@ public class PlantopiaColors {
         PlantopiaBlockColors.add(blockSet, (state, level, pos, tintIndex) -> {
             if (tintIndex == 0) return grassColor(level, pos);
             if (tintIndex == 1) {
-                int color = getBlockTint(level, pos, GRAINY_GRASS_RESOLVER, () -> GRAINY_GRASS_COLOR);
+                int color = getBlockTint(level, pos, FLUFFY_GRASS_RESOLVER, () -> FLUFFY_GRASS_COLOR);
 //                color = diversifyColor(color, pos, bigNoise, 0.03F, 0, 0.015F, 1.0F, 0.5F);
                 return diversifyColor(color, pos, smallNoise, 0.02F, 0, 0.01F, 0, 0.5F);
             }

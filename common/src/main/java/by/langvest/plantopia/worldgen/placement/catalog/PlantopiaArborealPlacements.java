@@ -58,7 +58,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_SEASONAL_ASPEN_FOREST = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_SEASONAL_ASPEN_FOREST),
-        treesDeclaration(PlantopiaFeatures.TREES_SEASONAL_ASPEN_FOREST, PlacementUtils.countExtra(10, 0.1F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_SEASONAL_ASPEN_FOREST, PlacementUtils.countExtra(12, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST)
             )
@@ -207,17 +207,17 @@ public interface PlantopiaArborealPlacements {
             )
     );
 
-    ResourceKey<PlacedFeature> TREES_FIR_GLADE = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.TREES_FIR_GLADE),
-        treesDeclaration(PlantopiaFeatures.TREES_FIR_GLADE, PlacementUtils.countExtra(2, 0.2F, 1))
+    ResourceKey<PlacedFeature> TREES_CONIFEROUS_GLADE = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.TREES_CONIFEROUS_GLADE),
+        treesDeclaration(PlantopiaFeatures.TREES_CONIFEROUS_GLADE, PlacementUtils.countExtra(2, 0.1F, 1))
             .biomes(biomes -> biomes
-                .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_GLADE)
+                .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.SNOWY_CONIFEROUS_GLADE)
             )
     );
 
     ResourceKey<PlacedFeature> TREES_FIR_TAIGA = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_FIR_TAIGA),
-        treesDeclaration(PlantopiaFeatures.TREES_FIR_TAIGA, PlacementUtils.countExtra(8, 0.2F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_FIR_TAIGA, PlacementUtils.countExtra(8, 0.1F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.FIR_TAIGA, PlantopiaBiomes.SNOWY_FIR_TAIGA)
             )
@@ -244,7 +244,7 @@ public interface PlantopiaArborealPlacements {
                         PlantopiaNoiseFilter.below(noise, noiseLevel, 0.1F)
                     ),
                     List.of(
-                        PlantopiaRarityFilter.onAverageOnceEvery(6),
+                        PlantopiaRarityFilter.onAverageOnceEvery(4),
                         InSquarePlacement.spread()
                     )
                 ),

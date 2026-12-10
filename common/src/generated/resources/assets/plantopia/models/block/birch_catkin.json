@@ -1,6 +1,0 @@
-{
-    "parent": "plantopia:block/cross_with_ao_up",
-    "textures": {
-        "cross": "plantopia:block/birch_catkin"
-    }
-}

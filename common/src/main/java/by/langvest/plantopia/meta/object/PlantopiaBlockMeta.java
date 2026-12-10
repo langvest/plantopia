@@ -593,6 +593,10 @@ public class PlantopiaBlockMeta extends SimpleMetaObject<Block> {
             .copyBehaviour(Blocks.DIRT)
             .makeType("dirt");
 
+        public static final MetaType MUD = MetaProperties.of(DIRT)
+            .copyBehaviour(Blocks.MUD)
+            .makeType("mud");
+
         public static final MetaType GRASS_BLOCK = MetaProperties.of(DIRT)
             .copyBehaviour(Blocks.GRASS_BLOCK)
             .cutoutMippedRender()

@@ -1,7 +1,7 @@
 {
     "values": [
         "minecraft:snowy_plains",
-        "plantopia:fir_glade",
-        "plantopia:snowy_fir_glade"
+        "plantopia:coniferous_glade",
+        "plantopia:snowy_coniferous_glade"
     ]
 }

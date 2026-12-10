@@ -4,12 +4,20 @@
         "default": "plantopia:yellow_aspen_bees_0002_litter_055",
         "features": [
             {
-                "chance": 0.4333334,
+                "chance": 0.4,
                 "feature": "plantopia:thin_yellow_aspen_litter_055_checked"
             },
             {
                 "chance": 0.3,
                 "feature": "plantopia:tiny_yellow_aspen_checked"
+            },
+            {
+                "chance": 0.2,
+                "feature": "minecraft:spruce_checked"
+            },
+            {
+                "chance": 0.15,
+                "feature": "minecraft:pine_checked"
             },
             {
                 "chance": 0.1,

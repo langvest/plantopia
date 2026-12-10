@@ -43,7 +43,7 @@
                 [
                     {
                         "type": "plantopia:rarity_filter",
-                        "chance": 6.0
+                        "chance": 4.0
                     },
                     {
                         "type": "minecraft:in_square"

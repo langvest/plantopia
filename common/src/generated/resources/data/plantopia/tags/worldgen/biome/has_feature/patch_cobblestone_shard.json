@@ -26,8 +26,8 @@
         "minecraft:windswept_savanna",
         "plantopia:amber_thicket",
         "plantopia:boreal_forest",
+        "plantopia:coniferous_glade",
         "plantopia:dead_marsh",
-        "plantopia:fir_glade",
         "plantopia:lavender_fields",
         "plantopia:marsh",
         "plantopia:oak_forest",
@@ -40,7 +40,7 @@
         "plantopia:seasonal_forest",
         "plantopia:snowy_aspen_clearing",
         "plantopia:snowy_aspen_forest",
-        "plantopia:snowy_fir_glade",
+        "plantopia:snowy_coniferous_glade",
         "plantopia:snowy_fir_taiga",
         "plantopia:temperate_glade"
     ]

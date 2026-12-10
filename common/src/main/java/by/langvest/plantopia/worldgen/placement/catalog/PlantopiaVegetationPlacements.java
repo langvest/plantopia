@@ -18,9 +18,13 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.valueproviders.*;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.heightproviders.ConstantHeight;
 import net.minecraft.world.level.levelgen.placement.*;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -53,7 +57,7 @@ public interface PlantopiaVegetationPlacements {
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.SEASONAL_FOREST)
                 .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
-                .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA)
             )
     );
 
@@ -72,8 +76,8 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.RUBY_WOODS)
                 .add(PlantopiaBiomes.SNOWY_ASPEN_FOREST, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE)
-                .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
-                .add(PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA)
+                .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.SNOWY_CONIFEROUS_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA)
             )
     );
 
@@ -247,7 +251,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.FEN)
                 .add(PlantopiaBiomes.PALE_GROVE)
-                .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA)
                 .add(PlantopiaBiomes.PRAIRIE)
             )
     );
@@ -270,7 +274,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(Biomes.SNOWY_PLAINS)
                 .add(Biomes.GROVE, Biomes.SNOWY_TAIGA, Biomes.SNOWY_BEACH)
                 .add(PlantopiaBiomes.SNOWY_ASPEN_FOREST, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
-                .add(PlantopiaBiomes.SNOWY_FIR_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA)
+                .add(PlantopiaBiomes.SNOWY_CONIFEROUS_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA)
             )
     );
 
@@ -306,7 +310,6 @@ public interface PlantopiaVegetationPlacements {
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
-                .add(Biomes.DARK_FOREST)
                 .add(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA)
                 .add(PlantopiaBiomes.SEASONAL_FOREST, PlantopiaBiomes.SEASONAL_DARK_FOREST)
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.AMBER_THICKET)
@@ -329,25 +332,25 @@ public interface PlantopiaVegetationPlacements {
 //            )
 //    );
 
-    ResourceKey<PlacedFeature> PATCH_SPIKY_GRASS = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.PATCH_SPIKY_GRASS),
-        PlantopiaPlacementDeclaration.builder()
-            .feature(PlantopiaFeatures.PATCH_SPIKY_GRASS)
-            .modifiers(context -> List.of(
-                PlantopiaRarityFilter.onAverageOnceEvery(2.16F, 4.32F),
-                CountPlacement.of(weightedListInt(values -> values
-                    .add(ConstantInt.of(1), 3)
-                    .add(ConstantInt.of(2), 2)
-                    .add(ConstantInt.of(3), 1)
-                )),
-                InSquarePlacement.spread(),
-                PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
-                BiomeFilter.biome()
-            ))
-            .biomes(biomes -> biomes
-                .addTag(BiomeTags.IS_SAVANNA)
-            )
-    );
+//    ResourceKey<PlacedFeature> PATCH_SPIKY_GRASS = declarePlacement(
+//        compileNameFrom(PlantopiaFeatures.PATCH_SPIKY_GRASS),
+//        PlantopiaPlacementDeclaration.builder()
+//            .feature(PlantopiaFeatures.PATCH_SPIKY_GRASS)
+//            .modifiers(context -> List.of(
+//                PlantopiaRarityFilter.onAverageOnceEvery(2.16F, 4.32F),
+//                CountPlacement.of(weightedListInt(values -> values
+//                    .add(ConstantInt.of(1), 3)
+//                    .add(ConstantInt.of(2), 2)
+//                    .add(ConstantInt.of(3), 1)
+//                )),
+//                InSquarePlacement.spread(),
+//                PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+//                BiomeFilter.biome()
+//            ))
+//            .biomes(biomes -> biomes
+////                .addTag(BiomeTags.IS_SAVANNA)
+//            )
+//    );
 
     ResourceKey<PlacedFeature> PATCH_TANSY = declarePlacement(
         compileNameFrom(PlantopiaFeatures.PATCH_TANSY),
@@ -513,7 +516,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST)
                 .add(PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.FIR_TAIGA)
-                .add(PlantopiaBiomes.FIR_GLADE)
+                .add(PlantopiaBiomes.CONIFEROUS_GLADE)
             )
     );
 
@@ -614,7 +617,7 @@ public interface PlantopiaVegetationPlacements {
             ))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.RUBY_WOODS)
-                .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA)
             )
     );
 
@@ -952,7 +955,7 @@ public interface PlantopiaVegetationPlacements {
             ))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)
-                .add(PlantopiaBiomes.FIR_GLADE)
+                .add(PlantopiaBiomes.CONIFEROUS_GLADE)
 //                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
@@ -988,17 +991,34 @@ public interface PlantopiaVegetationPlacements {
             .biomes(biomes -> biomes
                 .apply(PlantopiaPlacementUtils::addVanillaSwampBiomes)
                 .apply(PlantopiaPlacementUtils::addCascadesBiomes)
-                .add(Biomes.TAIGA, Biomes.SNOWY_TAIGA, Biomes.DARK_FOREST)
+                .add(Biomes.TAIGA, Biomes.SNOWY_TAIGA)
                 .add(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA)
                 .addTag(BiomeTags.IS_JUNGLE)
                 .addTag(BiomeTags.IS_BADLANDS)
                 .addTag(BiomeTags.IS_SAVANNA)
-                .add(PlantopiaBiomes.SEASONAL_DARK_FOREST, PlantopiaBiomes.SEASONAL_FOREST)
+                .add(PlantopiaBiomes.SEASONAL_FOREST)
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.RUBY_WOODS, PlantopiaBiomes.AMBER_THICKET)
                 .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SNOWY_ASPEN_FOREST)
                 .add(PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.FIR_TAIGA)
                 .add(PlantopiaBiomes.SNOWY_FIR_TAIGA)
+            )
+    );
+
+    ResourceKey<PlacedFeature> PATCH_BRANCHING_SHRUB_2 = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.PATCH_BRANCHING_SHRUB, 2),
+        PlantopiaPlacementDeclaration.builder()
+            .feature(PlantopiaFeatures.PATCH_BRANCHING_SHRUB)
+            .modifiers(context -> List.of(
+                PlantopiaRarityFilter.onAverageOnceEvery(4.12F),
+                CountPlacement.of(UniformInt.of(1, 2)),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_TOP_SOLID,
+                PlantopiaRangeFilter.above(PlantopiaVerticalAnchor.seaLevel()),
+                BiomeFilter.biome()
+            ))
+            .biomes(biomes -> biomes
+                .add(Biomes.DARK_FOREST, PlantopiaBiomes.SEASONAL_DARK_FOREST)
             )
     );
 
@@ -1016,8 +1036,8 @@ public interface PlantopiaVegetationPlacements {
             ))
             .biomes(biomes -> biomes
                 .add(Biomes.SNOWY_PLAINS)
-                .add(PlantopiaBiomes.SNOWY_FIR_GLADE)
-                .add(PlantopiaBiomes.FIR_GLADE)
+                .add(PlantopiaBiomes.SNOWY_CONIFEROUS_GLADE)
+                .add(PlantopiaBiomes.CONIFEROUS_GLADE)
             )
     );
 
@@ -1094,7 +1114,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
-                .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA)
             )
     );
 
@@ -1108,7 +1128,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.RUBY_WOODS)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
-                .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA)
                 .add(PlantopiaBiomes.PRAIRIE)
             )
     );
@@ -1123,8 +1143,47 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.RUBY_WOODS)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
-                .add(PlantopiaBiomes.FIR_GLADE, PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA)
                 .add(PlantopiaBiomes.PRAIRIE)
+            )
+    );
+
+    ResourceKey<PlacedFeature> PATCH_AZOLLA = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.PATCH_AZOLLA),
+        PlantopiaPlacementDeclaration.builder()
+            .step(GenerationStep.Decoration.TOP_LAYER_MODIFICATION)
+            .feature(PlantopiaFeatures.PATCH_AZOLLA)
+            .modifiers(context -> List.of(
+                CountPlacement.of(8),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(ConstantHeight.of(VerticalAnchor.absolute(PlantopiaVerticalAnchor.SEA_LEVEL))),
+                BiomeFilter.biome(),
+                BlockPredicateFilter.forPredicate(
+                    BlockPredicate.allOf(
+                        BlockPredicate.matchesFluids(BlockPos.ZERO.below(), Fluids.WATER),
+                        BlockPredicate.anyOf(
+                            BlockPredicate.solid(BlockPos.ZERO.below().north()),
+                            BlockPredicate.solid(BlockPos.ZERO.below().north().east()),
+                            BlockPredicate.solid(BlockPos.ZERO.below().east()),
+                            BlockPredicate.solid(BlockPos.ZERO.below().east().south()),
+                            BlockPredicate.solid(BlockPos.ZERO.below().south()),
+                            BlockPredicate.solid(BlockPos.ZERO.below().south().west()),
+                            BlockPredicate.solid(BlockPos.ZERO.below().west()),
+                            BlockPredicate.solid(BlockPos.ZERO.below().west().north()),
+                            BlockPredicate.solid(BlockPos.ZERO.north()),
+                            BlockPredicate.solid(BlockPos.ZERO.north().east()),
+                            BlockPredicate.solid(BlockPos.ZERO.east()),
+                            BlockPredicate.solid(BlockPos.ZERO.east().south()),
+                            BlockPredicate.solid(BlockPos.ZERO.south()),
+                            BlockPredicate.solid(BlockPos.ZERO.south().west()),
+                            BlockPredicate.solid(BlockPos.ZERO.west()),
+                            BlockPredicate.solid(BlockPos.ZERO.west().north())
+                        )
+                    )
+                )
+            ))
+            .biomes(biomes -> biomes
+                .add(PlantopiaBiomes.MUDDY_RIVER)
             )
     );
 

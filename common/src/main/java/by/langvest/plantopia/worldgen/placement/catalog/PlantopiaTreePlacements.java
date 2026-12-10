@@ -109,11 +109,6 @@ public interface PlantopiaTreePlacements {
         checkedTreeDeclaration(PlantopiaFeatures.DEADWOOD_SPIRE, PlantopiaKits.DEADWOOD.sapling)
     );
 
-    ResourceKey<PlacedFeature> BIRCH_BEES_0002_CATKIN_055 = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.BIRCH_BEES_0002_CATKIN_055),
-        checkedTreeDeclaration(PlantopiaFeatures.BIRCH_BEES_0002_CATKIN_055, Blocks.BIRCH_SAPLING)
-    );
-
     ResourceKey<PlacedFeature> THIN_BIRCH_CHECKED = declarePlacement(
         compileNameFrom(PlantopiaFeatures.THIN_BIRCH, CHECKED),
         checkedTreeDeclaration(PlantopiaFeatures.THIN_BIRCH, Blocks.BIRCH_SAPLING)

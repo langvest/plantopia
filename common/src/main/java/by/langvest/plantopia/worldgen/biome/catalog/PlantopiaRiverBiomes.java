@@ -66,6 +66,7 @@ public interface PlantopiaRiverBiomes {
         PlantopiaBiomeDeclaration.builder()
             .addSpawn(MobCategory.WATER_CREATURE, EntityType.SQUID, 2, 1, 4)
             .addSpawn(MobCategory.WATER_AMBIENT, EntityType.SALMON, 5, 1, 5)
+            .addSpawn(MobCategory.CREATURE, EntityType.FROG, 6, 2, 4)
             .addSpawn(MobCategory.MONSTER, EntityType.DROWNED, 100, 1, 1)
             .applySpawn(BiomeDefaultFeatures::commonSpawns)
             .applyGeneration(PlantopiaOverworldBiomes::globalOverworldGeneration)
@@ -79,8 +80,10 @@ public interface PlantopiaRiverBiomes {
             .hasPrecipitation(true)
             .temperature(0.5F)
             .downfall(0.5F)
-            .grassColorOverride("#8fb354")
+            .grassColorOverride("#8cad41")
             .foliageColorOverride("#71A74D")
+            .waterColor("#3b599d") // #1341A1, #3d538a
+            .waterFogColor("#41412b") // #656752
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
     );
 }

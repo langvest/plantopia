@@ -1,6 +1,0 @@
-{
-    "type": "forge:add_features",
-    "biomes": "#plantopia:has_feature/trees_fir_glade",
-    "features": "plantopia:trees_fir_glade",
-    "step": "vegetal_decoration"
-}

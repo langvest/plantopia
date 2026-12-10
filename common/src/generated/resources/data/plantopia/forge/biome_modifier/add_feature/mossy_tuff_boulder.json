@@ -1,0 +1,6 @@
+{
+    "type": "forge:add_features",
+    "biomes": "#plantopia:has_feature/mossy_tuff_boulder",
+    "features": "plantopia:mossy_tuff_boulder",
+    "step": "underground_decoration"
+}

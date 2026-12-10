@@ -1,6 +1,5 @@
 package by.langvest.plantopia.mixin.item.special;
 
-import by.langvest.plantopia.block.PlantopiaBlocks;
 import by.langvest.plantopia.block.special.PlantopiaAzollaBlock;
 import by.langvest.plantopia.block.special.PlantopiaPineconeBlock;
 import by.langvest.plantopia.kit.PlantopiaKits;
@@ -70,9 +69,9 @@ public abstract class PlantopiaBoneMealItemMixin {
 
     @Unique
     private static @Nullable Pair<BlockPos, BlockState> plantopia$getTreeFruitPlacement(Level level, BlockPos clickedPos, @NotNull BlockState clickedState) {
-        if (clickedState.is(Blocks.BIRCH_LEAVES)) {
-            return Pair.of(clickedPos.below(), PlantopiaBlocks.BIRCH_CATKIN.get().defaultBlockState());
-        }
+//        if (clickedState.is(Blocks.BIRCH_LEAVES)) {
+//            return Pair.of(clickedPos.below(), PlantopiaBlocks.BIRCH_CATKIN.get().defaultBlockState());
+//        }
 
         if (clickedState.is(Blocks.SPRUCE_LEAVES)) {
             return Pair.of(clickedPos.below(), PlantopiaPineconeBlock.getStateForDirection(Direction.DOWN));
