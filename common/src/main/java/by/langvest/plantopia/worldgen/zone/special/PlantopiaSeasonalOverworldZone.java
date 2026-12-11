@@ -16,7 +16,7 @@ public class PlantopiaSeasonalOverworldZone extends PlantopiaRegularOverworldZon
         { null, null, null, null, null },
         { Biomes.PLAINS, PlantopiaBiomes.PRAIRIE, PlantopiaBiomes.SEASONAL_FOREST, PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.RUBY_WOODS },
         { Biomes.PLAINS, PlantopiaBiomes.PRAIRIE, PlantopiaBiomes.SEASONAL_FOREST, PlantopiaBiomes.AMBER_THICKET, PlantopiaBiomes.SEASONAL_DARK_FOREST },
-        { null, null, PlantopiaBiomes.OAK_FOREST, null, null },
+        { null, null, null, PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST },
         { null, null, null, null, null }
     };
 
@@ -25,7 +25,7 @@ public class PlantopiaSeasonalOverworldZone extends PlantopiaRegularOverworldZon
         { null, null, PlantopiaBiomes.SNOWY_ASPEN_CLEARING, PlantopiaBiomes.SNOWY_ASPEN_FOREST, PlantopiaBiomes.SNOWY_FIR_TAIGA },
         { null, null, null, PlantopiaBiomes.RUBY_WOODS, PlantopiaBiomes.FIR_TAIGA },
         { null, null, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING, PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.AMBER_THICKET },
-        { null, null, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST, null, null },
+        { null, null, null, null, null },
         { null, null, null, null, null }
     };
 
@@ -34,7 +34,7 @@ public class PlantopiaSeasonalOverworldZone extends PlantopiaRegularOverworldZon
         { null, null, PlantopiaBiomes.SNOWY_CONIFEROUS_GLADE, PlantopiaBiomes.SNOWY_CONIFEROUS_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA },
         { null, null, PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA },
         { null, null, PlantopiaBiomes.SEASONAL_FOREST, PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.SEASONAL_DARK_FOREST },
-        { null, null, null, null, null },
+        { null, null, null, PlantopiaBiomes.OAK_FOREST, PlantopiaBiomes.OLD_GROWTH_OAK_FOREST },
         { null, null, null, null, null }
     };
 

@@ -8,7 +8,6 @@ import by.langvest.plantopia.meta.PlantopiaMetaBuckets;
 import by.langvest.plantopia.meta.property.PlantopiaTintType;
 import by.langvest.plantopia.tag.PlantopiaBiomeTags;
 import by.langvest.plantopia.util.helper.PlantopiaBlockHelper;
-import by.langvest.plantopia.worldgen.biome.catalog.PlantopiaBiomes;
 import by.langvest.plantopia.worldgen.noise.special.PlantopiaSimpleNoise;
 import by.langvest.toolkit.meta.SimpleMetaObject;
 import com.google.common.collect.Sets;
@@ -56,14 +55,18 @@ public class PlantopiaColors {
     public static final int DRY_FOLIAGE_COLOR = hexToInt("#a18962");
     public static final int PALE_DRY_FOLIAGE_COLOR = hexToInt("#A0A69C");
     public static final int PALE_FOLIAGE_COLOR = hexToInt("#8c927a");
-    public static final int FLUFFY_GRASS_COLOR = hexToInt("#e5783a");
+    public static final int FLUFFY_GRASS_COLOR = hexToInt("#e17334");
 
     private static final PlantopiaColorResolver BIRCH_FOLIAGE_RESOLVER =  (biome, pos) -> {
         if (biome.is(PlantopiaBiomeTags.IS_PALE)) return PALE_FOLIAGE_COLOR;
         return FoliageColor.getBirchColor();
     };
 
-    private static final PlantopiaColorResolver DRY_FOLIAGE_RESOLVER = (biome, pos) -> biome.is(PlantopiaBiomeTags.IS_PALE) ? PALE_DRY_FOLIAGE_COLOR : DRY_FOLIAGE_COLOR;
+    private static final PlantopiaColorResolver DRY_FOLIAGE_RESOLVER = (biome, pos) -> {
+        if (biome.is(PlantopiaBiomeTags.IS_PALE)) return PALE_DRY_FOLIAGE_COLOR;
+        return DRY_FOLIAGE_COLOR;
+    };
+
     private static final PlantopiaColorResolver FLUFFY_GRASS_RESOLVER = (biome, pos) -> FLUFFY_GRASS_COLOR;
 
     private static final EnumSet<ColorPhase> completedPhases = EnumSet.noneOf(ColorPhase.class);
@@ -80,7 +83,7 @@ public class PlantopiaColors {
             seaShellBlocks();
             pottedFernBlock(Blocks.POTTED_FERN);
             birchLeavesBlock(Blocks.BIRCH_LEAVES);
-            grainyGrassBlock(PlantopiaBlocks.FLUFFY_GRASS.get(), PlantopiaBlocks.TALL_FLUFFY_GRASS.get());
+            fluffyGrassBlock(PlantopiaBlocks.FLUFFY_GRASS.get(), PlantopiaBlocks.TALL_FLUFFY_GRASS.get());
         });
     }
 
@@ -176,7 +179,7 @@ public class PlantopiaColors {
     }
 
     @SuppressWarnings("SameParameterValue")
-    private static void grainyGrassBlock(Block ...blocks) {
+    private static void fluffyGrassBlock(Block ...blocks) {
         var blockSet = Sets.newHashSet(blocks);
 
         var bigNoise = PlantopiaSimpleNoise.of(10.0D, 23, 456);
@@ -186,8 +189,7 @@ public class PlantopiaColors {
             if (tintIndex == 0) return grassColor(level, pos);
             if (tintIndex == 1) {
                 int color = getBlockTint(level, pos, FLUFFY_GRASS_RESOLVER, () -> FLUFFY_GRASS_COLOR);
-//                color = diversifyColor(color, pos, bigNoise, 0.03F, 0, 0.015F, 1.0F, 0.5F);
-                return diversifyColor(color, pos, smallNoise, 0.02F, 0, 0.01F, 0, 0.5F);
+                return diversifyColor(color, pos, smallNoise, 0.012F, 0, 0.012F, 0, 0.5F);
             }
             return noColor();
         });

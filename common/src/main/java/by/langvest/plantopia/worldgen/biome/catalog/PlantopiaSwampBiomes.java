@@ -1,5 +1,6 @@
 package by.langvest.plantopia.worldgen.biome.catalog;
 
+import by.langvest.plantopia.tag.PlantopiaBiomeTags;
 import by.langvest.plantopia.worldgen.biome.PlantopiaBiomeDeclaration;
 import by.langvest.toolkit.collection.catalog.Catalog;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
@@ -8,6 +9,7 @@ import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.Musics;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.AmbientMoodSettings;
@@ -42,6 +44,7 @@ public interface PlantopiaSwampBiomes {
             .grassColorOverride("#80be52")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_SWAMP))
+            .addTags(PlantopiaBiomeTags.IS_MARSH)
     );
 
     ResourceKey<Biome> DEAD_MARSH = declareBiome(
@@ -69,6 +72,8 @@ public interface PlantopiaSwampBiomes {
             .foliageColorOverride("#b7965b")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_SWAMP))
+            .addTags(PlantopiaBiomeTags.IS_MARSH)
+            .addTags(BiomeTags.HAS_SWAMP_HUT)
     );
 
     ResourceKey<Biome> FEN = declareBiome(
@@ -95,5 +100,8 @@ public interface PlantopiaSwampBiomes {
             .foliageColorOverride("#68a054")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
             .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_SWAMP))
+            .addTags(PlantopiaBiomeTags.IS_SWAMP)
+            .addTags(PlantopiaBiomeTags.ALLOWS_QUAGMIRE)
+            .addTags(BiomeTags.HAS_SWAMP_HUT)
     );
 }

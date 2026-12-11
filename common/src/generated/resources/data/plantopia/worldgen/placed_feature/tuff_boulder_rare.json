@@ -1,9 +1,9 @@
 {
-    "feature": "plantopia:andesite_boulder",
+    "feature": "plantopia:tuff_boulder",
     "placement": [
         {
             "type": "plantopia:rarity_filter",
-            "chance": 6.0
+            "chance": 14.0
         },
         {
             "type": "minecraft:in_square"

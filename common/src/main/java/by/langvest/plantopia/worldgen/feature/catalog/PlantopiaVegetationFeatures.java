@@ -36,14 +36,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.DualNoiseProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.NoiseThresholdProvider;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
-import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.Contract;
@@ -121,7 +118,7 @@ public interface PlantopiaVegetationFeatures {
     ResourceKey<ConfiguredFeature<?, ?>> HOGWEED_COLONY = declareFeature(
         compileNameFrom(PlantopiaBlocks.HOGWEED, COLONY),
         PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(PlantopiaFeatureTypes.HOGWEED_COLONY))
+            .feature(configured(PlantopiaFeatureTypes.HOGWEED_COLONY))
     );
 
     ResourceKey<ConfiguredFeature<?, ?>> SEA_MOSS_VEGETATION = declareFeature(
@@ -366,7 +363,7 @@ public interface PlantopiaVegetationFeatures {
         patchNameOf(PlantopiaBlocks.CATTAIL),
         PlantopiaFeatureDeclaration.builder()
             .feature(randomPatch(context ->
-                new RandomPatchConfiguration(84, 5, 1, PlacementUtils.filtered(
+                new RandomPatchConfiguration(72, 5, 1, PlacementUtils.filtered(
                     PlantopiaFeatureTypes.NATURAL_BLOCK.get(),
                     weightedConfig(states -> states
                         .add(PlantopiaBlocks.CATTAIL.get().defaultBlockState(), 4)
@@ -381,7 +378,7 @@ public interface PlantopiaVegetationFeatures {
         patchNameOf(PlantopiaBlocks.SEDGE),
         PlantopiaFeatureDeclaration.builder()
             .feature(randomPatch(context ->
-                new RandomPatchConfiguration(112, 6, 1, PlacementUtils.filtered(
+                new RandomPatchConfiguration(96, 6, 1, PlacementUtils.filtered(
                     PlantopiaFeatureTypes.NATURAL_BLOCK.get(),
                     weightedConfig(states -> states
                         .add(PlantopiaBlocks.SEDGE.get().defaultBlockState(), 4)
@@ -599,7 +596,7 @@ public interface PlantopiaVegetationFeatures {
     ResourceKey<ConfiguredFeature<?, ?>> QUAGMIRE_WATER_LEVEL = declareFeature(
         compileNameFrom("quagmire_water_level"),
         PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(PlantopiaFeatureTypes.QUAGMIRE_WATER_LEVEL, context ->
+            .feature(configured(PlantopiaFeatureTypes.QUAGMIRE_WATER_LEVEL, context ->
                 new PlantopiaQuagmireConfiguration(
                     PlantopiaMultiNoise.builder(PlantopiaMultiNoise.Operation.ADD)
                         .add(PlantopiaBiomeNoise.of(0.362D, 719, 112), 1)
@@ -687,7 +684,7 @@ public interface PlantopiaVegetationFeatures {
     ResourceKey<ConfiguredFeature<?, ?>> PATCH_BRANCHING_SHRUB = declareFeature(
         patchNameOf(PlantopiaBlocks.BRANCHING_SHRUB),
         PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(PlantopiaFeatureTypes.BRANCHING_SHRUB_PATCH, context ->
+            .feature(configured(PlantopiaFeatureTypes.BRANCHING_SHRUB_PATCH, context ->
                 new PlantopiaBranchingShrubPatchConfiguration(
                     weightedListInt(values -> values
                         .add(ConstantInt.of(1), 1)
@@ -721,7 +718,7 @@ public interface PlantopiaVegetationFeatures {
     ResourceKey<ConfiguredFeature<?, ?>> PATCH_BRANCHING_SHRUB_CAVE = declareFeature(
         compileNameFrom(patchNameOf(PlantopiaBlocks.BRANCHING_SHRUB), CAVE),
         PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(PlantopiaFeatureTypes.BRANCHING_SHRUB_PATCH, context ->
+            .feature(configured(PlantopiaFeatureTypes.BRANCHING_SHRUB_PATCH, context ->
                 new PlantopiaBranchingShrubPatchConfiguration(
                     weightedListInt(values -> values
                         .add(ConstantInt.of(2), 1)
@@ -809,22 +806,22 @@ public interface PlantopiaVegetationFeatures {
     ResourceKey<ConfiguredFeature<?, ?>> GRASS_PRAIRIE = declareFeature(
         compileNameFrom("grass", PlantopiaBiomes.PRAIRIE),
         PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(PlantopiaFeatureTypes.PRAIRIE_GRASS, context ->
+            .feature(configured(PlantopiaFeatureTypes.PRAIRIE_GRASS, context ->
                 new PlantopiaPrairieGrassConfiguration(
                     PlantopiaMultiNoise.builder(PlantopiaMultiNoise.Operation.SUBTRACT)
-                        .add(PlantopiaBiomeNoise.of(0.182D, 227, 75), 1)
-                        .add(PlantopiaBiomeNoise.of(0.102D, 614, 881), 0.5)
+                        .add(PlantopiaBiomeNoise.of(0.2D, 227, 75), 1)
+                        .add(PlantopiaBiomeNoise.of(0.1D, 614, 881), 0.5)
                         .build(),
-                    0.52F,
-                    -0.62F,
-                    0.48F,
+                    0.45F,
+                    -0.55F,
+                    0.45F,
                     GRASS_PLANT_PREDICATE,
                     weightedProvider(states -> states
-                        .add(PlantopiaBlocks.TALL_FLUFFY_GRASS.get().defaultBlockState(), 3)
+                        .add(PlantopiaBlocks.TALL_FLUFFY_GRASS.get().defaultBlockState(), 1)
                         .add(PlantopiaBlocks.FLUFFY_GRASS.get().defaultBlockState(), 1)
                     ),
                     weightedProvider(states -> states
-                        .add(PlantopiaBlocks.TALL_SPIKY_GRASS.get().defaultBlockState(), 3)
+                        .add(PlantopiaBlocks.TALL_SPIKY_GRASS.get().defaultBlockState(), 1)
                         .add(PlantopiaBlocks.SPIKY_GRASS.get().defaultBlockState(), 1)
                     ),
                     lookupBiomes(context).getOrThrow(PlantopiaBiomeTags.ALLOWS_PRAIRIE_GRASS)

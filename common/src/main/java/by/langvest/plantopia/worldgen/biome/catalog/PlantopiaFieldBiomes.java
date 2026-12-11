@@ -1,10 +1,12 @@
 package by.langvest.plantopia.worldgen.biome.catalog;
 
+import by.langvest.plantopia.tag.PlantopiaBiomeTags;
 import by.langvest.plantopia.worldgen.biome.PlantopiaBiomeDeclaration;
 import by.langvest.toolkit.collection.catalog.Catalog;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.AmbientMoodSettings;
@@ -43,6 +45,9 @@ public interface PlantopiaFieldBiomes {
             .grassColorOverride("#a5c96e")
             .foliageColorOverride("#a1cb61")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+            .addTags(PlantopiaBiomeTags.IS_FIELD)
+            .addTags(PlantopiaBiomeTags.ALLOWS_STONY_CLIFF)
+            .addTags(BiomeTags.HAS_PILLAGER_OUTPOST, BiomeTags.HAS_VILLAGE_PLAINS)
     );
 
     ResourceKey<Biome> POPPY_FIELDS = declareBiome(
@@ -61,12 +66,15 @@ public interface PlantopiaFieldBiomes {
             .addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_GRASS_PLAIN)
             .applyGeneration(BiomeDefaultFeatures::addDefaultMushrooms)
             .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
-            .hasPrecipitation(true)
+            .hasPrecipitation(false)
             .temperature(2.0F)
             .downfall(0.0F)
-            .grassColorOverride("#d5cb64")
+            .grassColorOverride("#cfc660")
             .foliageColorOverride("#aacb53")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+            .addTags(PlantopiaBiomeTags.IS_FIELD, BiomeTags.IS_SAVANNA)
+            .addTags(PlantopiaBiomeTags.ALLOWS_STONY_CLIFF)
+            .addTags(BiomeTags.HAS_PILLAGER_OUTPOST, BiomeTags.HAS_VILLAGE_SAVANNA)
     );
 
     ResourceKey<Biome> PRAIRIE = declareBiome(
@@ -88,8 +96,11 @@ public interface PlantopiaFieldBiomes {
             .hasPrecipitation(true)
             .temperature(0.6F)
             .downfall(0.4F)
-            .grassColorOverride("#bfb755")
-            .foliageColorOverride("#AEA42A")
+            .grassColorOverride("#b6c25b")
+            .foliageColorOverride("#99b042")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+            .addTags(PlantopiaBiomeTags.IS_FIELD)
+            .addTags(PlantopiaBiomeTags.ALLOWS_STONY_CLIFF, PlantopiaBiomeTags.ALLOWS_PRAIRIE_GRASS)
+            .addTags(BiomeTags.HAS_PILLAGER_OUTPOST, BiomeTags.HAS_VILLAGE_PLAINS)
     );
 }

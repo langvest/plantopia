@@ -67,7 +67,7 @@ public class PlantopiaFirFeatureKit extends PlantopiaKit {
         this.tree = PlantopiaFeatures.declareFeature(
             baseName,
             PlantopiaFeatureDeclaration.builder()
-                .feature(configuredFeature(PlantopiaFeatureTypes.FIR_TREE, context ->
+                .feature(configured(PlantopiaFeatureTypes.FIR_TREE, context ->
                     new PlantopiaFirTreeConfiguration(
                         simpleProvider(log.get()),
                         UniformInt.of(7, 9),
@@ -89,7 +89,7 @@ public class PlantopiaFirFeatureKit extends PlantopiaKit {
         this.tinyTree = PlantopiaFeatures.declareFeature(
             compileNameFrom(TINY, baseName),
             PlantopiaFeatureDeclaration.builder()
-                .feature(configuredFeature(PlantopiaFeatureTypes.FIR_TREE, context ->
+                .feature(configured(PlantopiaFeatureTypes.FIR_TREE, context ->
                     new PlantopiaFirTreeConfiguration(
                         simpleProvider(log.get()),
                         ConstantInt.of(5),
@@ -107,7 +107,7 @@ public class PlantopiaFirFeatureKit extends PlantopiaKit {
         this.tallTree = PlantopiaFeatures.declareFeature(
             compileNameFrom(TALL, baseName),
             PlantopiaFeatureDeclaration.builder()
-                .feature(configuredFeature(PlantopiaFeatureTypes.FIR_TREE, context ->
+                .feature(configured(PlantopiaFeatureTypes.FIR_TREE, context ->
                     new PlantopiaFirTreeConfiguration(
                         simpleProvider(log.get()),
                         UniformInt.of(13, 18),
@@ -128,7 +128,7 @@ public class PlantopiaFirFeatureKit extends PlantopiaKit {
         this.megaTree = PlantopiaFeatures.declareFeature(
             compileNameFrom(MEGA, baseName),
             PlantopiaFeatureDeclaration.builder()
-                .feature(configuredFeature(PlantopiaFeatureTypes.FIR_TREE, context ->
+                .feature(configured(PlantopiaFeatureTypes.FIR_TREE, context ->
                     new PlantopiaFirTreeConfiguration(
                         simpleProvider(log.get()),
                         UniformInt.of(24, 36),

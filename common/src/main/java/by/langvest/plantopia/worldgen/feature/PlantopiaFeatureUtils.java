@@ -76,101 +76,101 @@ public final class PlantopiaFeatureUtils {
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> simpleBlock(Function<BootstapContext<ConfiguredFeature<?, ?>>, SimpleBlockConfiguration> configFactory) {
-        return configuredFeature(Feature.SIMPLE_BLOCK, configFactory);
+        return configured(Feature.SIMPLE_BLOCK, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> simpleRandomSelector(Function<BootstapContext<ConfiguredFeature<?, ?>>, SimpleRandomFeatureConfiguration> configFactory) {
-        return configuredFeature(Feature.SIMPLE_RANDOM_SELECTOR, configFactory);
+        return configured(Feature.SIMPLE_RANDOM_SELECTOR, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> randomSelector(Function<BootstapContext<ConfiguredFeature<?, ?>>, RandomFeatureConfiguration> configFactory) {
-        return configuredFeature(Feature.RANDOM_SELECTOR, configFactory);
+        return configured(Feature.RANDOM_SELECTOR, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> composite(Function<BootstapContext<ConfiguredFeature<?, ?>>, PlantopiaCompositeConfiguration> configFactory) {
-        return configuredFeature(PlantopiaFeatureTypes.COMPOSITE, configFactory);
+        return configured(PlantopiaFeatureTypes.COMPOSITE, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> deciduousTree(Function<BootstapContext<ConfiguredFeature<?, ?>>, TreeConfiguration> configFactory) {
-        return configuredFeature(PlantopiaFeatureTypes.DECIDUOUS_TREE, configFactory);
+        return configured(PlantopiaFeatureTypes.DECIDUOUS_TREE, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> mushroomTree(Function<BootstapContext<ConfiguredFeature<?, ?>>, TreeConfiguration> configFactory) {
-        return configuredFeature(PlantopiaFeatureTypes.MUSHROOM_TREE, configFactory);
+        return configured(PlantopiaFeatureTypes.MUSHROOM_TREE, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> naturalBlockColumn(Function<BootstapContext<ConfiguredFeature<?, ?>>, BlockColumnConfiguration> configFactory) {
-        return configuredFeature(PlantopiaFeatureTypes.NATURAL_BLOCK_COLUMN, configFactory);
+        return configured(PlantopiaFeatureTypes.NATURAL_BLOCK_COLUMN, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> naturalBlock(Function<BootstapContext<ConfiguredFeature<?, ?>>, SimpleBlockConfiguration> configFactory) {
-        return configuredFeature(PlantopiaFeatureTypes.NATURAL_BLOCK, configFactory);
+        return configured(PlantopiaFeatureTypes.NATURAL_BLOCK, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> randomPatch(Function<BootstapContext<ConfiguredFeature<?, ?>>, RandomPatchConfiguration> configFactory) {
-        return configuredFeature(Feature.RANDOM_PATCH, configFactory);
+        return configured(Feature.RANDOM_PATCH, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> flower(Function<BootstapContext<ConfiguredFeature<?, ?>>, RandomPatchConfiguration> configFactory) {
-        return configuredFeature(Feature.FLOWER, configFactory);
+        return configured(Feature.FLOWER, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> vegetationPatch(Function<BootstapContext<ConfiguredFeature<?, ?>>, PlantopiaVegetationPatchConfiguration> configFactory) {
-        return configuredFeature(PlantopiaFeatureTypes.VEGETATION_PATCH, configFactory);
+        return configured(PlantopiaFeatureTypes.VEGETATION_PATCH, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> vegetationRadialPatch(Function<BootstapContext<ConfiguredFeature<?, ?>>, PlantopiaVegetationRadialPatchConfiguration> configFactory) {
-        return configuredFeature(PlantopiaFeatureTypes.VEGETATION_RADIAL_PATCH, configFactory);
+        return configured(PlantopiaFeatureTypes.VEGETATION_RADIAL_PATCH, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> limitedRandomPatch(Function<BootstapContext<ConfiguredFeature<?, ?>>, PlantopiaLimitedRandomPatchConfiguration> configFactory) {
-        return configuredFeature(PlantopiaFeatureTypes.LIMITED_RANDOM_PATCH, configFactory);
+        return configured(PlantopiaFeatureTypes.LIMITED_RANDOM_PATCH, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> radialPatch(Function<BootstapContext<ConfiguredFeature<?, ?>>, PlantopiaRadialPatchConfiguration> configFactory) {
-        return configuredFeature(PlantopiaFeatureTypes.RADIAL_PATCH, configFactory);
+        return configured(PlantopiaFeatureTypes.RADIAL_PATCH, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> pit(Function<BootstapContext<ConfiguredFeature<?, ?>>, PlantopiaPitConfiguration> configFactory) {
-        return configuredFeature(PlantopiaFeatureTypes.PIT, configFactory);
+        return configured(PlantopiaFeatureTypes.PIT, configFactory);
     }
 
     @Contract(pure = true)
     public static @NotNull Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> lake(Function<BootstapContext<ConfiguredFeature<?, ?>>, LakeFeature.Configuration> configFactory) {
-        return configuredFeature(Feature.LAKE, configFactory);
+        return configured(Feature.LAKE, configFactory);
     }
 
     @Contract(pure = true)
-    public static @NotNull <FC extends FeatureConfiguration, F extends Feature<FC>> Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> configuredFeature(F feature, Function<BootstapContext<ConfiguredFeature<?, ?>>, FC> configFactory) {
+    public static @NotNull <FC extends FeatureConfiguration, F extends Feature<FC>> Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> configured(F feature, Function<BootstapContext<ConfiguredFeature<?, ?>>, FC> configFactory) {
         return context -> new ConfiguredFeature<>(feature, configFactory.apply(context));
     }
 
     @Contract(pure = true)
-    public static @NotNull <FC extends FeatureConfiguration, F extends Feature<FC>> Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> configuredFeature(Supplier<F> feature, Function<BootstapContext<ConfiguredFeature<?, ?>>, FC> configFactory) {
+    public static @NotNull <FC extends FeatureConfiguration, F extends Feature<FC>> Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> configured(Supplier<F> feature, Function<BootstapContext<ConfiguredFeature<?, ?>>, FC> configFactory) {
         return context -> new ConfiguredFeature<>(feature.get(), configFactory.apply(context));
     }
 
     @Contract(pure = true)
-    public static @NotNull <F extends Feature<NoneFeatureConfiguration>> Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> configuredFeature(F feature) {
+    public static @NotNull <F extends Feature<NoneFeatureConfiguration>> Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> configured(F feature) {
         return context -> new ConfiguredFeature<>(feature, new NoneFeatureConfiguration());
     }
 
     @Contract(pure = true)
-    public static @NotNull <F extends Feature<NoneFeatureConfiguration>> Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> configuredFeature(Supplier<F> feature) {
+    public static @NotNull <F extends Feature<NoneFeatureConfiguration>> Function<BootstapContext<ConfiguredFeature<?, ?>>, ConfiguredFeature<?, ?>> configured(Supplier<F> feature) {
         return context -> new ConfiguredFeature<>(feature.get(), new NoneFeatureConfiguration());
     }
 

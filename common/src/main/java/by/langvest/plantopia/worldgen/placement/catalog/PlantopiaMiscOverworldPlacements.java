@@ -38,20 +38,36 @@ public interface PlantopiaMiscOverworldPlacements {
         return DECLARATION.add(createKey(name), builder.build()).getKey();
     }
 
-    ResourceKey<PlacedFeature> ANDESITE_BOULDER = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.ANDESITE_BOULDER),
+//    ResourceKey<PlacedFeature> ANDESITE_BOULDER = declarePlacement(
+//        compileNameFrom(PlantopiaFeatures.ANDESITE_BOULDER),
+//        PlantopiaPlacementDeclaration.builder()
+//            .step(GenerationStep.Decoration.UNDERGROUND_DECORATION)
+//            .feature(PlantopiaFeatures.ANDESITE_BOULDER)
+//            .modifiers(context -> List.of(
+//                PlantopiaRarityFilter.onAverageOnceEvery(6),
+//                InSquarePlacement.spread(),
+//                PlacementUtils.HEIGHTMAP_TOP_SOLID,
+//                BiomeFilter.biome()
+//            ))
+//            .biomes(biomes -> biomes
+////                .add(PlantopiaBiomes.RUBY_WOODS)
+////                .add(PlantopiaBiomes.SNOWY_ASPEN_FOREST, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
+//            )
+//    );
+
+    ResourceKey<PlacedFeature> TUFF_BOULDER_RARE = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.TUFF_BOULDER, RARE),
         PlantopiaPlacementDeclaration.builder()
             .step(GenerationStep.Decoration.UNDERGROUND_DECORATION)
-            .feature(PlantopiaFeatures.ANDESITE_BOULDER)
+            .feature(PlantopiaFeatures.TUFF_BOULDER)
             .modifiers(context -> List.of(
-                PlantopiaRarityFilter.onAverageOnceEvery(6),
+                PlantopiaRarityFilter.onAverageOnceEvery(14),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP_TOP_SOLID,
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
-//                .add(PlantopiaBiomes.RUBY_WOODS)
-//                .add(PlantopiaBiomes.SNOWY_ASPEN_FOREST, PlantopiaBiomes.SNOWY_ASPEN_CLEARING)
+                .add(PlantopiaBiomes.PRAIRIE)
             )
     );
 

@@ -1,7 +1,7 @@
 {
     "type": "plantopia:prairie_grass",
     "config": {
-        "above_noise_level": 0.52,
+        "above_noise_level": 0.45,
         "above_provider": {
             "type": "minecraft:weighted_state_provider",
             "entries": [
@@ -9,7 +9,7 @@
                     "data": {
                         "Name": "plantopia:tall_fluffy_grass"
                     },
-                    "weight": 3
+                    "weight": 1
                 },
                 {
                     "data": {
@@ -40,7 +40,7 @@
                 }
             ]
         },
-        "below_noise_level": -0.62,
+        "below_noise_level": -0.55,
         "below_provider": {
             "type": "minecraft:weighted_state_provider",
             "entries": [
@@ -48,7 +48,7 @@
                     "data": {
                         "Name": "plantopia:tall_spiky_grass"
                     },
-                    "weight": 3
+                    "weight": 1
                 },
                 {
                     "data": {
@@ -58,14 +58,14 @@
                 }
             ]
         },
-        "chance": 0.48,
+        "chance": 0.45,
         "noise_provider": {
             "type": "plantopia:multi_noise",
             "entries": [
                 {
                     "provider": {
                         "type": "plantopia:biome_noise",
-                        "scale": 0.182,
+                        "scale": 0.2,
                         "x_offset": 227,
                         "z_offset": 75
                     },
@@ -74,7 +74,7 @@
                 {
                     "provider": {
                         "type": "plantopia:biome_noise",
-                        "scale": 0.102,
+                        "scale": 0.1,
                         "x_offset": 614,
                         "z_offset": 881
                     },

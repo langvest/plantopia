@@ -1,0 +1,6 @@
+{
+    "type": "neoforge:add_features",
+    "biomes": "#plantopia:has_feature/tuff_boulder_rare",
+    "features": "plantopia:tuff_boulder_rare",
+    "step": "underground_decoration"
+}

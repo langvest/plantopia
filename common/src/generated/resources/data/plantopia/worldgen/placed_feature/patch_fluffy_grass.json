@@ -6,8 +6,8 @@
             "chance": {
                 "type": "minecraft:uniform",
                 "value": {
-                    "max_exclusive": 5.64,
-                    "min_inclusive": 4.32
+                    "max_exclusive": 6.32,
+                    "min_inclusive": 4.64
                 }
             }
         },

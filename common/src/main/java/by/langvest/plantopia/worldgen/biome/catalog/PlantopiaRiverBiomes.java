@@ -5,6 +5,7 @@ import by.langvest.toolkit.collection.catalog.Catalog;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.placement.AquaticPlacements;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.AmbientMoodSettings;
@@ -39,6 +40,7 @@ public interface PlantopiaRiverBiomes {
             .grassColorOverride("#8EB971")
             .foliageColorOverride("#71A74D")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+            .addTags(BiomeTags.IS_RIVER)
     );
 
     ResourceKey<Biome> SANDY_RIVER = declareBiome(
@@ -59,6 +61,7 @@ public interface PlantopiaRiverBiomes {
             .grassColorOverride("#8EB971")
             .foliageColorOverride("#71A74D")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+            .addTags(BiomeTags.IS_RIVER)
     );
 
     ResourceKey<Biome> MUDDY_RIVER = declareBiome(
@@ -85,5 +88,6 @@ public interface PlantopiaRiverBiomes {
             .waterColor("#3b599d") // #1341A1, #3d538a
             .waterFogColor("#41412b") // #656752
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+            .addTags(BiomeTags.IS_RIVER)
     );
 }

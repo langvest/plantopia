@@ -225,7 +225,7 @@ public interface PlantopiaArborealPlacements {
 
     ResourceKey<PlacedFeature> TREES_PRAIRIE = declarePlacement(
         compileNameFrom(PlantopiaFeatures.TREES_PRAIRIE),
-        treesDeclaration(PlantopiaFeatures.TREES_PRAIRIE, PlacementUtils.countExtra(0, 0.05F, 1))
+        treesDeclaration(PlantopiaFeatures.TREES_PRAIRIE, PlacementUtils.countExtra(0, 0.125F, 1))
             .biomes(biomes -> biomes
                 .add(PlantopiaBiomes.PRAIRIE)
             )

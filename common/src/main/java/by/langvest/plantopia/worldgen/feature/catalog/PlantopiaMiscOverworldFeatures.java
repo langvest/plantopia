@@ -54,7 +54,7 @@ public interface PlantopiaMiscOverworldFeatures {
     ResourceKey<ConfiguredFeature<?, ?>> ANDESITE_BOULDER = declareFeature(
         compileNameFrom(Blocks.ANDESITE, BOULDER),
         PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(PlantopiaFeatureTypes.BOULDER, context ->
+            .feature(configured(PlantopiaFeatureTypes.BOULDER, context ->
                 new PlantopiaBoulderConfiguration(
                     ClampedInt.of(UniformInt.of(0, 2), 0, 1), // offset
                     ConstantInt.of(4), // height
@@ -74,10 +74,33 @@ public interface PlantopiaMiscOverworldFeatures {
             ))
     );
 
+    ResourceKey<ConfiguredFeature<?, ?>> TUFF_BOULDER = declareFeature(
+        compileNameFrom(Blocks.TUFF, BOULDER),
+        PlantopiaFeatureDeclaration.builder()
+            .feature(configured(PlantopiaFeatureTypes.BOULDER, context ->
+                new PlantopiaBoulderConfiguration(
+                    ClampedInt.of(UniformInt.of(0, 2), 0, 1), // offset
+                    ConstantInt.of(4), // height
+                    ConstantInt.of(2), // width
+                    ConstantInt.of(10), // limit
+                    0.72F, // childChance
+                    0.72F, // falloffChance
+                    ConstantInt.of(1), // falloffStep
+                    simpleProvider(Blocks.TUFF), // materialProvider
+                    BlockPredicate.anyOf(
+                        BlockPredicate.replaceable(),
+                        BlockPredicate.matchesTag(PlantopiaBlockTags.BOULDER_REPLACEABLE)
+                    ), // allowedPlacement
+                    Optional.empty(), // coverageProvider
+                    Optional.empty() // coverageCondition
+                )
+            ))
+    );
+
     ResourceKey<ConfiguredFeature<?, ?>> MOSSY_TUFF_BOULDER = declareFeature(
         compileNameFrom(MOSSY, Blocks.TUFF, BOULDER),
         PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(PlantopiaFeatureTypes.BOULDER, context ->
+            .feature(configured(PlantopiaFeatureTypes.BOULDER, context ->
                 new PlantopiaBoulderConfiguration(
                     ClampedInt.of(UniformInt.of(0, 2), 0, 1), // offset
                     ConstantInt.of(4), // height
@@ -193,7 +216,7 @@ public interface PlantopiaMiscOverworldFeatures {
     ResourceKey<ConfiguredFeature<?, ?>> FAIRY_RING_ANCHOR = declareFeature(
         compileNameFrom(FAIRY_RING, ANCHOR),
         PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(PlantopiaFeatureTypes.POI_ANCHOR, context ->
+            .feature(configured(PlantopiaFeatureTypes.POI_ANCHOR, context ->
                 new PlantopiaPoiAnchorConfiguration(
                     lookupFeatures(context).getOrThrow(FAIRY_RING),
                     PlantopiaDipType.SURFACE_OR_CAVE,
@@ -248,7 +271,7 @@ public interface PlantopiaMiscOverworldFeatures {
     ResourceKey<ConfiguredFeature<?, ?>> FRAZIL_WATER_LEVEL = declareFeature(
         compileNameFrom("frazil_water_level"),
         PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(PlantopiaFeatureTypes.FRAZIL_WATER_LEVEL, context ->
+            .feature(configured(PlantopiaFeatureTypes.FRAZIL_WATER_LEVEL, context ->
                 new PlantopiaFrazilConfiguration(
                     PlantopiaMultiNoise.builder(PlantopiaMultiNoise.Operation.ADD)
                         .add(PlantopiaBiomeNoise.of(0.312D, 719, 21), 1)
@@ -269,7 +292,7 @@ public interface PlantopiaMiscOverworldFeatures {
     ResourceKey<ConfiguredFeature<?, ?>> STONY_CLIFF = declareFeature(
         "stony_cliff",
         PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(PlantopiaFeatureTypes.CLIFF, context ->
+            .feature(configured(PlantopiaFeatureTypes.CLIFF, context ->
                 new PlantopiaCliffConfiguration(
                     simpleProvider(Blocks.STONE),
                     PlantopiaIntProportion.relative(

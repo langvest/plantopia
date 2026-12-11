@@ -4,6 +4,7 @@ import by.langvest.plantopia.kit.PlantopiaKits;
 import by.langvest.plantopia.worldgen.biome.catalog.PlantopiaBiomes;
 import by.langvest.plantopia.worldgen.feature.PlantopiaFeatureDeclaration;
 import by.langvest.plantopia.worldgen.placement.catalog.PlantopiaPlacements;
+import by.langvest.plantopia.worldgen.placement.catalog.PlantopiaTreePlacements;
 import by.langvest.toolkit.collection.catalog.Catalog;
 import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
@@ -402,7 +403,10 @@ public interface PlantopiaArborealFeatures {
 
                 return new RandomFeatureConfiguration(
                     List.of(
-                        new WeightedPlacedFeature(placements.getOrThrow(yellowMaple.fancyTreeBees0002litter055), 0.33333334F)
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.SPRUCE_CHECKED), 0.3F),
+                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaTreePlacements.YELLOW_ASPEN_BEES_0002_LITTER_055), 0.3F),
+                        new WeightedPlacedFeature(placements.getOrThrow(yellowMaple.fancyTreeBees0002litter055), 0.3F),
+                        new WeightedPlacedFeature(placements.getOrThrow(PlantopiaTreePlacements.THIN_YELLOW_ASPEN_LITTER_055), 0.15F)
                     ),
                     placements.getOrThrow(yellowMaple.treeBees0002litter055)
                 );

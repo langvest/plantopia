@@ -299,7 +299,7 @@ public interface PlantopiaVegetationPlacements {
         PlantopiaPlacementDeclaration.builder()
             .feature(PlantopiaFeatures.PATCH_FLUFFY_GRASS)
             .modifiers(context -> List.of(
-                PlantopiaRarityFilter.onAverageOnceEvery(4.32F, 5.64F),
+                PlantopiaRarityFilter.onAverageOnceEvery(4.64F, 6.32F),
                 CountPlacement.of(weightedListInt(values -> values
                     .add(ConstantInt.of(1), 3)
                     .add(ConstantInt.of(2), 2)
@@ -310,7 +310,6 @@ public interface PlantopiaVegetationPlacements {
                 BiomeFilter.biome()
             ))
             .biomes(biomes -> biomes
-                .add(Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA)
                 .add(PlantopiaBiomes.SEASONAL_FOREST, PlantopiaBiomes.SEASONAL_DARK_FOREST)
                 .add(PlantopiaBiomes.BOREAL_FOREST, PlantopiaBiomes.AMBER_THICKET)
                 .add(PlantopiaBiomes.SEASONAL_ASPEN_FOREST, PlantopiaBiomes.SEASONAL_ASPEN_CLEARING)

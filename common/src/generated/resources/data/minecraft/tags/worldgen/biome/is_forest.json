@@ -1,0 +1,13 @@
+{
+    "values": [
+        "plantopia:boreal_forest",
+        "plantopia:oak_forest",
+        "plantopia:old_growth_oak_forest",
+        "plantopia:seasonal_aspen_clearing",
+        "plantopia:seasonal_aspen_forest",
+        "plantopia:seasonal_dark_forest",
+        "plantopia:seasonal_forest",
+        "plantopia:snowy_aspen_clearing",
+        "plantopia:snowy_aspen_forest"
+    ]
+}

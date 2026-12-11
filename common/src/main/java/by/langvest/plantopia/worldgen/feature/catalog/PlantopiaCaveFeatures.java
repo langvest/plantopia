@@ -32,7 +32,7 @@ public interface PlantopiaCaveFeatures {
     ResourceKey<ConfiguredFeature<?, ?>> SEA_HANGING_MOSS_CLUSTER = declareFeature(
         compileNameFrom(PlantopiaBlocks.SEA_HANGING_MOSS, CLUSTER),
         PlantopiaFeatureDeclaration.builder()
-            .feature(configuredFeature(PlantopiaFeatureTypes.SEA_HANGING_MOSS_CLUSTER, context ->
+            .feature(configured(PlantopiaFeatureTypes.SEA_HANGING_MOSS_CLUSTER, context ->
                 new PlantopiaSeaHangingMossClusterConfiguration(
                     UniformInt.of(5, 8), // xzSpread
                     ConstantInt.of(2), // ySpread
