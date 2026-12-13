@@ -17,7 +17,7 @@ public class PlantopiaRegularOverworldZone extends PlantopiaVanillaOverworldZone
     protected final ResourceKey<Biome>[][] REGULAR_MIDDLE_BIOMES = new ResourceKey[][]{
         { null, null, null, null, null },
         { PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE, null, null, null },
-        { null, null, null, null, null },
+        { null, null, PlantopiaBiomes.ASPEN_CLEARING, PlantopiaBiomes.ASPEN_FOREST, null },
         { null, null, null, null, null },
         { null, null, null, null, null }
     };
@@ -44,7 +44,7 @@ public class PlantopiaRegularOverworldZone extends PlantopiaVanillaOverworldZone
     protected final ResourceKey<Biome>[][] REGULAR_PLATEAU_ALTERNATE_BIOMES = new ResourceKey[][]{
         { null, null, null, null, null },
         { null, null, PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE, null },
-        { null, null, null, null, PlantopiaBiomes.PALE_GROVE },
+        { null, null, null, PlantopiaBiomes.ASPEN_FOREST, PlantopiaBiomes.PALE_GROVE },
         { null, null, null, null, null },
         { null, null, null, null, null }
     };

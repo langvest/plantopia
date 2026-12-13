@@ -1,15 +1,9 @@
 {
-    "feature": "plantopia:lake_water_marsh",
+    "feature": "plantopia:lake_water",
     "placement": [
         {
             "type": "plantopia:rarity_filter",
-            "chance": {
-                "type": "minecraft:uniform",
-                "value": {
-                    "max_exclusive": 3.0,
-                    "min_inclusive": 2.0
-                }
-            }
+            "chance": 2.0
         },
         {
             "type": "minecraft:count",

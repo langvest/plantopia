@@ -1,6 +1,8 @@
 {
     "values": [
         "plantopia:amber_thicket",
+        "plantopia:aspen_clearing",
+        "plantopia:aspen_forest",
         "plantopia:boreal_forest",
         "plantopia:lavender_fields",
         "plantopia:mossy_crag",
@@ -8,7 +10,9 @@
         "plantopia:prairie",
         "plantopia:ruby_woods",
         "plantopia:seasonal_aspen_clearing",
+        "plantopia:seasonal_aspen_forest",
         "plantopia:seasonal_forest",
-        "plantopia:snowy_aspen_clearing"
+        "plantopia:snowy_aspen_clearing",
+        "plantopia:snowy_aspen_forest"
     ]
 }

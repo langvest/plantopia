@@ -231,6 +231,24 @@ public interface PlantopiaArborealPlacements {
             )
     );
 
+    ResourceKey<PlacedFeature> TREES_ASPEN_FOREST = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.TREES_ASPEN_FOREST),
+        treesDeclaration(PlantopiaFeatures.TREES_ASPEN_FOREST, PlacementUtils.countExtra(12, 0.1F, 1))
+            .biomes(biomes -> biomes
+                .add(PlantopiaBiomes.ASPEN_FOREST)
+            )
+    );
+
+    ResourceKey<PlacedFeature> TREES_ASPEN_CLEARING = declarePlacement(
+        compileNameFrom(PlantopiaFeatures.TREES_ASPEN_CLEARING),
+        PlantopiaPlacementDeclaration.builder()
+            .feature(PlantopiaFeatures.TREES_ASPEN_CLEARING)
+            .apply(PlantopiaArborealPlacements::aspenClearingModifiers)
+            .biomes(biomes -> biomes
+                .add(PlantopiaBiomes.ASPEN_CLEARING)
+            )
+    );
+
     private static void aspenClearingModifiers(PlantopiaPlacementDeclaration.Builder builder) {
         builder.modifiers(context -> {
             var noise = PlantopiaBiomeNoise.of(0.364D, 67, 788);
@@ -244,7 +262,7 @@ public interface PlantopiaArborealPlacements {
                         PlantopiaNoiseFilter.below(noise, noiseLevel, 0.1F)
                     ),
                     List.of(
-                        PlantopiaRarityFilter.onAverageOnceEvery(4),
+                        PlantopiaRarityFilter.onAverageOnceEvery(2),
                         InSquarePlacement.spread()
                     )
                 ),

@@ -253,6 +253,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.PALE_GROVE)
                 .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA)
                 .add(PlantopiaBiomes.PRAIRIE)
+                .add(PlantopiaBiomes.ASPEN_FOREST, PlantopiaBiomes.ASPEN_CLEARING)
             )
     );
 
@@ -538,6 +539,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.OAK_FOREST)
                 .add(PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
+                .add(PlantopiaBiomes.ASPEN_FOREST, PlantopiaBiomes.ASPEN_CLEARING)
             )
     );
 
@@ -598,6 +600,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
                 .add(PlantopiaBiomes.PRAIRIE)
+                .add(PlantopiaBiomes.ASPEN_FOREST, PlantopiaBiomes.ASPEN_CLEARING)
             )
     );
 
@@ -1114,6 +1117,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.TEMPERATE_GLADE, PlantopiaBiomes.TEMPERATE_GLADE)
                 .add(PlantopiaBiomes.PALE_GROVE)
                 .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA)
+                .add(PlantopiaBiomes.ASPEN_FOREST, PlantopiaBiomes.ASPEN_CLEARING)
             )
     );
 
@@ -1129,6 +1133,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.PALE_GROVE)
                 .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA)
                 .add(PlantopiaBiomes.PRAIRIE)
+                .add(PlantopiaBiomes.ASPEN_FOREST, PlantopiaBiomes.ASPEN_CLEARING)
             )
     );
 
@@ -1144,6 +1149,7 @@ public interface PlantopiaVegetationPlacements {
                 .add(PlantopiaBiomes.PALE_GROVE)
                 .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.FIR_TAIGA)
                 .add(PlantopiaBiomes.PRAIRIE)
+                .add(PlantopiaBiomes.ASPEN_FOREST, PlantopiaBiomes.ASPEN_CLEARING)
             )
     );
 

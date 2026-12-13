@@ -5,6 +5,7 @@ import by.langvest.toolkit.collection.catalog.Catalog;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.placement.AquaticPlacements;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -55,7 +56,7 @@ public interface PlantopiaRiverBiomes {
             .applyGeneration(BiomeDefaultFeatures::addDefaultMushrooms)
             .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
             .addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, AquaticPlacements.SEAGRASS_RIVER)
-            .hasPrecipitation(true)
+            .hasPrecipitation(false)
             .temperature(0.5F)
             .downfall(0.5F)
             .grassColorOverride("#8EB971")

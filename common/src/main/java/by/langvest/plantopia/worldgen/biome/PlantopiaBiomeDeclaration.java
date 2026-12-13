@@ -7,6 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.Music;
+import net.minecraft.sounds.Musics;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.random.Weight;
@@ -294,6 +295,10 @@ public class PlantopiaBiomeDeclaration {
             var prevModifySpecialEffects = this.modifySpecialEffects;
             this.modifySpecialEffects = specialEffectsBuilder -> prevModifySpecialEffects.apply(specialEffectsBuilder).ambientAdditionsSound(ambientAdditionsSound);
             return this;
+        }
+
+        public Builder backgroundMusic(@Nullable Holder.Reference<SoundEvent> soundEvent) {
+            return this.backgroundMusic(soundEvent == null ? null : Musics.createGameMusic(soundEvent));
         }
 
         public Builder backgroundMusic(@Nullable Music backgroundMusic) {

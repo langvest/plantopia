@@ -142,6 +142,43 @@ public interface PlantopiaArborealFeatures {
             }))
     );
 
+    ResourceKey<ConfiguredFeature<?, ?>> TREES_ASPEN_FOREST = declareFeature(
+        compileNameFrom(TREES, PlantopiaBiomes.ASPEN_FOREST),
+        PlantopiaFeatureDeclaration.builder()
+            .feature(randomSelector(context -> {
+                var placements = lookupPlacements(context);
+                var aspen = PlantopiaKits.ASPEN.worldgen.placement;
+
+                return new RandomFeatureConfiguration(
+                    List.of(
+                        new WeightedPlacedFeature(placements.getOrThrow(aspen.tinyTree), 0.15F),
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.OAK_BEES_0002), 0.2F),
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.FANCY_OAK_BEES_0002), 0.1F)
+                    ),
+                    placements.getOrThrow(aspen.treeBees0002)
+                );
+            }))
+    );
+
+    ResourceKey<ConfiguredFeature<?, ?>> TREES_ASPEN_CLEARING = declareFeature(
+        compileNameFrom(TREES, PlantopiaBiomes.ASPEN_CLEARING),
+        PlantopiaFeatureDeclaration.builder()
+            .feature(randomSelector(context -> {
+                var placements = lookupPlacements(context);
+                var aspen = PlantopiaKits.ASPEN.worldgen.placement;
+
+                return new RandomFeatureConfiguration(
+                    List.of(
+                        new WeightedPlacedFeature(placements.getOrThrow(aspen.thinTree), 0.4F),
+                        new WeightedPlacedFeature(placements.getOrThrow(aspen.tinyTree), 0.3F),
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.OAK_BEES_0002), 0.2F),
+                        new WeightedPlacedFeature(placements.getOrThrow(TreePlacements.FANCY_OAK_BEES_0002), 0.1F)
+                    ),
+                    placements.getOrThrow(aspen.treeBees0002)
+                );
+            }))
+    );
+
     ResourceKey<ConfiguredFeature<?, ?>> TREES_SEASONAL_ASPEN_FOREST = declareFeature(
         compileNameFrom(TREES, PlantopiaBiomes.SEASONAL_ASPEN_FOREST),
         PlantopiaFeatureDeclaration.builder()

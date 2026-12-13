@@ -57,7 +57,7 @@ public interface PlantopiaForestBiomes {
             .grassColorOverride("#83ac4d")
             .foliageColorOverride("#80a434")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
+            .backgroundMusic(SoundEvents.MUSIC_BIOME_FOREST)
             .addTags(PlantopiaBiomeTags.IS_SEASONAL, BiomeTags.IS_FOREST)
             .addTags(BiomeTags.HAS_PILLAGER_OUTPOST, BiomeTags.HAS_TRAIL_RUINS, BiomeTags.HAS_VILLAGE_TAIGA)
     );
@@ -82,7 +82,7 @@ public interface PlantopiaForestBiomes {
             .temperature(0.25F)
             .downfall(0.8F)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
+            .backgroundMusic(SoundEvents.MUSIC_BIOME_FOREST)
             .addTags(PlantopiaBiomeTags.ALLOWS_STONY_CLIFF, BiomeTags.IS_TAIGA)
             .addTags(BiomeTags.HAS_PILLAGER_OUTPOST, BiomeTags.HAS_TRAIL_RUINS, BiomeTags.HAS_VILLAGE_TAIGA)
     );
@@ -112,7 +112,7 @@ public interface PlantopiaForestBiomes {
             .grassColorOverride("#9eb44c")
             .foliageColorOverride("#889f32")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
+            .backgroundMusic(SoundEvents.MUSIC_BIOME_FOREST)
             .addTags(PlantopiaBiomeTags.IS_SEASONAL, BiomeTags.IS_TAIGA)
             .addTags(BiomeTags.HAS_PILLAGER_OUTPOST, BiomeTags.HAS_TRAIL_RUINS, BiomeTags.HAS_VILLAGE_TAIGA)
     );
@@ -137,7 +137,7 @@ public interface PlantopiaForestBiomes {
             .grassColorOverride("#c79942")
             .foliageColorOverride("#adac3b")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
+            .backgroundMusic(SoundEvents.MUSIC_BIOME_FOREST)
             .addTags(PlantopiaBiomeTags.IS_SEASONAL, BiomeTags.IS_FOREST)
             .addTags(BiomeTags.HAS_PILLAGER_OUTPOST)
     );
@@ -161,9 +161,51 @@ public interface PlantopiaForestBiomes {
             .grassColorOverride("#6a7a32")
             .foliageColorOverride("#74aa2e")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
+            .backgroundMusic(SoundEvents.MUSIC_BIOME_FOREST)
             .addTags(PlantopiaBiomeTags.IS_SEASONAL, BiomeTags.IS_FOREST)
             .addTags(BiomeTags.HAS_WOODLAND_MANSION)
+    );
+
+    ResourceKey<Biome> ASPEN_FOREST = declareBiome(
+        "aspen_forest",
+        PlantopiaBiomeDeclaration.builder()
+            .applySpawn(BiomeDefaultFeatures::farmAnimals)
+            .applySpawn(BiomeDefaultFeatures::commonSpawns)
+            .applyGeneration(PlantopiaOverworldBiomes::globalOverworldGeneration)
+            .applyGeneration(BiomeDefaultFeatures::addForestFlowers)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultOres)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultSoftDisks)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultFlowers)
+            .applyGeneration(BiomeDefaultFeatures::addForestGrass)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultMushrooms)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
+            .hasPrecipitation(true)
+            .temperature(0.5F)
+            .downfall(0.8F)
+            .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+            .backgroundMusic(SoundEvents.MUSIC_BIOME_FOREST)
+            .addTags(BiomeTags.IS_FOREST)
+            .addTags(BiomeTags.HAS_PILLAGER_OUTPOST)
+    );
+
+    ResourceKey<Biome> ASPEN_CLEARING = declareBiome(
+        "aspen_clearing",
+        PlantopiaBiomeDeclaration.builder()
+            .applySpawn(BiomeDefaultFeatures::farmAnimals)
+            .applySpawn(BiomeDefaultFeatures::commonSpawns)
+            .applyGeneration(PlantopiaOverworldBiomes::globalOverworldGeneration)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultOres)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultSoftDisks)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultFlowers)
+            .applyGeneration(BiomeDefaultFeatures::addForestGrass)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultMushrooms)
+            .applyGeneration(BiomeDefaultFeatures::addDefaultExtraVegetation)
+            .hasPrecipitation(true)
+            .temperature(0.5F)
+            .downfall(0.8F)
+            .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+            .addTags(BiomeTags.IS_FOREST)
+            .addTags(BiomeTags.HAS_PILLAGER_OUTPOST, BiomeTags.HAS_VILLAGE_PLAINS)
     );
 
     ResourceKey<Biome> SEASONAL_ASPEN_FOREST = declareBiome(
@@ -187,8 +229,9 @@ public interface PlantopiaForestBiomes {
             .downfall(0.8F)
             .apply(PlantopiaForestBiomes::seasonalAspenForestColors)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
+            .backgroundMusic(SoundEvents.MUSIC_BIOME_FOREST)
             .addTags(PlantopiaBiomeTags.IS_SEASONAL, BiomeTags.IS_FOREST)
+            .addTags(BiomeTags.HAS_PILLAGER_OUTPOST)
     );
 
     ResourceKey<Biome> SEASONAL_ASPEN_CLEARING = declareBiome(
@@ -235,8 +278,9 @@ public interface PlantopiaForestBiomes {
             .downfall(0.4F)
             .apply(PlantopiaForestBiomes::snowyAspenForestColors)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
+            .backgroundMusic(SoundEvents.MUSIC_BIOME_FOREST)
             .addTags(PlantopiaBiomeTags.IS_SNOWY, BiomeTags.IS_FOREST)
+            .addTags(BiomeTags.HAS_PILLAGER_OUTPOST)
     );
 
     ResourceKey<Biome> SNOWY_ASPEN_CLEARING = declareBiome(
@@ -279,7 +323,7 @@ public interface PlantopiaForestBiomes {
             .downfall(0.8F)
             .apply(PlantopiaForestBiomes::oakForestColors)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
+            .backgroundMusic(SoundEvents.MUSIC_BIOME_FOREST)
             .addTags(BiomeTags.IS_FOREST)
     );
 
@@ -303,7 +347,7 @@ public interface PlantopiaForestBiomes {
             .downfall(0.8F)
             .apply(PlantopiaForestBiomes::oakForestColors)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
+            .backgroundMusic(SoundEvents.MUSIC_BIOME_FOREST)
             .addTags(BiomeTags.IS_FOREST)
             .addTags(BiomeTags.HAS_TRAIL_RUINS)
     );
@@ -326,7 +370,6 @@ public interface PlantopiaForestBiomes {
             .temperature(0.5F)
             .downfall(0.8F)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_MEADOW))
             .addTags(BiomeTags.IS_MOUNTAIN)
             .addTags(PlantopiaBiomeTags.ALLOWS_STONY_CLIFF)
             .addTags(BiomeTags.HAS_VILLAGE_PLAINS)
@@ -444,7 +487,7 @@ public interface PlantopiaForestBiomes {
             .temperature(0.25F)
             .downfall(0.8F)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
+            .applyIf(!isGlade, builder -> builder.backgroundMusic(SoundEvents.MUSIC_BIOME_FOREST))
             .addTags(PlantopiaBiomeTags.ALLOWS_STONY_CLIFF);
     }
 
@@ -475,7 +518,7 @@ public interface PlantopiaForestBiomes {
             .temperature(-0.3F)
             .downfall(0.6F)
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
+            .applyIf(!isGlade, builder -> builder.backgroundMusic(SoundEvents.MUSIC_BIOME_FOREST))
             .addTags(PlantopiaBiomeTags.IS_SNOWY);
     }
 }

@@ -38,6 +38,23 @@ public interface PlantopiaMiscOverworldPlacements {
         return DECLARATION.add(createKey(name), builder.build()).getKey();
     }
 
+//    ResourceKey<PlacedFeature> LAKE_WATER_BONUS = declarePlacement(
+//        compileNameFrom(PlantopiaFeatures.LAKE_WATER, BONUS),
+//        PlantopiaPlacementDeclaration.builder()
+//            .step(GenerationStep.Decoration.LAKES)
+//            .feature(PlantopiaFeatures.LAKE_WATER)
+//            .modifiers(context -> List.of(
+//                PlantopiaRarityFilter.onAverageOnceEvery(6),
+//                CountPlacement.of(UniformInt.of(1, 3)),
+//                InSquarePlacement.spread(),
+//                PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+//                BiomeFilter.biome()
+//            ))
+//            .biomes(biomes -> biomes
+//                .add(PlantopiaBiomes.ASPEN_FOREST)
+//            )
+//    );
+
 //    ResourceKey<PlacedFeature> ANDESITE_BOULDER = declarePlacement(
 //        compileNameFrom(PlantopiaFeatures.ANDESITE_BOULDER),
 //        PlantopiaPlacementDeclaration.builder()
@@ -206,6 +223,7 @@ public interface PlantopiaMiscOverworldPlacements {
                 .add(PlantopiaBiomes.PALE_GROVE)
                 .add(PlantopiaBiomes.CONIFEROUS_GLADE, PlantopiaBiomes.SNOWY_CONIFEROUS_GLADE, PlantopiaBiomes.SNOWY_FIR_TAIGA)
                 .add(PlantopiaBiomes.PRAIRIE)
+                .add(PlantopiaBiomes.ASPEN_FOREST, PlantopiaBiomes.ASPEN_CLEARING)
             )
     );
 

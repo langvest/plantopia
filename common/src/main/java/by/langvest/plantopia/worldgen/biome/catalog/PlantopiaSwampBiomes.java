@@ -43,7 +43,7 @@ public interface PlantopiaSwampBiomes {
             .downfall(0.7F)
             .grassColorOverride("#80be52")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_SWAMP))
+            .backgroundMusic(SoundEvents.MUSIC_BIOME_SWAMP)
             .addTags(PlantopiaBiomeTags.IS_MARSH)
     );
 
@@ -71,7 +71,7 @@ public interface PlantopiaSwampBiomes {
             .grassColorOverride("#a39255")
             .foliageColorOverride("#b7965b")
             .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
-            .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_SWAMP))
+            .backgroundMusic(SoundEvents.MUSIC_BIOME_SWAMP)
             .addTags(PlantopiaBiomeTags.IS_MARSH)
             .addTags(BiomeTags.HAS_SWAMP_HUT)
     );

@@ -123,8 +123,8 @@ public interface PlantopiaMiscOverworldFeatures {
             ))
     );
 
-    ResourceKey<ConfiguredFeature<?, ?>> LAKE_WATER_MARSH = declareFeature(
-        compileNameFrom(LAKE, Blocks.WATER, MARSH),
+    ResourceKey<ConfiguredFeature<?, ?>> LAKE_WATER = declareFeature(
+        compileNameFrom(LAKE, Blocks.WATER),
         PlantopiaFeatureDeclaration.builder()
             .feature(lake(context ->
                 new LakeFeature.Configuration(

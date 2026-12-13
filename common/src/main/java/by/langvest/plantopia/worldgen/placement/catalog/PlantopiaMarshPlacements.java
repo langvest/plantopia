@@ -38,12 +38,12 @@ public interface PlantopiaMarshPlacements {
     }
 
     ResourceKey<PlacedFeature> LAKE_WATER_MARSH = declarePlacement(
-        compileNameFrom(PlantopiaFeatures.LAKE_WATER_MARSH),
+        compileNameFrom(PlantopiaFeatures.LAKE_WATER, MARSH),
         PlantopiaPlacementDeclaration.builder()
             .step(GenerationStep.Decoration.LAKES)
-            .feature(PlantopiaFeatures.LAKE_WATER_MARSH)
+            .feature(PlantopiaFeatures.LAKE_WATER)
             .modifiers(context -> List.of(
-                PlantopiaRarityFilter.onAverageOnceEvery(2.0F, 3.0F),
+                PlantopiaRarityFilter.onAverageOnceEvery(2),
                 CountPlacement.of(UniformInt.of(1, 3)),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
